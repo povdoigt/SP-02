@@ -30,7 +30,7 @@ La méthodologie suivie comprend les étapes suivantes:
 
         \item \textbf{Correction et itérations :} Si les résultats de l'analyse de stabilité indiquent que la fusée n'est pas
         stable, des ajustements sont effectués sur la conception, tels que le déplacement du \acrshort{CdG} ou la modification de
-        la géométrie des surfaces de portances. La nouvelle conception est ensuite réévaluée en répétant les étapes précédentes
+        la géométrie des surfaces portantes. La nouvelle conception est ensuite réévaluée en répétant les étapes précédentes
         jusqu'à obtenir une stabilité satisfaisante.
     \end{enumerate}
 
@@ -38,12 +38,12 @@ La méthodologie suivie comprend les étapes suivantes:
 
     \subsubsection{Configuration générale adoptée}
     Après plusieurs itérations de conception et d'analyses, nous avons abouti à une configuration générale composée d'un jeu de 4
-    ailerons de type trapezoïdal sur chaque étage, une coiffe conique, un changement de diamètre entre les deux étages et un
+    ailerons de type trapézoïdal sur chaque étage, une coiffe conique, un changement de diamètre entre les deux étages et un
     rétreint au niveau du bas du premier étage.\\
 
     Bien que le nombre d'ailerons soit le même pour les deux étages, entrainant le questionnement de l'effet de masquage des
     surfaces portantes du premier étage par le second, le choix a été fait de non pas aligner ces deux jeux d'ailerons mais de les
-    décaler de 15° l'un par rapport à l'autre. Ceci répond directemnt à la règle STAB6 du \acrshort{CDC} et à sa partie "contrôle" :
+    décaler de 15° l'un par rapport à l'autre. Ceci répond directement à la règle STAB6 du \acrshort{CDC} et à sa partie "contrôle" :
 
     \begin{quote}
         (Règle) \textit{"STAB6 : Dans le cas d’une fusée à deux jeux d’ailerons dont les ailerons sont alignés, la fusée doit être
@@ -81,7 +81,7 @@ La méthodologie suivie comprend les étapes suivantes:
     SP-02 a été conçue selon les règles et le Stabtraj pour une participation au \gls{C'Space} mais également dans l'optique
     d'effectuer des vols plus ambitieux par la suite via d'autre campagnes de lancement. Pour cela, nous avons étudié plusieurs
     configurations de moteurs afin d'optimiser les performances de la fusée et d'assurer sa stabilité dans différentes conditions
-    de vol. Dans nos choix, nous nous sommes focalisés sur les configurations présenté dans le tableau
+    de vol. Dans nos choix, nous nous sommes focalisés sur les configurations présentées dans le tableau
     \ref{tab:configurations_moteurs}.
 \end{minipage}
 \hfill
@@ -104,7 +104,7 @@ La méthodologie suivie comprend les étapes suivantes:
 \end{minipage}
 
 (*) A cause des problème d'approvisionnement en moteur de fusée, bien que nous devions à la base voler avec un
-\texttt{Pro24-6G-G150}, Planète Sciences nous a demander de changer pour un \texttt{Pro24-3G-F85}.
+\texttt{Pro24-6G-G150}, Planète Sciences nous a demandé de changer pour un \texttt{Pro24-3G-F85}.
 
 \vfill
 
@@ -466,7 +466,7 @@ blabla
 \end{figure}
 
 Le \texttt{Pro54-5G-K1200} délivre une impulsion totale très proche de celle du \texttt{K570}, mais sur une durée bien plus
-courte : environ 1,6 à 1,7~s de combustion contre 3,6 à 3,7~s. La vitesse maximale de cette configutation est de 537~m/s, soit
+courte : environ 1,6 à 1,7~s de combustion contre 3,6 à 3,7~s. La vitesse maximale de cette configuration est de 537~m/s, soit
 Mach 1,58.
 
 \begin{figure}[H]
@@ -664,7 +664,7 @@ Nous calculons dans chaque cas l'erreur relative entre l'outil utilisé et la r�
         \textbf{Masse (g)} & 7719 & 7719 & 7900 & \textcolor{ForestGreen}{2,29 \%} | \textcolor{ForestGreen}{2,29 \%} \\
         \hline
     \end{tabular}
-    \caption{Résumé des gabarits de vol de la fusée SP-02 dans différentes configurations}
+    \caption{Résumé des gabarits de vol de la fusée SP-02 complète}
     \label{tab:gabarits_vol}
 \end{table}
 
@@ -686,8 +686,8 @@ Pour la fusée complète, deux observations sont à noter :
         \textbf{Masse (g)} & 4993 & 4341 & 4800 & \textcolor{YellowOrange}{-4,02 \%} | \textcolor{Red}{9,56 \%} \\
         \hline
     \end{tabular}
-    \caption{Résumé des gabarits de vol de la fusée SP-02 dans différentes configurations}
-    \label{tab:gabarits_vol}
+    \caption{Résumé des gabarits de vol du premier étage de SP-02}
+    \label{tab:gabarits_vol_etage1}
 \end{table}
 
 Pour le premier étage, nous avons noté ici deux références de centre de masse avec une masse ajustée. Ce test nous a permis de calibrer l'étage entier.
@@ -705,11 +705,11 @@ Pour le premier étage, nous avons noté ici deux références de centre de mass
         \textbf{Masse (g)} & 3081 & 3228 & 3010 & \textcolor{ForestGreen}{-2,36 \%}  | \textcolor{Red}{-7,24 \%}\\
         \hline
     \end{tabular}
-    \caption{Résumé des gabarits de vol de la fusée SP-02 dans différentes configurations}
-    \label{tab:gabarits_vol}
+    \caption{Résumé des gabarits de vol du second étage de SP-02}
+    \label{tab:gabarits_vol_etage2}
 \end{table}
 
-Pour le second, nous avons dû changer le positionnement d'un bloc pour ainsi relever le centre de masse global et être cohérent avec la nouvelle longueur de l'étage. La masse globale n'a pas évoluée.\\
+Pour le second, nous avons dû changer le positionnement d'un bloc pour ainsi relever le centre de masse global et être cohérent avec la nouvelle longueur de l'étage. La masse globale n'a pas évolué.\\
 
 \underline{Changements d'hypothèses}\\
 Également, nous noterons plusieurs changements dans les outils utilisés ainsi que dans les hypothèses d'étude définies :

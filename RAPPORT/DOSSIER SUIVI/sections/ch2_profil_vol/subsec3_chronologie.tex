@@ -48,7 +48,7 @@ tableau~\ref{tab:timeline_legende} en donne la liste complète.
     \item L'indice grec précise l'étage concerné : $\alpha$ pour le premier étage, $\beta$ pour le second, et $\alpha\beta$
     pour les temps communs aux deux.\\
 
-    \item Un couple noté $\left\{T_x, \Delta T_x\right\}$ désigne une fenêtre de détection, dont l'interval de temps est $[T_x, T_x + \Delta T_x]$.\\
+    \item Un couple noté $\left\{T_x, \Delta T_x\right\}$ désigne une fenêtre de détection, dont l'intervalle de temps est $[T_x, T_x + \Delta T_x]$.\\
 
     \item L'indice numérique donne le rang chronologique du temps à l'intérieur de son groupe.\\
 \end{itemize}
@@ -94,6 +94,7 @@ non ($T_{\beta2}$ et $T_{\beta3}$).
 \newpage
 
 \subsubsection{\texttt{SCE 2} : Vol sans séparation}
+\label{sec:sce2}
 
 Ce scénario correspond au cas où la séparation des deux étages n'intervient pas. C'est le cas de figure le plus simple : le
 lanceur se comporte de bout en bout comme un corps unique.
@@ -118,7 +119,7 @@ La séquence se lit comme suit :
 
     \item \textbf{$t = 3{,}5$~s — Fin de combustion du premier étage.}\\
 
-    \item \textbf{$t = T_{\alpha\beta1} = 3{,}6$~s — \texttt{airbreakes}.} Déploiement des aérofreins, dont l'action s'achève
+    \item \textbf{$t = T_{\alpha\beta1} = 3{,}6$~s — \texttt{af}.} Déploiement des aérofreins, dont l'action s'achève
     vers 4,1~s. Au début du déploiement, les étages se comportent déjà comme deux corps distincts.\\  
 
     \item \textbf{$t = T_{\alpha\beta2} = 3{,}6$~s à $7,0~s$ — \texttt{FT\_sepa}.} Fenêtre de détection de la séparation, ouverte
@@ -146,12 +147,13 @@ Ce scénario reprend le déroulement de \texttt{SCE\_2} jusqu'à la séparation,
 se scinde alors en deux chronologies indépendantes. Cependant le moteur du second étage ne s'est jamais allumé.
 
 \subsubsubsection{\texttt{SCE 1.2} : Attitude non conforme}
+\label{sec:sce1-2}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{figures/timeline_sce1_2.jpg}
     \caption{Chronologie du scénario 1.2}
-    \label{fig:timeline_sce1}
+    \label{fig:timeline_sce1-2}
 \end{figure}
 
 Le déroulement de l'étage inférieur jusqu'au largage est identique à celui décrit en section~\ref{sec:sce2} et n'est pas repris
@@ -184,7 +186,7 @@ suivie à l'identique en vol nominal, son comportement ne dépendant plus du sec
 
 \newpage
 
-\subsubsubsection{\texttt{SCE 1.1} : Pousée du 2e étage non mesurée}
+\subsubsubsection{\texttt{SCE 1.1} : Poussée du 2e étage non mesurée}
 
 Ce scénario prolonge le précédent d'un cran dans la chaîne de conditions : les conditions d'attitude sont cette fois réunies et
 l'ordre d'allumage est bien émis, mais l'allumage lui-même n'est jamais confirmé.
@@ -193,7 +195,7 @@ l'ordre d'allumage est bien émis, mais l'allumage lui-même n'est jamais confir
     \centering
     \includegraphics[width=\textwidth]{figures/timeline_sce1_1.jpg}
     \caption{Chronologie du scénario 1.1}
-    \label{fig:timeline_sce1}
+    \label{fig:timeline_sce1-1}
 \end{figure}
 
 Par rapport à SCE\_1.2 (section~\ref{sec:sce1-2}), deux éléments s'ajoutent :
@@ -208,7 +210,7 @@ Par rapport à SCE\_1.2 (section~\ref{sec:sce1-2}), deux éléments s'ajoutent :
 
 L'ordre \texttt{ignition} et sa confirmation \texttt{ignition\_detected} sont deux événements de nature différente. Le premier
 est émis par le séquenceur dès que ses conditions d'entrée sont satisfaites alors que le second est une constatation physique,
-subordonnée au comportement de la chaine d'allumage réel et du moteur.\\
+subordonnée au comportement de la chaîne d'allumage réelle et du moteur.\\
 
 La suite du vol est en conséquence identique à celle de SCE\_1.2 : les deux étages poursuivent un vol balistique et exécutent
 chacun leur séquence de récupération aux mêmes instants.

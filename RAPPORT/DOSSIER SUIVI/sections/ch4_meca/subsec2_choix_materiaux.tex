@@ -29,7 +29,7 @@ Le tableau suivant présente les propriétés mécaniques, les coûts estimés e
     \label{tab:choix_materiaux}
 \end{table}
 
-Aux vues des données définies dans le \autoref{tab:choix_materiaux}, nous choississons :
+Au vu des données définies dans le \autoref{tab:choix_materiaux}, nous choisissons :
 \begin{itemize}
     \item Structures porteuses (tubes, trappes, coiffe, cages...) en \textbf{fibre de verre} pour sa résistance en traction et sa légèreté. La fabrication des pièces est faisable sur-mesure avec des moyens très abordables avec des protocoles spécifiques.
     \item Éléments internes structuraux soumis à de larges contraintes (pièces de séparation inter-étage, bague de maintien du parachute...) en aluminium \textbf{6061-T6 ou 7075-T6} -- usinés par un usineur spécialisé en aluminium -- pour sa légèreté, sa résistance et sa disponibilité auprès des usineurs.
@@ -37,7 +37,7 @@ Aux vues des données définies dans le \autoref{tab:choix_materiaux}, nous choi
     \item Éléments internes non structuraux réalisés en \textbf{PLA/PETG} pour la simplicité de fabrication via impression 3D.
 \end{itemize}
 
-Dans la continuité de notre apprentissage, nous souhaitons remercier le \textbf{FabLab} de l'école pour nous avoir permis de nous former sur une CNC 3 axes afin d'usiner divers pièces en aluminium (bagues parachute, crochets...) et pièces composites (ailerons) et ainsi maîtriser de nouvelles compétences tout en rduisant notre dépendance à des usineurs externes.
+Dans la continuité de notre apprentissage, nous souhaitons remercier le \textbf{FabLab} de l'école pour nous avoir permis de nous former sur une CNC 3 axes afin d'usiner diverses pièces en aluminium (bagues parachute, crochets...) et pièces composites (ailerons) et ainsi maîtriser de nouvelles compétences tout en réduisant notre dépendance à des usineurs externes.
 \subsubsection{Précision du protocole de fabrication des fuselages porteurs}
 \label{subsubsec:fab_tub}
 
@@ -51,7 +51,7 @@ minimiser au maximum la flèche à vide du tube, et donc la flèche globale apr�
     \centering
     \includegraphics[width=0.6\linewidth]{figures/meca/simu_composite.png}
     \caption{Définition du composite du tube porteur du premier étage}
-    \label{fig:stress_loquet}
+    \label{fig:composite_tube1}
 \end{figure}
 
 L'épaisseur idéale, offrant un compromis entre rigidité et légèreté, se situe entre :
@@ -89,7 +89,7 @@ L'épaisseur idéale, offrant un compromis entre rigidité et légèreté, se si
 \end{enumerate}
 
 \subsubsection{Choix des vis}
-Dans le choix des éléments de fixation, nous avons fait le choix d'associer le diamètre de vis à une fonction spécifique. Nous avons défini que l'ensemble des vis M3 sera pour les composants tels cartes électroniques et pièces PLA de maintien ; les vis M4 pour l'ensemble des fixations sur le second étage ; et enfin en M5 sur le sytème de séparation et le premier étage.
+Dans le choix des éléments de fixation, nous avons fait le choix d'associer le diamètre de vis à une fonction spécifique. Nous avons défini que l'ensemble des vis M3 sera pour les composants tels cartes électroniques et pièces PLA de maintien ; les vis M4 pour l'ensemble des fixations sur le second étage ; et enfin en M5 sur le système de séparation et le premier étage.
 Ce choix s'est défini pour ainsi ne mélanger aucune vis et essayer de standardiser les éléments sans difficulté de mesure.
 
 \newpage
@@ -129,16 +129,16 @@ permet de vérifier l’enlèvement de matière et d’anticiper les collisions 
 
 \begin{figure}[htbp]
     \centering
-    \begin{minipage}{0.49\linewidth}
+    \begin{subfigure}{0.49\linewidth}
         \centering
         \includegraphics[width=\linewidth]{figures/meca/usion_etapes.png}
-        \caption*{Arborescence des opérations d’usinage dans \textsc{Fusion 360}.}
-    \end{minipage}\hfill
-    \begin{minipage}{0.49\linewidth}
+        \caption{Arborescence des opérations d’usinage dans \textsc{Fusion 360}}
+    \end{subfigure}\hfill
+    \begin{subfigure}{0.49\linewidth}
         \centering
         \includegraphics[width=\linewidth]{figures/meca/fusion_previsualisation.png}
-        \caption*{Prévisualisation du brut et du résultat après opérations.}
-    \end{minipage}
+        \caption{Prévisualisation du brut et du résultat après opérations}
+    \end{subfigure}
     \caption{Préparation \acrshort{CAM} sous \textsc{Fusion 360} : définition des opérations et validation par simulation.}
     \label{fig:fusion_cam}
 \end{figure}

@@ -38,7 +38,7 @@ Comme défini dans la \autoref{subsec:def_projet}, le premier étage est compos�
 Le bloc propulsion de SP-02 reprend la même architecture générale que celle définie pour SP-01, à savoir quatre ailerons en
 fibre de verre fixés sur un tube porte-moteur intégré dans le fuselage. Le rétreint arrière est de nouveau utilisé pour
 optimiser la réduction de traînée, mais le système de maintien du propulseur évolue : la vis latérale utilisée sur SP-01 est
-remplacée par deux loquets venant se visser sur la bague centrage basse (Cf. \autoref{fig:collage_aileronsSP01_1}), assurant un blocage axial direct lors de la décélération du propulseur sur le
+remplacée par deux loquets venant se visser sur la bague centrage basse (Cf. \autoref{fig:fixation_pro54}), assurant un blocage axial direct lors de la décélération du propulseur sur le
 rétrain. Cette modification permet de conserver la même géométrie extérieure tout en simplifiant la transmission des efforts
 axiaux et en maintenant la compatibilité avec le format moteur retenu.\\
 
@@ -56,28 +56,32 @@ suffisante pour supporter l’ensemble du bloc propulsion. Les ailerons seront e
 réalisé, ainsi que sur les deux bagues de centrage, de manière à reproduire fidèlement la configuration mécanique utilisée
 précédemment et à assurer une continuité dans l’intégration structurelle du bloc propulsion.\\
 
-\begin{figure}[h!]
-    \centering
-    \includegraphics[width=0.55\textwidth]{figures/meca/schema3_SP-01.PNG}
-    \caption{Procédé de collage ailerons/structure avec congés en résine}
-    \label{fig:collage2_aileronsSP01}
-\end{figure}
-
-Enfin, SP-02 reprend également la logique de finition appliquée sur SP-01 : des perçages seront réalisés en amont et en aval
-des ailerons afin de garantir une diffusion homogène de la résine dans la zone d’assemblage, et des congés en résine seront
-appliqués sur les jonctions extérieures pour assurer une transition aérodynamique lisse. Cette étape permet également de fermer
-proprement les points d’injection tout en assurant une finition aérodynamique cohérente avec le modèle précédent.\\
+\hspace*{-\parindent}%
+\begin{minipage}{0.50\textwidth}
+    Enfin, SP-02 reprend également la logique de finition appliquée sur SP-01 : des perçages seront réalisés en amont et en aval
+    des ailerons afin de garantir une diffusion homogène de la résine dans la zone d’assemblage, et des congés en résine seront
+    appliqués sur les jonctions extérieures pour assurer une transition aérodynamique lisse. Cette étape permet également de
+    fermer proprement les points d’injection tout en assurant une finition aérodynamique cohérente avec le modèle précédent.\\
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{figures/meca/schema3_SP-01.PNG}
+        \caption{Procédé de collage ailerons/structure avec congés en résine}
+        \label{fig:collage2_aileronsSP01}
+    \end{figure}
+\end{minipage}
 
 % Ajouter photo usinage ailerons CNC
 
-
 \textbf{\underline{Fabrication du rérain}}\\
-Le rétrain (communément "rérain") a été réalisé à partir d'un moule positif et par-dessus lequel on a possitionné 11 couches découpées en tiers afin 
-d'épouser au mieux la forme du moule pour une épaisseur désirée de 1,969mm. L'agent démoulant utilsé est deux préservatifs. 
-Le positionnement de deux bagues en fibre de verre au-dessus et au bout du tube propu guident et contraignent l'assemblage entier 
-avec le rérain. L'ensemble des pièces composite a été collé à l'AT30 slow pour obtenir les meilleures propriétés "résine" possible.
-Une fois assemblé, la finition entre le tube externe de l'étage et le rérain a été fait avec du mastic fibré, alliant performance mécanique et 
-finition optimale de rugosité de surface pour l'aérodynamisme après ponçage.
+Le rétrain (communément "rérain") a été réalisé à partir d'un moule positif et par-dessus lequel on a positionné 11 couches
+découpées en tiers afin d'épouser au mieux la forme du moule pour une épaisseur désirée de 1,969mm. L'agent démoulant utilisé est
+deux préservatifs.  Le positionnement de deux bagues en fibre de verre au-dessus et au bout du tube propu guident et contraignent
+l'assemblage entier  avec le rérain. L'ensemble des pièces composite a été collé à l'AT30 slow pour obtenir les meilleures
+propriétés "résine" possible. Une fois assemblé, la finition entre le tube externe de l'étage et le rérain a été fait avec du
+mastic fibré, alliant performance mécanique et finition optimale de rugosité de surface pour l'aérodynamisme après ponçage.
 
 \begin{figure}[H]
     \centering
@@ -85,19 +89,19 @@ finition optimale de rugosité de surface pour l'aérodynamisme après ponçage.
         \centering
         \includegraphics[width=\linewidth]{figures/meca/rerian_brut.jpg}
         \caption{Rérain brut après démoulage} % Ajoute une légende si nécessaire
-        \label{fig:maintien3}
+        \label{fig:rerain_brut}
     \end{subfigure}
     \begin{subfigure}{0.29\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/meca/rerain.jpg}
         \caption{Rérain terminé avant collage} % Ajoute une légende si nécessaire
-        \label{fig:maintien4}
+        \label{fig:rerain_fini}
     \end{subfigure}
     \begin{subfigure}{0.38\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/meca/rerain_fixe.jpg}
         \caption{Rérain terminé, collé et mastiqué } % Ajoute une légende si nécessaire
-        \label{fig:maintien4}
+        \label{fig:rerain_colle}
     \end{subfigure}
     \caption{Réalisation du rérain}
     \label{fig:rerain}
@@ -105,20 +109,23 @@ finition optimale de rugosité de surface pour l'aérodynamisme après ponçage.
 
 
 \textbf{\underline{Fabrication du tube propu}}\\
-Le tube propu sert de guide propu comme évoqué précédemment et reprend l'effort de poussée du Pro-54 6G.
-Le dimensionnement a été fait empiriquement en surestimant les forces appliquées sur la section de contact. C'est pourquoi nous avons 
-dimensionné la pièce finale à 1,432mm d'épaisseur sans mousse pour alléger la structure ; et ainsi contenir tout Pro54 6G ou plus puissant.
-Le diamètre nominal du mandrin a été agrandi pour obtenir le jeu suffisant à l'insertion du Pro54 avec étiquette et jeu sans compromettre son maintien.
 
-\begin{figure}[h!]
-    \centering
-    \includegraphics[width=0.3\textwidth]{figures/meca/tube_propu.jpg}
-    \caption{Tube porte-propulseur}
-    \label{fig:collage2_aileronsSP01}
-\end{figure}
-
-
-
+\begin{minipage}{0.50\textwidth}
+    Le tube propu sert de guide propu comme évoqué précédemment et reprend l'effort de poussée du Pro54-6G. Le dimensionnement a
+    été fait empiriquement en surestimant les forces appliquées sur la section de contact. C'est pourquoi nous avons dimensionné
+    la pièce finale à 1,432mm d'épaisseur sans mousse pour alléger la structure ; et ainsi contenir tout Pro54-6G ou plus
+    puissant. Le diamètre nominal du mandrin a été agrandi pour obtenir le jeu suffisant à l'insertion du Pro54 avec étiquette et
+    jeu sans compromettre son maintien.
+\end{minipage}
+\hfill
+\begin{minipage}{0.45\textwidth}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{figures/meca/tube_propu.jpg}
+        \caption{Tube porte-propulseur}
+        \label{fig:tube_propu}
+    \end{figure}
+\end{minipage}
 
 \newpage
 
@@ -159,14 +166,14 @@ Les deux loquets devront être vissés si utilisés, mais ne requièrent pas de 
 \subsubsubsection{Définition du système}
 
 Les besoins en termes de freinage aérodynamique sont relativement faibles. En effet, le but étant non pas de ralentir fortement la
-fusée mais simplement de créer un différencielle de trainée suffisamment importante entre les deux étages pour assurer une
-séparation prpore, sur-estimer cette trainée aurait pour conséquence d'augmenter fortement les efforts attendus sur la structure
+fusée mais simplement de créer un différentiel de trainée suffisamment importante entre les deux étages pour assurer une
+séparation propre, sur-estimer cette trainée aurait pour conséquence d'augmenter fortement les efforts attendus sur la structure
 des systèmes de séparation, et donc d'alourdir inutilement la fusée. De plus, une forte trainée pourrait engendrer une instabilité
 de la fusée lors de la séparation des étages.\\
 
 De ce fait, nous avons opté pour un système d'aérofreins de type "plaque déployable". Ce système est composé de deux bagues en
 aluminium de 7 mm d'épaisseur et du même diamètre que l'intérieur du fuselage. Entre les deux plaques, un système de bielles permet
-de déployer les aérofreins à l'aide d'un servo-moteur. Cela permet d'optenir un bon compromis entre la simplicité mécanique, le
+de déployer les aérofreins à l'aide d'un servo-moteur. Cela permet d'obtenir un bon compromis entre la simplicité mécanique, le
 poids et l'efficacité aérodynamique modérée.\\
 
 \begin{minipage}{0.5\textwidth}
@@ -181,12 +188,12 @@ poids et l'efficacité aérodynamique modérée.\\
     de la fusée par 4 vis M4, soit 8 vis M4 pour le système complet tout, réparties uniformément. Les deux bagues sont vissées
     entre elles par 3 vis M5. Cela permet de maximiser la rigidité du système et de transmettre les efforts aérodynamiques à la
     structure principale de la fusée. Les aérofreins à proprement parler sont constitués de plaques en \gls{POMc} de 7 mm
-    d'épaisseur fixés entre les deux bagues à l'intéreur de rainures usinées dans chaque bague.
+    d'épaisseur fixés entre les deux bagues à l'intérieur de rainures usinées dans chaque bague.
 \end{minipage}
 
 \begin{minipage}{0.34\textwidth}
     La figure \ref{fig:aerofrein_SP02_ouvert_ferme} montre les deux positions possibles des aérofreins. Le déploiement se fait à
-    l'aide d'un servo-moteur placé à l'intérieur du fuselage et relié aux plaques par des bièles. Une rotation de 120° des plaques
+    l'aide d'un servo-moteur placé à l'intérieur du fuselage et relié aux plaques par des bielles. Une rotation de 120° des plaques
     permet de passer de la position fermée à la position ouverte.
 \end{minipage}
 \hfill
@@ -208,7 +215,7 @@ poids et l'efficacité aérodynamique modérée.\\
     \end{figure}
 \end{minipage}
 
-\begin{minipage}{0.55\textwidth}
+\begin{minipage}{0.5\textwidth}
     \centering
     \begin{tikzpicture}
         
@@ -236,7 +243,7 @@ poids et l'efficacité aérodynamique modérée.\\
         \draw [red, ->, line width=1.5] (bague_bas_lbl.west)  -- (+2.00, -4.00);
 
     \end{tikzpicture}
-    \captionof{figure}{Vu éclatée du système d'aérofrein d'SP-02}
+    \captionof{figure}{Vue éclatée du système d'aérofrein d'SP-02}
     \label{fig:aerofrein_SP02_eclate}
 \end{minipage}
 \hfill
@@ -372,7 +379,7 @@ trouve en annexe \ref{sec:annexe_cfd}.
 \newpage
 
 \subsubsection{Définition du système d'ouverture/parachute}
-\label{subsec:defpara}
+\label{subsec:def_para1}
 
 Dans l'objectif de récupération de chaque étage, nous devons définir et valider nos deux systèmes de sauvegarde des lanceurs.
 Ceux-ci sont définis par des trappes latérales actionnées par un servomoteur chacun.\\
@@ -397,25 +404,25 @@ la trappe et lors de l’ouverture.
         \centering
         \includegraphics[width=\linewidth]{figures/meca/para_etage1-1.png}
         \caption{Position verrouillée}
-        \label{fig:para_etage1-1}
+        \label{fig:ouverture_etage1-1}
     \end{subfigure}
     \begin{subfigure}{0.3\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/meca/para_etage1-2.png}
         \caption{Servomoteur à mi-course}
-        \label{fig:para_etage1-2}
+        \label{fig:ouverture_etage1-2}
     \end{subfigure}
     \begin{subfigure}{0.3\textwidth} % Réduire légèrement pour éviter le débordement
         \centering
         \includegraphics[width=\linewidth]{figures/meca/para_etage1-3.png}
         \caption{Position ouverte}
-        \label{fig:para_etage1-3}
+        \label{fig:ouverture_etage1-3}
     \end{subfigure}
-    \caption{Bloc électronique du premier étage sur \acrshort{CATIA}}
-    \label{fig:para_etage1_SP02}
+    \caption{Système d'ouverture de la trappe du premier étage sur \acrshort{CATIA}}
+    \label{fig:ouverture_etage1}
 \end{figure}
  
-De plus, le crochet (visible en bleu foncé sur la figure \autoref{fig:para_etage1_SP02}) est contraint dans toutes les translations 
+De plus, le crochet (visible en bleu foncé sur la \autoref{fig:ouverture_etage1}) est contraint dans toutes les translations 
 grâce à un trou concentrique dans la bague en aluminium (ici en bleu clair). L'unique mouvement possible est alors 
 la rotation souhaitée dans l'axe x du lanceur.\\
 
@@ -423,7 +430,7 @@ La spécificité du bloc de cet étage est la forme de la cage en cuillère visi
 au mieux la masse et une sortie du parachute plus efficiente, tout en facilitant son intégration dans le lanceur 
 avec notamment le bloc aérofreins juste en-dessous. La conception a été réalisée pour une fabrication 
 en composite et compatible en matériau polymère tel PETG. La configuration matériau retenue est le composite après avoir validé la 
-méthode de fabrication en composite (surtoût dans le rayon minimal entre les 
+méthode de fabrication en composite (surtout dans le rayon minimal entre les 
 différentes couches). L'épaisseur de cette dernière est de 2,5mm en PETG ; et réduite à 1,2mm en fibre de verre.\\
 
 \underline{Réalisation de la cage en fibre de verre}\\
@@ -436,7 +443,7 @@ différentes couches). L'épaisseur de cette dernière est de 2,5mm en PETG ; et
     stabilité de la trappe en position fermée, évitant son enfoncement ou déformation axiale.\\
 
     Pour permettre sa fabrication, nous avons fait le choix de réaliser le moule en PLA (simplification et rapidité d'usinage), et 
-    dont l'agent démoulant appliqué est de la WAX (Cf. \autoref{fig:para_etage1-1}) -- non toxique et simple d'application -- sur l'ensemble de la surface à résiner.
+    dont l'agent démoulant appliqué est de la WAX (Cf. \autoref{fig:cage_alpha-1}) -- non toxique et simple d'application -- sur l'ensemble de la surface à résiner.
     Les morceaux de fibre de verre sont ici découpés de deux manières : soit il servira dans la direction \textcolor{YellowOrange}{longitudinale}, dans l'axe du lanceur, soit dans l'axe \textcolor{blue}{circonférentiel} (Cf. flèches de la \autoref{fig:CAO_moule_cage1}). La combinaison des deux constitue une couche complète et renforcée pour pallier toute déformation excessive.\\
 \end{minipage}
 \hfill
@@ -447,43 +454,43 @@ différentes couches). L'épaisseur de cette dernière est de 2,5mm en PETG ; et
     \label{fig:CAO_moule_cage1}
 \end{minipage}
 
-Une fois la WAX appliquée et la première couche appliquée, nous avons répété l'opération de superpostion des morceaux de fibre tout en respectant l'alternance entre morceau de direction \textcolor{YellowOrange}{longitudinale} et morceau de direction \textcolor{blue}{circonférentielle}.
+Une fois la WAX appliquée et la première couche appliquée, nous avons répété l'opération de superposition des morceaux de fibre tout en respectant l'alternance entre morceau de direction \textcolor{YellowOrange}{longitudinale} et morceau de direction \textcolor{blue}{circonférentielle}.
 \begin{figure}[H]
     \centering
     \begin{subfigure}{0.3\textwidth} % Réduire légèrement pour éviter le débordement
         \centering
         \includegraphics[width=\linewidth]{figures/meca/cage_alpha1.jpg}
         \caption{WAX sur le moule}
-        \label{fig:para_etage1-1}
+        \label{fig:cage_alpha-1}
     \end{subfigure}
     \begin{subfigure}{0.3\textwidth}
         \centering
         \includegraphics[width=\linewidth]{figures/meca/cage_alpha2.jpg}
         \caption{Vue de face}
-        \label{fig:para_etage1-2}
+        \label{fig:cage_alpha-2}
     \end{subfigure}
     \begin{subfigure}{0.3\textwidth} % Réduire légèrement pour éviter le débordement
         \centering
         \includegraphics[width=\linewidth]{figures/meca/cage_alpha4.jpg}
         \caption{Vue de dessus}
-        \label{fig:para_etage1-3}
+        \label{fig:cage_alpha-3}
     \end{subfigure}
-    \caption{Bloc parachute du premier étage sur \acrshort{CATIA}}
-    \label{fig:para_etage1_SP02}
+    \caption{Réalisation de la cage parachute du premier étage en fibre de verre}
+    \label{fig:cage_alpha}
 \end{figure}
 
 Cette forme-ci de moule a engendré deux soucis lors de la fabrication :
 \begin{itemize}
-    \item Un surplus de résine s'est accumulé au niveau de la cuillière. Un moule positif aurait permis une répartition plus homogène lors de l'application de la résine et enfin lors de la mise sous vide
-    \item Les bords se décollaient très souvent (largeur pas assez suffisante pour tomber sur le moule par gravité), la forme en moule positif aurait pû améliorer ce problème.\\
+    \item Un surplus de résine s'est accumulé au niveau de la cuillère. Un moule positif aurait permis une répartition plus homogène lors de l'application de la résine et enfin lors de la mise sous vide
+    \item Les bords se décollaient très souvent (largeur pas assez suffisante pour tomber sur le moule par gravité), la forme en moule positif aurait pu améliorer ce problème.\\
 \end{itemize}
 
-Des améliorations seront à noter dans la forme externe des congés. En effet, la marge de PLA dont la courbure est parfaite pour la pièce finale aurait pû être légèrement prolongée afin d'éviter tout désagrément lors de la découpe finale après démoulage. 
+Des améliorations seront à noter dans la forme externe des congés. En effet, la marge de PLA dont la courbure est parfaite pour la pièce finale aurait pu être légèrement prolongée afin d'éviter tout désagrément lors de la découpe finale après démoulage. 
 
 
 \newpage
 \begin{minipage}{0.5\textwidth}
-    Les composants utilsés lors de la mise sous vide sont les suivants :
+    Les composants utilisés lors de la mise sous vide sont les suivants :
     \begin{itemize}
         \item Joint d'étanchéité | ST150 Vacuum Bagging sealant tape
         \item Film de mise sous vide | VB160 Vacuum bagging film LFT
@@ -498,7 +505,8 @@ Des améliorations seront à noter dans la forme externe des congés. En effet, 
 \begin{minipage}{0.5\textwidth}
     \centering
     \includegraphics[width=\textwidth]{figures/meca/mise_sous_vide.png}
-    \label{fig:mise_sous_vide}
+    \captionof{figure}{Empilement des consommables de mise sous vide}
+    \label{fig:mise_sous_vide_cage1}
 \end{minipage}
 
 Nous avons donc ici la mise sous vide finale nous permettant de sortir l'air et de comprimer l'ensemble des couches à la forme souhaitée. 
@@ -523,17 +531,17 @@ Nous avons donc ici la mise sous vide finale nous permettant de sortir l'air et 
         \caption{Zoom sur le haut}
         \label{fig:para_etage1-6}
     \end{subfigure}
-    \caption{Bloc parachute du premier étage sur \acrshort{CATIA}}
+    \caption{Cage parachute du premier étage après démoulage}
     \label{fig:para_etage1_SP02-2}
 \end{figure}
 
-Une fois démoulé, les découpes des morceaux éxcédants ont pu être retirés puis la cage poncée pour l'installation sur la bague de retenue du parachute.\\
+Une fois démoulé, les découpes des morceaux excédents ont pu être retirés puis la cage poncée pour l'installation sur la bague de retenue du parachute.\\
 
 
 \underline{Usinage de la bague de retenue du parachute}\\
 
 Pour pouvoir usiner les deux côtés, nous avons ajouté quatre trous pour des pions de positionnement afin d'aligner au mieux le brut sur le mortier de la CNC.\\
-Cela nous a permis d'usiner un côté puis le second tout en gardant le trou princpial concentrique avec le diamètre externe.\\
+Cela nous a permis d'usiner un côté puis le second tout en gardant le trou principal concentrique avec le diamètre externe.\\
 \begin{figure}[H]
     \centering
     \begin{subfigure}{0.3\textwidth} % Réduire légèrement pour éviter le débordement
@@ -556,9 +564,9 @@ La masse globale de la pièce a été minimisée tout en résistant à la charge
 
 
 \underline{Usinage du crochet et du loquet du servomoteur}\\
-Comme défini dans la figure \autoref{fig:para_etage1_SP02}, le loquet et le crochet se verrouillent de par leur géométrie. Le mouvement est un pivot statique et requiert une rigidité adéquate pour la bonne fermeture et son maintien.
+Comme défini sur la \autoref{fig:ouverture_etage1}, le loquet et le crochet se verrouillent de par leur géométrie. Le mouvement est un pivot statique et requiert une rigidité adéquate pour la bonne fermeture et son maintien.
 Nous avons fait le choix de l'usiner en aluminium dans des plaques de 10 mm d'épaisseur directement via la CNC du Fablab.\\
-Nous avons pû procéder à la réalisation du fichier adéquat pour l'ensemble des opérations d'usinage, de fraisage\ldots
+Nous avons pu procéder à la réalisation du fichier adéquat pour l'ensemble des opérations d'usinage, de fraisage\ldots
 \begin{figure}[!ht]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/meca/usinage_loquets.png}
@@ -611,7 +619,7 @@ Le parachute est ainsi dimensionné pour nos cas de redescente, et confirme les 
 \underline{Choix des cordes du parachute du premier étage}\\
 Les cordes utilisées pour la retenue du parachute sont les suivantes :
 \begin{itemize}
-    \item La corde princpale (fusée vers émérillon et émérillon vers trappe) : \href{https://www.kanirope.fr/liros-d-pro-xtr-dyneema-sk99-5mm-au-metre-couleur-argent-12x-tressee}{Liros D-PRO XTR Dyneema SK99 ø5mm} | Longueur 2,00 m | Résistance en traction : 3200 kg (datasheet)
+    \item La corde principale (fusée vers émérillon et émérillon vers trappe) : \href{https://www.kanirope.fr/liros-d-pro-xtr-dyneema-sk99-5mm-au-metre-couleur-argent-12x-tressee}{Liros D-PRO XTR Dyneema SK99 ø5mm} | Longueur 2,00 m | Résistance en traction : 3200 kg (datasheet)
     \item Les suspentes (émérillon vers parachute) : \href{https://www.sierrafoxhobbies.com/fr/2375-cordon-kevlar-2-mm.html}{Cordon Kevlar ø2mm ignifugé} | Longueur par suspente : 0,80 cm | Résistance en traction : > 50 kg (mesure expérimentale x5) \\
 \end{itemize}
 
@@ -660,7 +668,7 @@ Dans notre cas, nous avons neuf éléments 'électroniques' (cartes électroniqu
         \centering
         \includegraphics[width=\linewidth]{figures/meca/visu_bloc_elec_1-1.png}
         \caption{Vue isométrique}
-        \label{fig:eleec_etage1-1}
+        \label{fig:elec_etage1-1}
     \end{subfigure}
     \begin{subfigure}{0.3\textwidth}
         \centering
@@ -675,7 +683,7 @@ Dans notre cas, nous avons neuf éléments 'électroniques' (cartes électroniqu
         \label{fig:elec_etage1-3}
     \end{subfigure}
     \caption{Bloc électronique du premier étage sur \acrshort{CATIA}}
-    \label{fig:para_etage1_SP02}
+    \label{fig:elec_etage1}
 \end{figure}
 
 L'ensemble est fixé au bloc central qui sera fixé directement à la peau porteuse à l'aide de quatre vis M5x12mm.\\

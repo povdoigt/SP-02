@@ -38,10 +38,10 @@ Selon la règle et le cas de figure, nous définirons une validation par calcul 
 
 \subsubsection{Flèche}
 \label{subsubsec:premier_etage}
-La première règle la plus critique dans un projet de fusée biétage étant la flèche. Nous appelons flèche la distance pour laquelle le corps de la fusée entière s'incline par rapport à sa position théorique à l'horizontale.
-Nous devons valider selon la longueur totale un pourcetage en statique et en dynamique.\\
+La règle la plus critique dans un projet de fusée bi-étage est celle concernant la flèche. Nous appelons flèche la distance pour laquelle le corps de la fusée entière s'incline par rapport à sa position théorique à l'horizontale.
+Nous devons valider selon la longueur totale un pourcentage en statique et en dynamique.\\
 
-Dans nos estimations, nous avons estimé une masse totale inférieure à 8,00 kg et nous déterminons une masse pour notre calcul dynamique et ainsi avoir un coefficent de sécurité qui sera bénéfique pour le jeu dans le système de sépération.\\
+Dans nos estimations, nous avons estimé une masse totale inférieure à 8,00 kg et nous déterminons une masse pour notre calcul dynamique et ainsi avoir un coefficient de sécurité qui sera bénéfique pour le jeu dans le système de séparation.\\
 
 Afin de déterminer la force à appliquer à un mètre, on calcule le couple créé par le poids de la fusée au niveau de la base de
 l’étage inférieur.
@@ -66,7 +66,7 @@ l’étage inférieur.
         \draw [<->, > = stealth, black] (-7.2, -1.25) -- (+5.800, -1.25) node [midway, fill = white] {1,960m} ;
     \end{tikzpicture}
     \caption{Schéma de calcul du couple exercé au niveau de la base du premier étage}
-    \label{fig:placeholder}
+    \label{fig:couple_base_etage1}
 \end{figure}
 
 \begin{align*}
@@ -79,7 +79,7 @@ l’étage inférieur.
 \end{align*}
 On a donc un couple de $-79,895\ N\cdotp m$, ce qui équivaut a :
 $$\frac{|-79,895|}{9,81} = m_{test} \approx 8,144\ kg$$
-$m_{test}$ étant la valeur de la masse à appliqués à un mètre du point d'encastrement pour reproduire le même couple.
+$m_{test}$ étant la valeur de la masse à appliquer à un mètre du point d'encastrement pour reproduire le même couple.
 Notre estimation de masse étant approximative, nous avons décidé d’arrondir la charge $m_{test}$ à $10\ kg$.\\
 
 \underline{Validation physique (avant RCE3)}\\
@@ -137,7 +137,7 @@ La résistance transversale permet de confirmer deux choses :
 	\item La résistance de la plaque caractérisant l'aileron et de sa fixation au tube
 	\item La déformation de l'aileron, dont la flèche maximale autorisée est inférieure à 10°
 \end{itemize}
-La prise de mesure se fait de la manière suivante : les ailerons sont posés proche de chaque saumon et une force est appliquée sur le tube. À noter que cette force appliquée équivant à deux alierons. Soit donc la formule suivante :
+La prise de mesure se fait de la manière suivante : les ailerons sont posés proche de chaque saumon et une force est appliquée sur le tube. À noter que cette force appliquée équivaut à deux ailerons. Soit donc la formule suivante :
 \begin{align*}
     F &= 0,1 \times S_{aileron} \times V_{max}^2 \\
     F &= 0,1 \times (2,103 \times 10^{-2}) \times 176^2 \\
@@ -152,7 +152,7 @@ Ayant des ailerons en composite sur tube composite, nous avons fait le choix de 
 \newpage
 
 \subsubsection{Définition du système d'ouverture/parachute}
-\label{subsec:defpara}
+\label{subsec:defpara_cdc}
 
 Dans l'objectif de récupération de chaque étage, nous devons définir et valider nos deux systèmes de sauvegarde des lanceurs.
 Ceux-ci sont définis par des trappes latérales actionnées par un servomoteur chacun.\\
