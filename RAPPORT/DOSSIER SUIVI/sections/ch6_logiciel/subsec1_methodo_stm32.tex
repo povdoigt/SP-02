@@ -3,7 +3,8 @@
 Le séquenceur et l'expérience APEX reposent tous deux sur des microcontrôleurs de la famille STM32, développés au moyen des
 outils fournis par STMicroelectronics. Avant de détailler le fonctionnement logiciel propre à chacun de ces deux systèmes,
 cette section présente les principes généraux qui structurent leur développement : l'environnement de génération de code
-STM32Cube, l'organisation du dépôt logiciel, et les deux paradigmes d'exécution employés sur le projet.
+STM32Cube, l'organisation du dépôt logiciel, et une présentation des deux modèles d'exécution utilisés (boucle séquentielle /
+ RTOS).
 
 \subsubsection{Le framework STM32Cube et la couche d'abstraction matérielle (\acrshort{HAL})}
 
@@ -34,8 +35,8 @@ primaire (oscillateur interne ou quartz externe), un ensemble de multiplicateurs
 du c\oe{}ur, puis celles des différents bus internes auxquels sont rattachés les périphériques. C'est de cette arborescence que
 découlent, entre autres, la période des minuteries, la vitesse des liaisons série et celle des bus de communication. Un réglage
 inadapté ne se traduit généralement pas par une erreur de compilation, mais par un comportement temporel erroné à l'exécution,
-ce qui rend sa vérification d'autant plus importante. STM32CubeMX en propose une représentation graphique complète, dans laquelle chaque
-fréquence intermédiaire est affichée et contrôlée vis-à-vis des limites du composant.
+ce qui rend sa vérification d'autant plus importante. STM32CubeMX en propose une représentation graphique complète, dans laquelle
+chaque fréquence intermédiaire est affichée et contrôlée vis-à-vis des limites du composant.
 
 \begin{figure}[H]
     \centering
@@ -103,8 +104,8 @@ bas niveau que du monde Arduino, et fait reposer l'intégralité de la maintenan
 \newpage
 
 \subsubsection{Organisation du dépôt : \texttt{Core}, \texttt{UserProjects} et \texttt{UserLibraries}}
-
 \label{subsub:log_methodo_depot}
+
 Le développement de plusieurs cartes distinctes, chacune donnant lieu à un programme de vol et à une série de programmes de
 test, impose une organisation de dépôt répondant à trois besoins :\\
 \begin{itemize}
@@ -296,8 +297,8 @@ sous-système isolément sans avoir à interpréter le comportement du programme
 \newpage
 
 \subsubsection{Boucle séquentielle et système d'exploitation temps réel}
-
 \label{subsub:log_methodo_rtos}
+
 Au-delà de cette organisation commune, le séquenceur et l'expérience APEX diffèrent sur un point structurant : le modèle
 d'exécution retenu pour la boucle \texttt{loop()}.\\
 
