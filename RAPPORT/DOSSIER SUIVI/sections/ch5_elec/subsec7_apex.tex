@@ -286,7 +286,9 @@ lien le plus fiable de la chaîne.
  
 Le \acrfull{FSK} code l'information par le décalage de la porteuse autour de sa valeur nominale. Sans étalement de spectre, il
 ne bénéficie d'aucun gain de traitement, mais accepte des débits bien supérieurs : jusqu'à \SI{300}{\kilo bit\per\second} sur le
-\verb|SX1276|, largement de quoi couvrir les \SI{101.6}{\kilo bit\per\second} produits par l'expérience. La sensibilité,
+\verb|SX1276|. Le canal \acrshort{FSK} étant partagé par les deux étages, il doit cependant écouler deux fois les
+\SI{101.6}{\kilo bit\per\second} produits par l'expérience, soit environ \SI{203}{\kilo bit\per\second} hors en-têtes, ce qui impose
+de travailler aux débits les plus élevés du composant. La sensibilité,
 d'environ \SI{-118}{\dBm} à bas débit, se dégrade toutefois à mesure que celui-ci augmente.\\
  
 La chaîne met en œuvre la variante \acrfull{GFSK}, dans laquelle le signal modulant est mis en forme par un filtre gaussien. Ce

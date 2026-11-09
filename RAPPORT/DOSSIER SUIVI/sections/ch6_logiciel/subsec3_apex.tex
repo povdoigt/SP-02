@@ -1,31 +1,463 @@
 \subsection{Expérience}
-\label{sub:log_exp}
+\label{subsec:log_apex}
+
+Cette section présente le logiciel embarqué du module \gls{APEX}. Son développement n'a pas pu être mené à terme avant la
+campagne de lancement : le code qui a finalement volé est une version simplifiée, préparée sur place, qui se
+contente d'enregistrer en mémoire flash les mesures du \texttt{BMI088} au sein d'une simple boucle séquentielle, sans
+\acrshort{RTOS} (section \ref{subsub:campagne_jeudi}). Ce qui suit ne décrit donc pas ce code de vol, mais l'architecture
+visée pour le logiciel complet et les mécanismes conçus pour la réaliser. Chacune des briques présentées a été étudiée et
+testée individuellement, sans que leur assemblage en un logiciel complet n'ait jamais abouti. La section en présente
+successivement l'organisation générale, le partage des périphériques, la gestion des flux de données, la chaîne de
+télémesure et le protocole d'échange avec le séquenceur.
+
+\subsubsection{Présentation générale et organisation multitâche}
+\label{subsub:log_exp_presentation}
+
+Le logiciel embarqué du module \gls{APEX} a pour mission de produire les données de vol de l'expérience décrite en section
+\ref{subsec:experience}. Il acquiert l'ensemble des capteurs, regroupe leurs mesures en un flux unique cadencé à
+\SI{100}{\hertz}, l'enregistre en mémoire flash et l'émet vers le sol par les deux chaînes de télémesure. Il reçoit par
+ailleurs du séquenceur le journal des événements de vol, afin de dater les actions qui influent sur la trajectoire de
+l'étage. \gls{APEX} reste en revanche un observateur : tout au plus, il peut commander l'allumage et l'extinction des
+caméras embarquées, elles-mêmes passives. Aucune de ses sorties n'agit sur le déroulement du vol, entièrement assuré par
+les séquenceurs.\\
+
+À terme, ce flux avait vocation à alimenter, directement à bord, l'algorithme d'estimation de la trajectoire en temps réel
+qui constitue l'objectif premier de l'expérience. Faute de temps, cet algorithme n'a fait l'objet d'aucune étude : il n'est
+évoqué ici que pour la place qu'il occupe dans l'architecture et pour les contraintes qu'il lui impose. C'est de lui que
+découle la cadence de \SI{100}{\hertz}, visée pour son exécution et, par extension, pour l'ensemble du logiciel.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/elec/apex_logiciel_syno.drawio.pdf}
+    \caption{Architecture cible du logiciel embarqué du module \gls{APEX}}
+    \label{fig:apex_logiciel_syno}
+\end{figure}
+
+Le flux de données traverse le logiciel de gauche à droite (figure \ref{fig:apex_logiciel_syno}), en trois familles de
+tâches distinguées par leur couleur :
+
+\begin{itemize}
+    \item \textbf{L'acquisition}, en bleu : une tâche par interface d'entrée, capteur ou séquenceur. Chacune dialogue avec
+    son composant et publie ses mesures, datées, sur un canal de données qui lui est propre.\\
+
+    \item \textbf{Le traitement}, en vert : une tâche de synchronisation compose toutes les \SI{10}{\milli\second} un paquet
+    regroupant, pour chaque source, un échantillon pris dans une fenêtre centrée sur l'instant
+    considéré. Ce paquet de données brutes a vocation à être enrichi par les traitements (correction \acrshort{GNSS}, fusion de données), non étudiés et représentés en
+    pointillés.\\
+
+    \item \textbf{L'exploitation}, en orange : les tâches consommatrices, abonnées au flux final, l'enregistrent en mémoire
+    flash ou l'émettent par télémesure, chacune à son propre rythme. D'autres consommateurs peuvent s'y ajouter sans que
+    les tâches en amont n'aient à être modifiées.
+\end{itemize}
+
+Ces trois familles ne communiquent qu'au travers des canaux de données, selon un mécanisme de publication et d'abonnement
+détaillé en section \ref{subsub:log_exp_flux}.
+
+\paragraph*{Pourquoi un \acrshort{RTOS}} Le principe d'un système d'exploitation temps réel a été présenté en section
+\ref{subsub:log_methodo_rtos}. Son choix pour Apex découle de deux constats.\\
+
+Le premier est un retour d'expérience du module Unknown \cite{SP01}, dont le logiciel était écrit en boucle séquentielle. Avec
+seulement deux capteurs actifs, le récepteur \acrshort{GNSS}, une mémoire flash et la télémesure, la période de sa boucle
+avoisinait déjà les \SI{20}{\milli\second}. Une large part de ce temps était consommée par la télémesure, à attendre activement
+la fin de chaque émission radio sans que le processeur ne puisse rien faire d'autre. Apex démultiplie le nombre d'interfaces à
+servir : trois accéléromètres, un gyromètre, un magnétomètre, jusqu'à trois baromètres, la centrale inertielle \texttt{WT901B},
+le récepteur \acrshort{GNSS} et le séquenceur, auxquels s'ajoutent la mémoire flash et deux transceivers radios. Toutes ces
+interfaces doivent de plus être échantillonnées toutes les \SI{10}{\milli\second}. Transposée telle quelle, l'architecture
+d'Unknown était donc hors de portée. Isoler la télémesure dans une tâche dédiée, exécutée de manière concurrente au reste du
+logiciel, est apparu comme la réponse la plus naturelle à ce problème : pendant qu'elle attend la radio, cette tâche est
+suspendue et le processeur reste disponible pour les autres.\\
+
+Le second tient à l'algorithme d'estimation de trajectoire. Celui-ci doit être alimenté à cadence fixe par un flux de
+données cohérent, alors que l'acquisition, l'enregistrement, la télémesure et les traitements doivent cohabiter. En boucle
+séquentielle, ces briques partagent un unique fil d'exécution : la durée de chacune se répercute sur toutes les autres, et
+l'ajout ou la modification de l'une d'elles remet en cause le budget temporel de l'ensemble. Découpé en tâches
+indépendantes, le logiciel échappe à cette rigidité : chaque brique est écrite, testée et dimensionnée isolément, et c'est
+l'ordonnanceur, non l'ordre d'écriture du code, qui arbitre leur exécution.
+
+\paragraph*{Modèle d'exécution} Le \texttt{main} générique présenté en section \ref{subsub:log_methodo_depot} reste valable
+sur Apex, à une différence près : une fois le matériel initialisé, il ne cède pas la main à une boucle \texttt{loop()} mais
+au noyau FreeRTOS, qui ne la rend jamais.\\
+
+\hspace*{-\parindent}%
+\begin{minipage}{0.6\textwidth}
+    \begin{lstlisting}[language=C, frame=tb]
+// main.c
+int main(void) {
+    HAL_Init();
+    SystemClock_Config();
+    MX_GPIO_Init();
+    ...
+
+    osKernelInitialize();
+    MX_FREERTOS_Init();
+    osKernelStart();
+    // jamais atteint
+}
+
+// freertos.c
+void MX_FREERTOS_Init(void) {
+    ...
+    osThreadNew(StartDefaultTask, ...);
+    setup_pre_kernel();
+}
+
+void StartDefaultTask(void *arg) {
+    setup();
+    osThreadExit();
+}
+    \end{lstlisting}
+\end{minipage}
+\hfill
+\begin{minipage}{0.35\textwidth}
+    La fonction \texttt{setup()} du projet est exécutée par la première tâche créée, alors que le noyau est déjà démarré.
+    Elle peut donc recourir à l'ensemble des services du \acrshort{RTOS} (attentes, sémaphores, lancement de tâches) pour
+    initialiser les composants et lancer les tâches applicatives, après quoi la tâche qui l'exécute se termine.\\
+
+    Il n'existe donc pas de \texttt{loop()} : tout traitement destiné à durer pendant le vol prend la forme d'une tâche
+    persistante, lancée par \texttt{setup()}.\\
+
+    Un second point d'entrée, \texttt{setup\_pre\_kernel()}, est appelé avant le démarrage du noyau, lorsqu'aucune tâche ne
+    s'exécute encore. Facultatif, il permet de créer les objets qui doivent exister avant toute tâche.
+\end{minipage}
+
+\vspace{0.4cm}
+
+\paragraph*{Allocation statique} L'ensemble du logiciel est enfin écrit sans aucune allocation dynamique de mémoire. FreeRTOS est
+configuré sans tas (\textit{heap}), et toute la mémoire nécessaire (piles et blocs de contrôle des tâches, sémaphores, tampons
+des canaux de données) est réservée statiquement, dès la compilation. C'est la pratique usuelle en logiciel embarqué critique,
+que les règles de codage MISRA C formalisent en proscrivant l'usage de \texttt{malloc} et \texttt{free}. Trois raisons la
+justifient :
+
+\begin{itemize}
+    \item \textbf{Le déterminisme temporel} : la durée d'une allocation dynamique dépend de l'état du tas, et l'allocation peut
+    échouer en plein vol ;
+    \item \textbf{L'absence de fragmentation} : des allocations et libérations répétées finissent par morceler la mémoire libre,
+    jusqu'à faire échouer une demande pourtant inférieure à la quantité de mémoire disponible ;
+    \item \textbf{Un budget mémoire connu dès l'édition des liens} : un dépassement de la \acrshort{RAM} est détecté à la
+    compilation, au sol, et non à l'exécution.
+\end{itemize}
 
 
-\subsubsection{Présentation générale}
+\subsubsection{Partage des périphériques}
+\label{subsub:log_exp_periph}
 
+Dans l'architecture présentée en section \ref{subsub:log_exp_presentation}, chaque interface d'entrée est servie par sa propre
+tâche d'acquisition. Les composants, eux, ne disposent pas chacun d'une liaison dédiée avec le microcontrôleur, la plupart se
+partagent un même bus de communication. Plusieurs tâches exécutées de manière concurrente sont donc amenées à solliciter le même
+bus, et c'est au logiciel de garantir que leurs échanges ne s'y entremêlent jamais.
 
-\subsubsection{\acrfull{RTOS}}
+\paragraph*{Inventaire des bus} Le microcontrôleur dialogue avec ses périphériques au travers de six bus, répartis entre les
+cartes Apex, ApexEx et Pitot (figure \ref{fig:apex_bus_pieuvre}).
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/elec/apex_bus_pieuvre.drawio.pdf}
+    \caption{Bus de communication du module \gls{APEX} et répartition des composants entre les cartes}
+    \label{fig:apex_bus_pieuvre}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Trois bus \acrshort{SPI}.} SPI1 est le plus sollicité : il dessert l'accéléromètre et le gyromètre du
+    \texttt{BMI088}, l'accéléromètre \texttt{ADXL375} et le transceiver \texttt{RFM95W}, chacun sélectionné par sa propre ligne
+    \acrshort{CS}. SPI2 est réservé à la mémoire flash \texttt{W25Q512}, et SPI3 au transceiver \texttt{LoRa1276F30} de la carte
+    ApexEx.\\
+
+    \item \textbf{Un bus \acrshort{I2C}.} I2C3 relie le baromètre \texttt{BMP388}, l'accéléromètre et le magnétomètre du
+    \texttt{LSM303AGR}, ainsi que les deux baromètres \texttt{ILPS28QSW} des cartes ApexEx et Pitot. Ces deux derniers partageant
+    la même adresse, ils sont placés derrière le multiplexeur \texttt{PCA9540} (section \ref{subsubsubsec:apex_pb_bus}).\\
+
+    \item \textbf{Deux liaisons \acrshort{UART}.} USART1 relie le microcontrôleur au seul récepteur \acrshort{GNSS}. USART6
+    traverse le connecteur vingt points jusqu'au multiplexeur \texttt{TMUX1136}, qui l'aiguille vers la centrale inertielle
+    \texttt{WT901B} ou vers le séquenceur. Ce dernier dispose en outre d'une ligne d'interruption pour signaler ses événements.
+\end{itemize}
+
+\newpage
+
+\vspace{-0.2cm}
+
+\paragraph*{Charge des bus} Pour évaluer l'occupation de chaque bus, on se place dans le cas où toutes les interfaces sont
+échantillonnées à \SI{100}{\hertz}, soit une période de \SI{10}{\milli\second}. La durée d'un échange se déduit du nombre
+d'octets qui transitent sur le bus et de sa fréquence d'horloge. Chaque octet occupe huit périodes d'horloge en
+\acrshort{SPI}, et neuf en \acrshort{I2C}, où il est suivi d'un bit d'acquittement. Les octets comptés incluent ceux que le
+protocole ajoute aux données : octets de commande et d'adresse en \acrshort{SPI}, adresses du composant et du registre en
+\acrshort{I2C}\footnote{Une lecture \acrshort{I2C} de $n$ octets dans les registres d'un composant commence par trois octets
+de service : l'adresse du composant, le numéro du registre à lire, puis de nouveau l'adresse du composant pour passer en
+lecture. Elle occupe donc $9(n + 3)$ périodes d'horloge. Une simple écriture, comme la sélection d'une voie du
+\texttt{PCA9540}, se limite à l'adresse du composant suivie de l'octet écrit. Les conditions de début, de redémarrage et de
+fin d'échange, qui n'ajoutent que quelques périodes, sont négligées.}. Le tableau \ref{tab:apex_charge_bus} ne retient que le
+temps de transfert sur la ligne, sans le surcoût logiciel propre à chaque échange. Pour la mémoire flash et la radio
+\acrshort{LORA}, il se place dans le cas le plus défavorable : une page programmée et une trame chargée au cours de la même
+période.
+
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{ll>{\raggedright\arraybackslash}Xccc}
+        \hline
+        Bus & Composant & Échange & Octets & Transfert & Occupation \\
+        \hline
+        \multirow{5}{*}{\begin{tabular}[c]{@{}l@{}}SPI1\\\SI{3}{\mega\hertz}\end{tabular}}
+            & \texttt{BMI088} & accélérations & 8 & \SI{21}{\micro\second} & \SI{0.2}{\percent} \\
+            & \texttt{BMI088} & vitesses angulaires & 7 & \SI{19}{\micro\second} & \SI{0.2}{\percent} \\
+            & \texttt{ADXL375} & accélérations & 7 & \SI{19}{\micro\second} & \SI{0.2}{\percent} \\
+            & \texttt{RFM95W} & trame \acrshort{LORA} de 128 octets et registres & 139 & \SI{371}{\micro\second}
+                & \SI{3.7}{\percent} \\
+            \cline{2-6}
+            & \textbf{Total} & & 161 & \SI{429}{\micro\second} & \SI{4.3}{\percent} \\
+        \hline
+        \begin{tabular}[c]{@{}l@{}}SPI2\\\SI{24}{\mega\hertz}\end{tabular}
+            & \texttt{W25Q512} & programmation d'une page de 256 octets et commandes & 266 & \SI{89}{\micro\second}
+                & \SI{0.9}{\percent} \\
+        \hline
+        \begin{tabular}[c]{@{}l@{}}SPI3\\\SI{3}{\mega\hertz}\end{tabular}
+            & \texttt{LoRa1276F30} & trame \acrshort{GFSK} de 127 octets et registres & 138 & \SI{368}{\micro\second}
+                & \SI{3.7}{\percent} \\
+        \hline
+        \multirow{7}{*}{\begin{tabular}[c]{@{}l@{}}I2C3\\\SI{100}{\kilo\hertz}\end{tabular}}
+            & \texttt{BMP388} & pression et température & 14 & \SI{1.26}{\milli\second} & \SI{12.6}{\percent} \\
+            & \texttt{LSM303AGR} & accélérations & 9 & \SI{0.81}{\milli\second} & \SI{8.1}{\percent} \\
+            & \texttt{LSM303AGR} & champ magnétique & 9 & \SI{0.81}{\milli\second} & \SI{8.1}{\percent} \\
+            & \texttt{PCA9540} & deux changements de voie & $2 \times 2$ & \SI{0.36}{\milli\second} & \SI{3.6}{\percent} \\
+            & \texttt{ILPS28QSW} (ApexEx) & pression et température & 8 & \SI{0.72}{\milli\second} & \SI{7.2}{\percent} \\
+            & \texttt{ILPS28QSW} (Pitot) & pression et température & 8 & \SI{0.72}{\milli\second} & \SI{7.2}{\percent} \\
+            \cline{2-6}
+            & \textbf{Total} & & 52 & \SI{4.68}{\milli\second} & \SI{46.8}{\percent} \\
+        \hline
+    \end{tabularx}
+    \caption{Occupation des bus \acrshort{SPI} et \acrshort{I2C} sur une période d'échantillonnage de \SI{10}{\milli\second}}
+    \label{tab:apex_charge_bus}
+\end{table}
+
+\vspace{-0.4cm}
+
+Les bus \acrshort{SPI} restent largement disponibles : même SPI1, le plus chargé, est libre plus de \SI{95}{\percent} du
+temps. Le bus I2C3 est en revanche occupé près de la moitié de chaque période. Sa fréquence, trente fois plus faible que celle
+de SPI1, et le surcoût de son protocole y rendent chaque échange long : près de \SI{1.3}{\milli\second} pour la seule lecture du
+\texttt{BMP388}. Une tâche qui trouve ce bus occupé peut donc devoir patienter plus d'une milliseconde, et la lecture
+successive de ses capteurs s'étale sur près de la moitié de la période. Ces attentes ne doivent pas immobiliser le processeur
+: le mécanisme de partage doit laisser la main aux autres tâches tant que le bus n'est pas disponible.\\
+
+Les liaisons \acrshort{UART} n'apparaissent pas dans ce tableau : les données y arrivent au rythme imposé par le composant, et
+non à la demande du logiciel. Le partage de USART6 entre la centrale inertielle et le séquenceur est traité avec le protocole
+d'échange avec ce dernier (section \ref{subsub:log_exp_seq}).
+
+\paragraph*{Transactions concurrentes} Tout échange avec un composant forme une transaction en trois étapes : la sélection
+du composant (ligne \acrshort{CS} abaissée en \acrshort{SPI}, adresse en tête de trame en \acrshort{I2C}), l'échange des
+octets, puis la libération. Entre la sélection et la libération, le composant sélectionné interprète tout ce qui circule sur
+le bus. Or l'ordonnanceur étant préemptif, une tâche peut perdre la main au milieu d'une transaction. Si la tâche de
+l'\texttt{ADXL375} interrompt celle du \texttt{BMI088} juste après que celle-ci a abaissé \texttt{CS\_ACC0}, les deux
+capteurs se retrouvent sélectionnés ensemble et leurs lectures sont faussées, sans que rien ne le signale.\\
+
+\vfill
+
+\newpage
+
+Chaque transaction doit donc s'exécuter d'un seul tenant vis-à-vis des autres tâches du même bus : c'est une \emph{section
+critique}. Suspendre l'ordonnanceur pendant la transaction l'assurerait, mais gèlerait tout le système, jusqu'à
+\SI{1.3}{\milli\second} pour une lecture \acrshort{I2C}. Tester en boucle un indicateur d'occupation ferait quant à lui
+consommer le processeur à la tâche en attente, défaut déjà relevé sur Unknown. Il faut suspendre cette tâche et la réveiller
+dès que le bus se libère : c'est le rôle du \emph{sémaphore binaire} de FreeRTOS, un jeton qu'une tâche prend avant
+d'utiliser le bus et rend ensuite, toute tâche qui le demande alors qu'il est pris étant suspendue jusqu'à sa restitution.
+Chaque bus reçoit le sien, pris avant la sélection et rendu après la libération.\\
+
+Reste à attendre la fin du transfert lui-même sans l'attendre activement : c'est ce que permet la mise en œuvre retenue sur
+les bus \acrshort{SPI}. Le transfert est confié à un contrôleur \acrshort{DMA}, qui déplace les octets entre la mémoire et le
+périphérique sans intervention du processeur. La tâche se suspend pendant ce temps sur un sémaphore, \textit{done}, que
+l'interruption de fin de transfert rend pour la réveiller. Chaque bus dispose ainsi de deux signaux de synchronisation :
+\begin{itemize}
+    \item \textit{use}, qui protège la transaction ;
+    \item \textit{done}, qui signale la fin de chacun de ses transferts.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/elec/apex_spi_chrono.drawio.pdf}
+    \caption{Partage du bus SPI1 entre les tâches du \texttt{BMI088} et de l'\texttt{ADXL375}}
+    \label{fig:apex_spi_chrono}
+\end{figure}
+
+Sur l'exemple de la figure \ref{fig:apex_spi_chrono}, la tâche du \texttt{BMI088} prend le bus, abaisse sa ligne
+\acrshort{CS} et lance son transfert (1). La tâche de l'\texttt{ADXL375}, qui demande le bus à son tour, est suspendue (2).
+À la fin du transfert, l'interruption réveille la tâche du \texttt{BMI088} (3), qui remonte sa ligne \acrshort{CS} et rend
+le bus (4). L'\texttt{ADXL375} effectue alors le même cycle (5 à 7). Pendant chaque transfert, le processeur reste
+disponible pour les autres tâches.\\
+
+Si l'interruption de fin de transfert ne survenait jamais, la tâche resterait suspendue en détenant le bus et bloquerait avec
+elle toutes les tâches qui l'utilisent. L'attente de \textit{done} est donc bornée à deux fois la durée théorique du
+transfert, augmentée de \SI{10}{\milli\second}. Au-delà, le transfert est interrompu et l'erreur remontée au pilote, qui
+rend le bus.\\
+
+Côté pilote, ces mécanismes restent invisibles et une transaction s'écrit de manière linéaire :
+
+\begin{lstlisting}[language=C, frame=tb]
+// prend le semaphore "use", CS bas
+SPI_Begin_DMA_RTOS(hspi, cs_bank, cs_pin)
+
+// DMA, attente sur le semaphore "done"
+SPI_TransmitReceive_DMA_RTOS(hspi, tx, rx, len);
+
+// CS haut, rend le semaphore "use"
+SPI_End_DMA_RTOS(hspi, cs_bank, cs_pin);
+\end{lstlisting}
+
+Ce mécanisme a été réalisé et testé sur les bus \acrshort{SPI}. Les pilotes \acrshort{I2C} n'existent en revanche qu'en
+version séquentielle : le bus I2C3 doit suivre le même schéma, qui fait partie de l'architecture visée.
+
+\paragraph*{Séquences sur un même composant} Certaines opérations enchaînent plusieurs transactions sur un même composant :
+après une réinitialisation, le gyromètre du \texttt{BMI088} doit par exemple attendre \SI{30}{\milli\second} avant d'être
+reconfiguré. Le sémaphore du bus étant rendu entre deux transactions, une autre tâche pourrait s'adresser au composant au
+milieu de la séquence, tandis que le conserver pendant l'attente bloquerait tout le bus SPI1. Chaque pilote dispose donc d'un
+sémaphore propre à son composant, pris pour toute la séquence, et toujours avant celui du bus afin que deux tâches ne puissent
+pas s'attendre mutuellement.
+
+\vspace{0.4cm}
 
 \subsubsection{Gestion des flux de données}
+\label{subsub:log_exp_flux}
+
+\paragraph*{Canaux de données} Les tâches d'acquisition produisent leurs mesures chacune à son rythme, et plusieurs
+consommateurs doivent les exploiter, chacun au sien. Ce passage de données pose trois difficultés. Un producteur ne doit
+jamais attendre un consommateur, sous peine de manquer son échantillon suivant. Plusieurs consommateurs doivent pouvoir lire
+la même donnée sans se gêner. Enfin, la préemption pouvant interrompre une écriture à tout instant, aucun consommateur ne doit
+lire une donnée à moitié écrite.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/elec/apex_data_topic.drawio.pdf}
+    \caption{Canal de données : un publieur et trois abonnés lisant chacun à son rythme}
+    \label{fig:apex_data_topic}
+\end{figure}
+
+Chaque producteur publie donc ses données sur un canal qui conserve ses dernières publications dans un tampon circulaire
+(figure \ref{fig:apex_data_topic}). Chaque abonné y dispose de son propre curseur de lecture : lire une donnée ne la retire
+pas aux autres, et chacun avance à son rythme. Le publieur écrase la plus ancienne publication sans jamais attendre personne.
+Un abonné trop lent finit dépassé, comme l'abonné C : les données écrasées avant qu'il ne les lise sont perdues pour lui, mais
+sa lecture suivante signale la perte et le replace sur la plus ancienne donnée encore présente. La capacité d'un canal se
+dimensionne donc selon le plus grand retard toléré pour ses abonnés : à \SI{100}{\hertz}, un canal de huit publications
+laisse par exemple \SI{80}{\milli\second} à un abonné pour lire avant de perdre des données. Publication et lecture se font
+par copie, de manière indivisible, si bien qu'une donnée est toujours vue entière ou pas du tout. Enfin, chaque abonné possède
+un sémaphore que le publieur rend à chaque publication : un consommateur sans donnée à lire reste suspendu jusqu'à la
+suivante, sans consommer le processeur.
+
+\vspace{0.4cm}
+
+\paragraph*{Synchronisation des sources} Les canaux livrent les mesures de chaque source séparément, au rythme et avec la phase
+propres à chacune. À un instant donné, les dernières mesures des différentes sources ne correspondent donc pas au même
+moment, alors que les traitements, à commencer par l'estimation de trajectoire, ont besoin toutes les
+\SI{10}{\milli\second} d'un instantané cohérent de l'état de l'étage. Ils doivent en outre savoir quand une source fait
+défaut.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/elec/apex_data_packer.drawio.pdf}
+    \caption{Construction du paquet daté $t$ à partir de trois sources échantillonnées indépendamment}
+    \label{fig:apex_data_packer}
+\end{figure}
+
+\vspace{0.4cm}
+
+Chaque mesure est pour cela datée dès son acquisition. Toutes les \SI{10}{\milli\second}, la tâche de synchronisation construit
+un paquet daté de l'instant $t$ (figure \ref{fig:apex_data_packer}). Pour chaque source, elle écarte les échantillons antérieurs
+à $t - \Delta t/2$ et retient le premier qui tombe dans la fenêtre $\left[t - \Delta t/2 \,;\, t + \Delta t/2\right]$, les plus
+récents étant gardés pour le paquet suivant. La largeur $\Delta t$ de cette fenêtre est un paramètre indépendant de la période
+des paquets : un échantillon retenu n'est jamais distant de plus de $\Delta t/2$ de la date du paquet. Une source sans échantillon
+dans la fenêtre laisse son champ à zéro, et un bit de validité par source indique aux consommateurs quels champs sont
+exploitables. Le paquet est enfin publié sur un canal de données, auquel les consommateurs s'abonnent comme à n'importe quelle
+source.
 
 
 \subsubsection{Chaine de télémesure}
 \label{subsub:log_exp_telem}
 
 
-\subsubsubsection{Méthode du \acrlong{TDM}}
-\label{subsubsub:log_exp_telem_tdm}
+\noindent
+\begin{minipage}{0.55\textwidth}
+    Chaque fréquence est partagée par les deux étages (figure \ref{fig:telem}). Si les deux émetteurs émettent en même temps,
+    leurs trames se superposent et la station sol n'en reçoit aucune. Aucun ordre ne peut venir du sol pour les départager, la
+    liaison montante étant proscrite en vol, et les deux étages ne partagent aucune horloge. Le canal est donc partagé dans
+    le temps, par multiplexage temporel (\acrshort{TDM}) : chaque émetteur dispose de créneaux réguliers et émet une trame par
+    période $P$, décalée d'une demi-période par rapport à l'autre.
+    \vspace{0.4cm}
+    \begin{center}
+        \includegraphics[width=0.95\linewidth]{figures/elec/apex_tdm_algo.drawio.pdf}
+        \captionof{figure}{Algorithme de synchronisation exécuté par chaque émetteur}
+        \label{fig:apex_tdm_algo}
+    \end{center}
+\end{minipage}
+\hfill
+\begin{minipage}{0.42\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/elec/apex_tdm_vertical.drawio.pdf}
+    \captionof{figure}{Synchronisation des créneaux de deux émetteurs partageant un même canal}
+    \label{fig:apex_tdm}
+\end{minipage}
 
+\vspace{1cm}
 
-\subsubsubsection{Configuration du protocole \acrshort{LORA}}
+Ce décalage s'établit sans maître, par écoute du canal (figures \ref{fig:apex_tdm_algo} et \ref{fig:apex_tdm}).
+Entre deux émissions, chaque émetteur écoute la fréquence, et chaque trame reçue de l'autre rapproche sa prochaine échéance de
+l'instant situé une demi-période après le début de cette trame. Seule une partie de l'écart est corrigée à chaque réception, la
+moitié sur les figures : les deux émetteurs se corrigeant mutuellement, ils convergent ainsi sans osciller. Un émetteur mis sous
+tension après l'autre choisit sa première date sans attendre, puis les deux échéances se rapprochent au fil des réceptions.
+L'écart diminuant à chaque réception, il passe en un temps borné sous un seuil $\varepsilon$ : l'erreur de placement est alors
+jugée négligeable, l'offset est figé, et chaque émetteur conserve sa période $P$ sans plus tenir compte de l'autre.\\
 
+Ce partage a un coût pour la chaîne \acrshort{GFSK}. Chaque émetteur n'occupant le canal qu'une partie du temps, celui-ci doit
+écouler le flux complet des deux étages, soit environ \SI{203}{\kilo bit\per\second} hors en-têtes. Ce débit dépasse les
+\SI{200}{\kilo bit\per\second} retenus lors des essais et approche les \SI{300}{\kilo bit\per\second} que permet le
+\texttt{SX1276} : le dimensionnement de cette chaîne reste un point ouvert de l'architecture.
 
-\subsubsubsection{Configuration du protocole \acrshort{FSK}}
 
 
 \subsubsection{Protocole de communication avec le séquenceur}
+\label{subsub:log_exp_seq}
+
+\begin{wrapfigure}{r}{0.5\textwidth}
+    \centering
+    \vspace{-0.4cm}
+    \includegraphics[width=0.5\textwidth]{figures/elec/seq_exp_com.drawio.pdf}
+    \caption{Échange d'un événement entre le séquenceur et Apex}
+    \label{fig:apex_seq_diag}
+\end{wrapfigure}
+
+Le séquenceur transmet à Apex le journal de ses actions : changements d'état de ses machines à états et issues de ses
+fenêtres temporelles. Deux obstacles s'opposent à un envoi direct. La liaison USART6 est la plupart du temps aiguillée vers la
+centrale inertielle \texttt{WT901B} (section \ref{subsubsubsec:apex_pb_bus}), et le séquenceur ne doit pas émettre tant
+qu'Apex ne l'écoute pas. Apex doit en outre pouvoir dater chaque action dans sa propre base de temps.\\
+
+L'échange suit donc une poignée de main initiée par le séquenceur (figure \ref{fig:apex_seq_diag}). Dès qu'un événement est
+en attente, celui-ci lève la ligne d'interruption. Apex date aussitôt la notification, bascule le multiplexeur vers le
+séquenceur et lui envoie un message \texttt{READY}. Le séquenceur y répond par un unique événement, puis baisse la ligne. Apex
+publie alors l'événement sur son canal de données, comme n'importe quelle source, et rebascule le multiplexeur vers la
+centrale. La comparaison de la date de notification avec celle que porte l'événement renseigne en outre sur l'écart entre les
+horloges des deux cartes.
+
+\noindent
+\begin{minipage}[c]{0.55\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/elec/apex_seq_frame.drawio.pdf}
+    \captionof{figure}{Trame d'un événement transmis par le séquenceur}
+    \label{fig:apex_seq_frame}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.41\textwidth}
+    Chaque message est une trame fixe de dix octets (figure \ref{fig:apex_seq_frame}) : un en-tête qui permet de la reconnaître,
+    la date de l'action côté séquenceur, son type et un contenu propre à ce type. Les deux cartes étant petit-boutistes,
+    l'en-tête \texttt{0xAA55} est émis octet de poids faible en premier. Seul cet en-tête est vérifié à la réception : l'ajout
+    d'un contrôle d'intégrité de type \acrshort{CRC} constitue un point d'amélioration.
+\end{minipage}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/elec/apex_seq_fsm.drawio.pdf}
+    \caption{Machines à états du séquenceur et d'Apex pendant l'échange d'un événement}
+    \label{fig:apex_seq_fsm}
+\end{figure}
+
+De chaque côté, ce protocole se ramène à une machine à quatre états qui alterne attentes et actions (figure
+\ref{fig:apex_seq_fsm}). Si plusieurs événements attendent, le cycle se répète autant de fois, les suivants restant en mémoire
+dans le séquenceur jusqu'à leur tour. Côté Apex, un délai maximal garantit que la liaison retourne à la centrale même si
+l'événement n'arrive pas. La centrale n'est ainsi privée de l'USART6 que le temps de chaque échange, ce qui reste négligeable
+au regard du faible nombre d'actions au cours d'un vol.
 
 
 \newpage

@@ -1,0 +1,211 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+  <diagram name="Page-1" id="apex-bus-pieuvre">
+    <mxGraphModel dx="2014" dy="1204" grid="1" gridSize="5" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1375" pageHeight="828" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="b_apex" parent="1" style="rounded=1;arcSize=3;dashed=1;fillColor=none;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;html=1;fontSize=19;" value="Carte Apex" vertex="1">
+          <mxGeometry height="644" width="704" x="22" y="34.5" as="geometry" />
+        </mxCell>
+        <mxCell id="b_conn" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e6e6e6;strokeColor=#666666;" value="" vertex="1">
+          <mxGeometry height="540.5" width="26.4" x="726" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="b_conn_t" parent="1" style="text;html=1;horizontal=1;labelBackgroundColor=#ffffff;align=center;verticalAlign=middle;fontSize=16;" value="Connecteur 20 points" vertex="1">
+          <mxGeometry height="26" width="200" x="639" y="642" as="geometry" />
+        </mxCell>
+        <mxCell id="b_apexex" parent="1" style="rounded=1;arcSize=3;dashed=1;fillColor=none;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;html=1;fontSize=19;" value="Carte ApexEx" vertex="1">
+          <mxGeometry height="644" width="420" x="752.4" y="34.5" as="geometry" />
+        </mxCell>
+        <mxCell id="b_pitot" parent="1" style="rounded=1;arcSize=6;dashed=1;fillColor=none;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;fontStyle=1;html=1;fontSize=19;" value="Carte Pitot" vertex="1">
+          <mxGeometry height="126.5" width="222" x="1192" y="40.2" as="geometry" />
+        </mxCell>
+        <mxCell id="t_spi1" edge="1" parent="1" source="mcu" style="endArrow=none;html=1;strokeColor=#9673a6;strokeWidth=4;fontColor=#9673a6;fontSize=17;labelBackgroundColor=none;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="j_spi1" value="&lt;b&gt;SPI1&lt;/b&gt;&lt;br&gt;3 MHz">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-25.3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d_spi1_a" edge="1" parent="1" source="j_spi1" style="endArrow=none;html=1;strokeColor=#9673a6;strokeWidth=2;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="bmi_acc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d_spi1_g" edge="1" parent="1" source="j_spi1" style="endArrow=none;html=1;strokeColor=#9673a6;strokeWidth=2;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="bmi_gyr">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d_spi1_x" edge="1" parent="1" source="j_spi1" style="endArrow=none;html=1;strokeColor=#9673a6;strokeWidth=2;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="adxl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d_spi1_r" edge="1" parent="1" source="j_spi1" style="endArrow=none;html=1;strokeColor=#9673a6;strokeWidth=2;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="rfm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_i2c3" edge="1" parent="1" source="mcu" style="endArrow=none;html=1;strokeColor=#0e8088;strokeWidth=4;fontColor=#0e8088;fontSize=17;labelBackgroundColor=none;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="j_i2c3" value="&lt;b&gt;I²C3&lt;/b&gt;&lt;br&gt;100 kHz">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-41.8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d_i2c_b" edge="1" parent="1" source="j_i2c3" style="endArrow=none;html=1;strokeColor=#0e8088;strokeWidth=2;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="bmp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d_i2c_l" edge="1" parent="1" source="j_i2c3" style="endArrow=none;html=1;strokeColor=#0e8088;strokeWidth=2;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="lsm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d_i2c_m" edge="1" parent="1" source="j_i2c3" style="endArrow=none;html=1;strokeColor=#0e8088;strokeWidth=2;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="pca">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d_pca_0" edge="1" parent="1" source="pca" style="endArrow=none;html=1;strokeColor=#0e8088;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ilps_ex">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d_pca_1" edge="1" parent="1" source="pca" style="endArrow=none;html=1;strokeColor=#0e8088;strokeWidth=2;" target="ilps_pitot">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t_spi2" edge="1" parent="1" source="mcu" style="endArrow=none;html=1;strokeColor=#9673a6;strokeWidth=4;fontColor=#9673a6;fontSize=17;labelBackgroundColor=none;exitX=0.265;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="w25q" value="&lt;b&gt;SPI2&lt;/b&gt;&lt;br&gt;24 MHz">
+          <mxGeometry relative="1" x="-0.3182" y="-41" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t_usart1" edge="1" parent="1" source="mcu" style="endArrow=none;html=1;strokeColor=#b85450;strokeWidth=4;fontColor=#b85450;fontSize=17;labelBackgroundColor=none;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="gnss" value="&lt;b&gt;USART1&lt;/b&gt;&lt;br&gt;9600 Bd">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-44" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t_spi3" edge="1" parent="1" source="mcu" style="endArrow=none;html=1;strokeColor=#9673a6;strokeWidth=4;fontColor=#9673a6;fontSize=17;labelBackgroundColor=none;exitX=1;exitY=0.1875;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="nicerf" value="&lt;b&gt;SPI3&lt;/b&gt;&lt;br&gt;3 MHz">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-11" y="-27.6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t_usart6" edge="1" parent="1" source="mcu" style="endArrow=none;html=1;strokeColor=#b85450;strokeWidth=4;fontColor=#b85450;fontSize=17;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5375;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="tmux" value="&lt;b&gt;USART6&lt;/b&gt;&lt;br&gt;115 200 Bd">
+          <mxGeometry relative="1" x="-0.3247" y="53" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d_tmux_0" edge="1" parent="1" source="tmux" style="endArrow=none;html=1;strokeColor=#b85450;strokeWidth=2;fontSize=16;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="wt901" value="voie 0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d_tmux_1" edge="1" parent="1" source="tmux" style="endArrow=none;html=1;strokeColor=#b85450;strokeWidth=2;fontSize=16;labelBackgroundColor=#ffffff;" target="seq" value="voie 1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d_irq" edge="1" parent="1" source="seq" style="endArrow=classic;endSize=6;html=1;strokeColor=#2e7d32;strokeWidth=2;dashed=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontSize=16;fontStyle=1;fontColor=#2e7d32;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.875;entryDx=0;entryDy=0;curved=0;" target="mcu" value="IRQ">
+          <mxGeometry relative="1" x="-0.4" as="geometry">
+            <Array as="points">
+              <mxPoint x="1248.5" y="609.5" />
+              <mxPoint x="572" y="609.5" />
+              <mxPoint x="572" y="396.7" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mcu" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#333333;strokeWidth=2;fontSize=21;" value="&lt;b&gt;STM32F411RE&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Cortex-M4F · 96 MHz&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="215" x="338" y="312.2" as="geometry" />
+        </mxCell>
+        <mxCell id="j_spi1" parent="1" style="ellipse;html=1;fillColor=#9673a6;strokeColor=none;perimeter=centerPerimeter;resizable=0;" value="" vertex="1">
+          <mxGeometry height="9.2" width="8.8" x="280" y="357.65000000000003" as="geometry" />
+        </mxCell>
+        <mxCell id="j_i2c3" parent="1" style="ellipse;html=1;fillColor=#0e8088;strokeColor=none;perimeter=centerPerimeter;resizable=0;" value="" vertex="1">
+          <mxGeometry height="9.2" width="8.8" x="441.1" y="213.9" as="geometry" />
+        </mxCell>
+        <mxCell id="bmi_acc" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;" value="&lt;b&gt;BMI088&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;accéléromètre&lt;/font&gt;" vertex="1">
+          <mxGeometry height="62" width="190" x="35" y="178.3" as="geometry" />
+        </mxCell>
+        <mxCell id="bmi_gyr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;" value="&lt;b&gt;BMI088&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;gyromètre&lt;/font&gt;" vertex="1">
+          <mxGeometry height="62" width="190" x="35" y="270.3" as="geometry" />
+        </mxCell>
+        <mxCell id="adxl" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;" value="&lt;b&gt;ADXL375&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;accéléromètre ±200 g&lt;/font&gt;" vertex="1">
+          <mxGeometry height="62" width="190" x="35" y="362.3" as="geometry" />
+        </mxCell>
+        <mxCell id="rfm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=19;" value="&lt;b&gt;RFM95W&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;télémesure LoRa&lt;/font&gt;" vertex="1">
+          <mxGeometry height="62" width="190" x="35" y="454.3" as="geometry" />
+        </mxCell>
+        <mxCell id="bmp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;" value="&lt;b&gt;BMP388&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;baromètre&lt;/font&gt;" vertex="1">
+          <mxGeometry height="62" width="190" x="225" y="74.8" as="geometry" />
+        </mxCell>
+        <mxCell id="lsm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;" value="&lt;b&gt;LSM303AGR&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;accéléro. + magnéto.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="62" width="190" x="445" y="74.8" as="geometry" />
+        </mxCell>
+        <mxCell id="w25q" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=19;" value="&lt;b&gt;W25Q512&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;mémoire flash 64 Mo&lt;/font&gt;" vertex="1">
+          <mxGeometry height="62" width="182" x="179" y="569.3" as="geometry" />
+        </mxCell>
+        <mxCell id="gnss" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;" value="&lt;b&gt;SAM-M10Q&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;récepteur GNSS&lt;/font&gt;" vertex="1">
+          <mxGeometry height="62" width="182" x="374" y="569.3" as="geometry" />
+        </mxCell>
+        <mxCell id="pca" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=19;" value="&lt;b&gt;PCA9540&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;multiplexeur I²C 1 → 2&lt;/font&gt;" vertex="1">
+          <mxGeometry height="62" width="205" x="771.5" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="ilps_ex" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;" value="&lt;b&gt;ILPS28QSW&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;baromètre&lt;/font&gt;" vertex="1">
+          <mxGeometry height="62" width="190" x="915" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="nicerf" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=19;" value="&lt;b&gt;LoRa1276F30&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;télémesure GFSK&lt;/font&gt;" vertex="1">
+          <mxGeometry height="62" width="205" x="763.8" y="281.8" as="geometry" />
+        </mxCell>
+        <mxCell id="tmux" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=19;" value="&lt;b&gt;TMUX1136&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;multiplexeur UART 1 → 2&lt;/font&gt;" vertex="1">
+          <mxGeometry height="62" width="215" x="830" y="509.99999999999994" as="geometry" />
+        </mxCell>
+        <mxCell id="wt901" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;" value="&lt;b&gt;WT901B&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;centrale inertielle&lt;/font&gt;" vertex="1">
+          <mxGeometry height="62" width="190" x="952.8" y="373.8" as="geometry" />
+        </mxCell>
+        <mxCell id="ilps_pitot" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;" value="&lt;b&gt;ILPS28QSW&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;baromètre (pointe)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="62" width="190" x="1208" y="80.5" as="geometry" />
+        </mxCell>
+        <mxCell id="seq" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;fontSize=19;" value="&lt;b&gt;Séquenceur&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;journal des événements&lt;/font&gt;" vertex="1">
+          <mxGeometry height="62" width="205" x="1197" y="500.3" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_spi" edge="1" parent="1" style="endArrow=none;html=1;strokeColor=#9673a6;strokeWidth=4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="44" y="718.8" as="sourcePoint" />
+            <mxPoint x="88" y="718.8" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg_spi_t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=17;" value="Bus SPI" vertex="1">
+          <mxGeometry height="23" width="99" x="96.8" y="707.2" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_i2c" edge="1" parent="1" style="endArrow=none;html=1;strokeColor=#0e8088;strokeWidth=4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="209" y="718.8" as="sourcePoint" />
+            <mxPoint x="253" y="718.8" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg_i2c_t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=17;" value="Bus I²C" vertex="1">
+          <mxGeometry height="23" width="99" x="261.8" y="707.2" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_uart" edge="1" parent="1" style="endArrow=none;html=1;strokeColor=#b85450;strokeWidth=4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="374" y="718.8" as="sourcePoint" />
+            <mxPoint x="418" y="718.8" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg_uart_t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=17;" value="Liaison UART" vertex="1">
+          <mxGeometry height="23" width="110" x="426.8" y="707.2" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_irq" edge="1" parent="1" style="endArrow=classic;endSize=6;html=1;strokeColor=#2e7d32;strokeWidth=2;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="561" y="718.8" as="sourcePoint" />
+            <mxPoint x="605" y="718.8" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg_irq_t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=17;" value="Ligne d&#39;interruption" vertex="1">
+          <mxGeometry height="23" width="180" x="614" y="707.2" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_box" parent="1" style="rounded=1;arcSize=10;dashed=1;fillColor=none;strokeColor=#666666;html=1;" value="" vertex="1">
+          <mxGeometry height="23" width="44" x="792" y="707.2" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_box_t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=17;" value="Carte électronique" vertex="1">
+          <mxGeometry height="23" width="143" x="844.8" y="707.2" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_acq" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="" vertex="1">
+          <mxGeometry height="23" width="44" x="44" y="753.2" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_acq_t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=17;" value="Interface d&#39;entrée (capteur, séquenceur)" vertex="1">
+          <mxGeometry height="23" width="345" x="97" y="753.2" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_exp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="" vertex="1">
+          <mxGeometry height="23" width="44" x="458" y="753.2" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_exp_t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=17;" value="Exploitation (sauvegarde, télémesure)" vertex="1">
+          <mxGeometry height="23" width="325" x="511" y="753.2" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_mux" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" value="" vertex="1">
+          <mxGeometry height="23" width="44" x="852" y="753.2" as="geometry" />
+        </mxCell>
+        <mxCell id="lg_mux_t" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=17;" value="Multiplexeur (une seule voie active à la fois)" vertex="1">
+          <mxGeometry height="23" width="400" x="905" y="753.2" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
