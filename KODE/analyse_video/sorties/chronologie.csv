@@ -1,0 +1,11 @@
+événement,t_video_s,t_mission_s,prevu_s,openrocket_s
+première fumée au pied de la rampe,5.118,-0.2692,,
+départ de la fusée (t0),5.388,0,0,0
+sortie de rampe,5.851,0.4636,,0.34
+fin de combustion : le panache raccourcit,9.118,3.73,3.5,3.9
+fin de combustion : l'éclat baisse,9.593,4.206,,
+fin de combustion : la flamme disparaît,10.64,5.256,3.7,
+"séparation : début, départ du repos",9.882,4.494,4.3,4.4
+"séparation : début, avec vitesse initiale",10.01,4.624,4.3,4.4
+séparation : écart mesurable (3σ),10.05,4.664,,
+perte de vue de la fusée,11.44,6.052,,

@@ -1,0 +1,5 @@
+# Vidéo source (non versionnée)
+source/
+
+.venv/
+__pycache__/
