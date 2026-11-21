@@ -1,7 +1,8 @@
 \subsection{Boucles de détections événementielles}
 
-Deux événements critiques de la mission sont détectés électroniquement par le système embarqué : le décollage et la séparation
-inter-étage.\\
+Trois événements sont détectés électroniquement par le système embarqué : le décollage et la séparation inter-étage, critiques
+pour la mission, ainsi que le départ des derniers opérateurs du pas de tir, sans lequel le séquenceur ne peut pas engager sa
+séquence de vol.\\
 
 Chaque séquenceur possède des connecteurs JST de deux pins composés d'un signal d'entrée configuré en pull-up et d'une masse.
 Chacun de ces connecteurs peut servir à mesurer un événement en créant une boucle de courant entre ses deux pins. Le séquenceur
@@ -11,9 +12,15 @@ peut alors déterminer l'état (fermé ou ouvert) de ces boucles en mesurant le 
     \item Boucle ouverte : le signal est connecté à la tension d'alimentation en haute impédance $\longrightarrow$ 3,3 V mesuré.
 \end{itemize}
 
-\noindent Les séquenceurs de chaque étage utilisent deux de ces connecteurs pour la détection du \textcolor{green2}{
-\textbf{décollage}} et de la \textcolor{blue}{\textbf{séparation inter-étage}}. Le schéma de principe de ces boucles de détection
-avec l'utilisation de la carte routage est présenté à la figure \ref{fig:systeme_jack_sepa} ci-dessous.
+\noindent Chaque séquenceur utilise trois de ces connecteurs : \verb|LAUNCH| pour le \textcolor{green2}{\textbf{décollage}},
+\verb|SEPA| pour la \textcolor{blue}{\textbf{séparation inter-étage}} et \verb|READY| pour le \textcolor{magenta}{\textbf{départ
+du pas de tir}}. Les boucles \verb|LAUNCH| et \verb|READY| sont chacune fermées par un jack\footnote{Dans l'association, « jack »
+désigne par habitude tout système de détection par boucle arrachable, souvent un jack audio, connecteur fiable et
+robuste. Le connecteur \texttt{LAUNCH} est ainsi sérigraphié \texttt{JACK} sur la carte de routage (figure
+\ref{fig:PCB_routeur}).} dont elles portent le nom : le \verb|JACK_LAUNCH|, arraché par la fusée au décollage, et le
+\verb|JACK_READY|, retiré par les opérateurs quittant le pas de tir (section \ref{subsubsec:seq_initialisation}). La figure
+\ref{fig:systeme_jack_sepa} en donne le schéma de principe ; chaque boucle et ses connecteurs y portent la couleur de
+l'indicateur lumineux correspondant du séquenceur, et les masses, communes lorsque les étages sont connectés, sont en noir.
 
 \vspace{0.5cm}
 
@@ -22,60 +29,55 @@ avec l'utilisation de la carte routage est présenté à la figure \ref{fig:syst
 
     \centering
     \begin{tikzpicture}
-        \node at (0, 0) {\includegraphics[width=\textwidth]{figures/elec/systeme_jack_sepa.jpg}};
-        % \draw[help lines, step=1cm] (-5,-4) grid (4.5, 4);
-        % \draw[help lines, step=0.5cm, lightgray] (-5,-4) grid (4.5, 4);
-        % \draw[line width=2] (-5.0, +0.0) -- (+4.5, +0.0);
-        % \draw[line width=2] (+0.0, -4.0) -- (+0.0, +4.0);
+        \node[anchor=south west, inner sep=0] (img) at (0, 0)
+            {\includegraphics[width=\textwidth]{figures/elec/systeme_jack_sepa.drawio.pdf}};
+        % Coordonnées relatives à l'image : (0,0) en bas à gauche, (1,1) en haut à droite
+        \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+            \node (jack1_lbl) at (0.507, 0.901) {\scriptsize \verb|jack_launch_1|};
+            \node (jack2_lbl) at (0.507, 0.859) {\scriptsize \verb|jack_launch_2|};
+            \node (sepa1_lbl) at (0.507, 0.473) {\scriptsize \verb|sepa_1|};
+            \node (sepa2_lbl) at (0.507, 0.432) {\scriptsize \verb|sepa_2|};
 
-        \node (jack1_lbl) at (+0.20, +2.55) {\scriptsize \verb|jack1|};
-        \node (jack2_lbl) at (+0.20, +2.20) {\scriptsize \verb|jack2|};
-        \node (sepa1_lbl) at (+0.20, -0.50) {\scriptsize \verb|sepa1|};
-        \node (sepa2_lbl) at (+0.20, -0.85) {\scriptsize \verb|sepa2|};
-
-        \draw [red, ->, line width=0.5] (jack1_lbl.west) -- (-2.40, +1.85);
-        \draw [red, ->, line width=0.5] (jack2_lbl.east) -- (+2.25, +1.70);
-        \draw [red, ->, line width=0.5] (sepa1_lbl.west) -- (-1.25, -0.30);
-        \draw [red, ->, line width=0.5] (sepa2_lbl.east) -- (+1.70, -0.30);
-
+            \draw [red, ->, line width=0.5] (jack1_lbl.west) -- (0.210, 0.776);
+            \draw [red, ->, line width=0.5] (jack2_lbl.east) -- (0.750, 0.749);
+            \draw [red, ->, line width=0.5] (sepa1_lbl.west) -- (0.327, 0.514);
+            \draw [red, ->, line width=0.5] (sepa2_lbl.east) -- (0.687, 0.514);
+        \end{scope}
     \end{tikzpicture}
-    \captionof{figure}{Système de détection du décollage et de la séparation inter-étage}
+    \captionof{figure}{Système de détection du décollage, de la séparation inter-étage et du départ du pas de tir}
     \label{fig:systeme_jack_sepa}
 
 \end{minipage}
 \hfill
 \begin{minipage}{0.37\textwidth}
-    Les connexions \textcolor{green2}{\textbf{vertes}} représentent la boucle du décollage et les connexions
-    \textcolor{blue}{\textbf{bleues}} celle de la séparation inter-étage. Les connexions noires représentent les masses
-    (communes lorsque les étages sont connectés).\\
-
     Les cartes de routage sont les mêmes sur le premier et le deuxième étage. La seule différence est la configuration du
-    connecteur \verb|JACK|\footnotemark \ branché au séquenceur. Schématisé sur la figure \ref{fig:systeme_jack_sepa} par un
-    interupteur, la carte possède deux empruntes de résistance zéro ohm permettant de choisir entre deux configurations : une
-    pour le premier étage et une pour le deuxième étage. En effet nous voulons que chaque étage ait sa propre boucle de
-    détection de décollage et de la séparation inter-étage tout en gardant un design unique de PCB pour les deux étages.
+    connecteur \verb|LAUNCH| branché au séquenceur.\\
+    
+    Schématisé sur la figure \ref{fig:systeme_jack_sepa} par un interrupteur, la carte possède deux empreintes de résistance
+    zéro ohm permettant de choisir entre deux configurations : une pour le premier étage et une pour le deuxième étage.\\
+    
+    En effet nous voulons que chaque étage ait sa propre boucle de détection de décollage et de la séparation inter-étage tout
+    en gardant un design unique de PCB pour les deux étages.
 \end{minipage}
 
 \vspace{0.5cm}
 
-Il y a donc 4 signaux distincts : \verb|jack_1| et \verb|sepa_1| pour le premier étage et \verb|jack_2| et \verb|sepa_2| pour le
-second. \verb|sepa_1| et \verb|sepa_2| ne se retrouvent jamais sur une même carte électronique au vu de la symétrie du système ce
-qui n'est pas le cas pour \verb|jack_1| et \verb|jack_2|. Le signal \verb|jack_1| n'est branchée qu'au connecteur nommé
-\verb|JACKS| tandis que le signal \verb|jack_2| est également branché au connecteur \verb|INTER ETAGE| lui permettant de
-traverser les deux étages. Ainsi :\\
+La boucle \verb|READY| est fermée directement sur le séquenceur, sans passer par la carte de routage, qui ne transporte donc que
+4 signaux : \verb|jack_launch_1| et \verb|sepa_1| pour le premier étage et \verb|jack_launch_2| et \verb|sepa_2| pour le second.
+\verb|sepa_1| et \verb|sepa_2| ne se retrouvent jamais sur une même carte électronique au vu de la
+symétrie du système ce qui n'est pas le cas pour \verb|jack_launch_1| et \verb|jack_launch_2|. Le signal \verb|jack_launch_1|
+n'est branché qu'au connecteur nommé \verb|JACKS| tandis que le signal \verb|jack_launch_2| se trouve également branché au
+connecteur \verb|INTER ETAGE| lui permettant de traverser les deux étages. Ainsi :
 
 \begin{itemize}
-    \item Pour le premier étage, le signal \verb|jack_1| part du séquenceur du premier étage, arrive sur la carte de routage du
-    premier étage au travers du connecteur \verb|JACK|, sort de la carte par le connecteur \verb|JACKS| où la boucle est
-    formée.\\
-    \item Pour le deuxième étage, le signal \verb|jack_2| part du séquenceur du deuxième étage, arrive sur la carte de routage du
-    deuxième étage au travers du connecteur \verb|JACK|, sort de la carte par le connecteur \verb|INTER ETAGE|, rentre dans la
-    carte routage du premier étage et enfin sort de cette dernière par le connecteur \verb|JACKS| où la boucle est formée.
+    \item Pour le premier étage, le signal \verb|jack_launch_1| part du séquenceur du premier étage, arrive sur la carte de
+    routage du premier étage au travers du connecteur \verb|LAUNCH|, sort de la carte par le connecteur \verb|JACKS| où la
+    boucle est formée.
+    \item Pour le deuxième étage, le signal \verb|jack_launch_2| part du séquenceur du deuxième étage, arrive sur la carte de
+    routage du deuxième étage au travers du connecteur \verb|LAUNCH|, sort de la carte par le connecteur \verb|INTER ETAGE|,
+    rentre dans la carte routage du premier étage et enfin sort de cette dernière par le connecteur \verb|JACKS| où la boucle
+    est formée.
 \end{itemize}
-
-\footnotetext{Dans l'association, nous avons pris l'habitude d'associer le terme "jack" avec le système permettant de détecter le
-décollage d'une fusée. Cela vient du fait que dans la majeur partie de nos fusée, ce système est composé d'un jack audio,
-connecteur jugé très fiable et robuste pour ce type d'application.}
 
 \newpage
 
@@ -85,8 +87,8 @@ réparties sur 2 cartes PCB dit "connecteur séparation" (figure \ref{fig:PCB_co
 que sur le deuxième étage, ces broches sont réparties sur 2 connecteurs de bord de carte (figure \ref{fig:edge_connector})
 nommés \verb|EDGE_CONNECTOR_[1,2]|. Lorsque les deux étages sont assemblés, les \verb|PCB_SEPA_1| et \verb|PCB_SEPA_2| du
 premier étage rentrent dans respectivement dans les \verb|CONN_SEPA_1| et \verb|CONN_SEPA_2| du deuxième étage, assurant ainsi la
-continuité des signaux entre les deux étages. Quatre signaux doivent passer par ce connecteur : \verb|jack_2|, \verb|sepa_1|,
-\verb|sepa_2| et la masse. Avec 12 broche, il est alors possible d'obtenir une redondance de 3 broches par signaux afin d'assurer
+continuité des signaux entre les deux étages. Quatre signaux doivent passer par ce connecteur : \verb|jack_launch_2|, \verb|sepa_1|,
+\verb|sepa_2| et la masse. Avec 12 broches, il est alors possible d'obtenir une redondance de 3 broches par signaux afin d'assurer
 la continuité du signal même en cas de défaillance d'une broche ou de mauvais contact.
 
 % \vspace{0.2cm}
@@ -154,12 +156,11 @@ Ainsi on peut lire par exemple que la broche 1 d'un connecteur \verb|H3| doit ê
 
 \newpage
 
-[METTRE PHOTO SEPARATION]\\
-
-\vfill
-
-[METTRE PHOTO CIRCUIT ROUTAGE]
-
-\vfill
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.95\textheight]{figures/elec/cao_connecteur_sepa.png}
+    \caption{Vue 3D des connecteurs inter-étage dans le système de séparation.}
+    \label{fig:3D_connecteur_sepa}
+\end{figure}
 
 \newpage
