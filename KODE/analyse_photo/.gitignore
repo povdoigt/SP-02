@@ -1,6 +1,5 @@
 # Photos sources (non versionnées)
 source/
-source2/
 
 # Images corrigées pleine résolution : environ 200 Mo, régénérées par le notebook (§ 2.4)
 sorties/corrigees/

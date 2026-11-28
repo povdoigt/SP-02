@@ -93,18 +93,19 @@ def ecrire_video(chemin: Path, images, temps: np.ndarray, qualite: int = 20) -> 
     return chemin.stat().st_size / 1e6
 
 
-def planche(images: list[np.ndarray], titres: list[str], ncol: int = 10, largeur: int = 160):
-    """Planche contact matplotlib d'images BGR float."""
+def planche(images: list[np.ndarray], titres: list[str], ncol: int = 10, largeur: int = 160,
+            couleurs: list | None = None, taille_titre: float = 7, pouces: float = 1.25):
+    """Planche contact matplotlib d'images BGR float (`pouces` : largeur d'une case, comme op.planche_contact)."""
     import matplotlib.pyplot as plt
     nlig = -(-len(images) // ncol)
     h = largeur * images[0].shape[0] / images[0].shape[1]
-    fig, axs = plt.subplots(nlig, ncol, figsize=(1.25 * ncol, 1.25 * nlig * h / largeur + 0.25 * nlig),
+    fig, axs = plt.subplots(nlig, ncol, figsize=(pouces * ncol, nlig * (pouces * h / largeur + 1.8 * taille_titre / 72)),
                             layout="constrained", squeeze=False)
     for k, ax in enumerate(axs.flat):
         ax.set_axis_off()
         if k < len(images):
             ax.imshow(op.rgb(images[k]))
-            ax.set_title(titres[k], fontsize=7)
+            ax.set_title(titres[k], fontsize=taille_titre, color=couleurs[k] if couleurs else "k")
     return fig
 
 

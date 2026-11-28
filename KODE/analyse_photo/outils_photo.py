@@ -181,7 +181,7 @@ def rgb(im: np.ndarray) -> np.ndarray:
 
 
 def planche_contact(chemins: list[Path], titres: list[str], couleurs: list | None = None,
-                    ncol: int = 8, largeur: int = 200):
+                    ncol: int = 8, largeur: int = 200, taille_titre: float = 8):
     """Planche contact matplotlib des images, une vignette par case."""
     import matplotlib.pyplot as plt
     nlig = -(-len(chemins) // ncol)
@@ -191,7 +191,7 @@ def planche_contact(chemins: list[Path], titres: list[str], couleurs: list | Non
         ax.set_axis_off()
         if k < len(chemins):
             ax.imshow(vignette(chemins[k], largeur))
-            ax.set_title(titres[k], fontsize=8, color=couleurs[k] if couleurs else "k")
+            ax.set_title(titres[k], fontsize=taille_titre, color=couleurs[k] if couleurs else "k")
     return fig
 
 
@@ -844,16 +844,23 @@ def enregistrer(im: np.ndarray, destination: Path, source: Path, qualite: int = 
     pil.save(destination, quality=qualite, exif=ex)
 
 
-def exporter_figure(objet, dossier: Path | None, nom: str, largeur_max: int = 2400, qualite: int = 85) -> Path | None:
+def exporter_figure(objet, dossier: Path | None, nom: str, largeur_max: int = 2400, qualite: int = 85,
+                    format: str = "pdf") -> Path | None:
     """Exporte une figure pour le rapport dans `dossier` (rien si `dossier` vaut None).
 
-    Figure matplotlib -> PDF vectoriel ; image (tableau RGB uint8 ou float [0, 1]) -> JPEG réduit à `largeur_max`
-    pixels de large, pour garder un PDF de rapport léger. Renvoie le chemin écrit."""
+    Figure matplotlib -> PDF vectoriel, ou JPEG de `largeur_max` pixels de large si `format` vaut "jpg" (figures
+    faites de photos, bien plus légères ainsi) ; image (tableau RGB uint8 ou float [0, 1]) -> JPEG réduit à
+    `largeur_max` pixels de large, pour garder un PDF de rapport léger. Renvoie le chemin écrit."""
     if dossier is None:
         return None
     dossier = Path(dossier)
     dossier.mkdir(parents=True, exist_ok=True)
     if hasattr(objet, "savefig"):
+        if format == "jpg":
+            chemin = dossier / f"{nom}.jpg"
+            objet.savefig(chemin, dpi=largeur_max / objet.get_figwidth(), bbox_inches="tight",
+                          pil_kwargs={"quality": qualite})
+            return chemin
         chemin = dossier / f"{nom}.pdf"
         objet.savefig(chemin, bbox_inches="tight")
         return chemin
