@@ -11,3 +11,16 @@ CATIA/old_version
 **/*.toc
 **/*.DS_Store
 
+
+# Médias bruts et sorties volumineuses des analyses
+KODE/analyse_spectral/source/*.MP4
+KODE/analyse_video_gopro/source/*.mp4
+KODE/analyse_spectral/sorties/*.wav
+# Fichiers générés
+__pycache__/
+*.pyc
+*.bkp
+*.fdb_latexmk
+*.fls
+*.dataless-backup
+RAPPORT/chronoSP02/tmp/

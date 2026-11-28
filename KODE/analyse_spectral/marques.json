@@ -1,0 +1,25 @@
+{
+  "GH020417": {
+    "instants": {
+      "decollage": 678.645
+    },
+    "intervalles": {
+      "vol": [
+        678.645,
+        713.073
+      ]
+    }
+  },
+  "GH020456": {
+    "instants": {
+      "decollage": 665.54,
+      "parachute": 687.48
+    },
+    "intervalles": {
+      "vol": [
+        665.54,
+        699.793
+      ]
+    }
+  }
+}
