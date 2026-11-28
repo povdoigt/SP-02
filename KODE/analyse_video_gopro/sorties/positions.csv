@@ -1,0 +1,105 @@
+caméra,image,t_son_s,pointe_px,arriere_px,w_px,source_pointe,repere_pointe,source_arriere,repere_arriere,longueur_px,correction_px,pointe_corr_px,arriere_corr_px
+cam1,84,-0.14,259.37,-1.08,,manuel,pointe,manuel,arrière du corps,260.45,0.01,259.36,-1.09
+cam1,85,-0.12,259.37,-0.64,,manuel,pointe,manuel,arrière du corps,260.01,0.02,259.35,-0.66
+cam1,86,-0.11,259.94,-1.79,,manuel,pointe,manuel,arrière du corps,261.73,0.02,259.92,-1.81
+cam1,87,-0.09,259.75,2.35,,manuel,pointe,manuel,arrière du corps,257.40,0.01,259.74,2.34
+cam1,88,-0.07,258.97,0.56,-1.02,manuel,pointe,manuel,arrière du corps,258.41,0.01,258.96,0.55
+cam1,89,-0.06,261.85,2.92,-0.94,manuel,pointe,manuel,arrière du corps,258.93,0.03,261.82,2.89
+cam1,90,-0.04,266.98,9.71,-0.94,manuel,pointe,manuel,arrière du corps,257.27,0.09,266.89,9.62
+cam1,91,-0.02,273.15,17.08,-0.94,manuel,pointe,manuel,arrière du corps,256.07,0.51,272.64,16.57
+cam1,92,-0.01,281.88,26.36,-0.92,manuel,pointe,manuel,arrière du corps,255.52,0.54,281.34,25.82
+cam1,93,0.01,290.69,37.30,-0.75,manuel,pointe,manuel,arrière du corps,253.39,0.10,290.59,37.20
+cam1,94,0.03,303.23,52.79,-0.63,manuel,pointe,manuel,arrière du corps,250.44,0.50,302.73,52.29
+cam1,95,0.04,314.62,70.47,-0.72,manuel,pointe,manuel,arrière du corps,244.15,0.46,314.16,70.01
+cam1,96,0.06,330.55,87.27,-0.43,manuel,pointe,manuel,arrière du corps,243.28,0.56,329.99,86.71
+cam1,97,0.08,346.73,108.92,-0.26,manuel,pointe,manuel,arrière du corps,237.81,-0.02,346.75,108.94
+cam1,98,0.09,363.07,129.30,0.06,manuel,pointe,manuel,arrière du corps,233.77,0.32,362.75,128.98
+cam1,99,0.11,381.36,151.64,0.31,manuel,pointe,manuel,arrière du corps,229.72,0.02,381.34,151.62
+cam1,100,0.13,400.62,174.36,0.43,manuel,pointe,manuel,arrière du corps,226.26,-0.03,400.65,174.39
+cam1,101,0.14,420.03,199.54,0.88,manuel,pointe,manuel,arrière du corps,220.49,-0.09,420.12,199.63
+cam1,102,0.16,438.78,226.38,0.88,manuel,pointe,manuel,arrière du corps,212.40,-0.04,438.82,226.42
+cam1,103,0.18,460.47,250.99,1.16,manuel,pointe,manuel,arrière du corps,209.48,-0.03,460.50,251.02
+cam1,104,0.19,481.28,279.26,1.45,manuel,pointe,manuel,arrière du corps,202.02,-0.07,481.35,279.33
+cam1,105,0.21,503.73,307.48,1.44,manuel,pointe,manuel,arrière du corps,196.25,-0.09,503.82,307.57
+cam1,106,0.23,525.39,336.65,2.09,manuel,pointe,manuel,arrière du corps,188.74,0.01,525.38,336.64
+cam1,107,0.24,548.35,365.38,3.38,manuel,pointe,manuel,arrière du corps,182.97,0.03,548.32,365.35
+cam1,108,0.26,570.92,394.88,4.47,manuel,pointe,manuel,arrière du corps,176.04,0.09,570.83,394.79
+cam1,109,0.28,594.46,423.65,5.65,manuel,pointe,manuel,arrière du corps,170.81,0.04,594.42,423.61
+cam1,110,0.29,617.30,454.28,6.49,manuel,pointe,manuel,arrière du corps,163.02,0.00,617.30,454.28
+cam1,111,0.31,639.63,485.27,6.91,manuel,pointe,manuel,arrière du corps,154.36,0.04,639.59,485.23
+cam1,112,0.33,663.05,514.17,7.28,manuel,pointe,manuel,arrière du corps,148.88,0.00,663.05,514.17
+cam1,113,0.34,685.13,544.05,7.66,manuel,pointe,manuel,arrière du corps,141.08,-0.04,685.17,544.09
+cam1,114,0.36,707.15,573.24,8.20,manuel,pointe,manuel,arrière du corps,133.91,-0.07,707.22,573.31
+cam1,115,0.38,729.20,601.64,8.68,manuel,pointe,manuel,arrière du corps,127.56,-0.03,729.23,601.67
+cam1,116,0.39,751.65,631.01,9.23,manuel,pointe,manuel,arrière du corps,120.64,-0.02,751.67,631.03
+cam1,117,0.41,772.32,659.19,9.73,manuel,pointe,manuel,arrière du corps,113.13,0.00,772.32,659.19
+cam1,118,0.43,793.08,685.72,10.27,manuel,pointe,manuel,arrière du corps,107.36,0.01,793.07,685.71
+cam1,119,0.44,813.98,712.39,10.81,manuel,pointe,manuel,arrière du corps,101.59,0.04,813.94,712.35
+cam1,120,0.46,833.05,737.81,11.28,manuel,pointe,manuel,arrière du corps,95.24,0.08,832.97,737.73
+cam1,121,0.48,852.54,762.50,11.80,manuel,pointe,manuel,arrière du corps,90.04,0.06,852.48,762.44
+cam1,122,0.49,871.48,787.21,12.30,manuel,pointe,manuel,arrière du corps,84.27,0.07,871.41,787.14
+cam1,123,0.51,889.16,810.66,12.76,manuel,pointe,manuel,arrière du corps,78.50,0.10,889.06,810.56
+cam1,124,0.53,906.83,834.10,13.09,manuel,pointe,manuel,arrière du corps,72.73,0.05,906.78,834.05
+cam1,125,0.54,924.45,854.61,13.35,manuel,pointe,manuel,arrière du corps,69.84,0.07,924.38,854.54
+cam1,126,0.56,940.91,875.69,13.57,manuel,pointe,manuel,arrière du corps,65.22,0.07,940.84,875.62
+cam1,127,0.58,957.11,896.50,13.95,manuel,pointe,manuel,arrière du corps,60.61,0.09,957.02,896.41
+cam1,128,0.59,971.55,914.99,14.09,manuel,pointe,manuel,arrière du corps,56.56,0.05,971.50,914.94
+cam1,129,0.61,986.64,933.54,14.70,manuel,pointe,manuel,arrière du corps,53.10,0.05,986.59,933.49
+cam1,130,0.63,,952.48,,,,manuel,arrière du corps,,0.08,,952.40
+cam1,131,0.64,,969.19,,,,manuel,arrière du corps,,0.09,,969.10
+cam1,132,0.66,,986.07,,,,manuel,arrière du corps,,0.08,,985.99
+cam1,133,0.68,,,,,,,,,0.06,,
+cam1,134,0.69,,,,,,,,,0.07,,
+cam1,135,0.71,,,,,,,,,0.01,,
+cam2,84,-0.24,246.44,-2.91,,manuel,pointe blanche,manuel,arrière du corps,249.35,-0.02,246.46,-2.89
+cam2,85,-0.23,246.14,-1.85,,manuel,pointe blanche,manuel,arrière du corps,247.99,-0.01,246.15,-1.84
+cam2,86,-0.21,244.94,-2.76,,manuel,pointe blanche,manuel,arrière du corps,247.70,-0.01,244.95,-2.75
+cam2,87,-0.19,247.24,-1.18,,manuel,pointe blanche,manuel,arrière du corps,248.42,-0.02,247.26,-1.16
+cam2,88,-0.18,244.94,-1.96,,manuel,pointe blanche,manuel,arrière du corps,246.90,-0.03,244.97,-1.93
+cam2,89,-0.16,246.09,-2.19,,manuel,pointe blanche,manuel,arrière du corps,248.28,-0.03,246.12,-2.16
+cam2,90,-0.14,245.51,-2.29,,manuel,pointe blanche,manuel,arrière du corps,247.80,-0.03,245.54,-2.26
+cam2,91,-0.13,246.09,-2.88,,manuel,pointe blanche,manuel,arrière du corps,248.97,-0.04,246.13,-2.84
+cam2,92,-0.11,245.26,-1.58,,manuel,pointe blanche,manuel,arrière du corps,246.84,-0.05,245.31,-1.53
+cam2,93,-0.09,245.51,0.01,,manuel,pointe blanche,manuel,arrière du corps,245.50,-0.04,245.55,0.05
+cam2,94,-0.08,247.74,1.03,,manuel,pointe blanche,manuel,arrière du corps,246.71,-0.04,247.78,1.07
+cam2,95,-0.06,252.44,6.75,,manuel,pointe blanche,manuel,arrière du corps,245.69,-0.04,252.48,6.79
+cam2,96,-0.04,258.79,14.72,,manuel,pointe blanche,manuel,arrière du corps,244.07,-0.04,258.83,14.76
+cam2,97,-0.03,266.29,23.08,,manuel,pointe blanche,manuel,arrière du corps,243.21,-0.04,266.33,23.12
+cam2,98,-0.01,276.52,35.77,,manuel,pointe blanche,manuel,arrière du corps,240.75,-0.05,276.57,35.82
+cam2,99,0.01,287.19,48.94,,manuel,pointe blanche,manuel,arrière du corps,238.25,-0.05,287.24,48.99
+cam2,100,0.02,300.50,63.77,,manuel,pointe blanche,manuel,arrière du corps,236.73,-0.05,300.55,63.82
+cam2,101,0.04,314.91,81.14,,manuel,pointe blanche,manuel,arrière du corps,233.77,-0.05,314.96,81.19
+cam2,102,0.06,332.11,101.43,,manuel,pointe blanche,manuel,arrière du corps,230.68,-0.04,332.15,101.47
+cam2,103,0.07,350.25,124.77,,manuel,pointe blanche,manuel,arrière du corps,225.48,-0.03,350.28,124.80
+cam2,104,0.09,368.13,144.96,,manuel,pointe blanche,manuel,arrière du corps,223.17,-0.00,368.13,144.96
+cam2,105,0.11,388.83,169.12,,manuel,pointe blanche,manuel,arrière du corps,219.71,-0.00,388.83,169.12
+cam2,106,0.12,406.60,193.24,,manuel,pointe blanche,manuel,arrière du corps,213.36,0.00,406.60,193.24
+cam2,107,0.14,427.74,217.84,,manuel,pointe blanche,manuel,arrière du corps,209.90,-0.00,427.74,217.84
+cam2,108,0.16,450.63,244.19,,manuel,pointe blanche,manuel,arrière du corps,206.44,0.01,450.62,244.18
+cam2,109,0.17,472.88,272.22,,manuel,pointe blanche,manuel,arrière du corps,200.66,0.00,472.88,272.22
+cam2,110,0.19,,300.39,,,,manuel,arrière du corps,,0.00,,300.39
+cam2,111,0.21,,328.63,,,,manuel,arrière du corps,,0.01,,328.62
+cam2,112,0.22,,358.64,,,,manuel,arrière du corps,,0.00,,358.64
+cam2,113,0.24,,388.08,,,,manuel,arrière du corps,,0.01,,388.07
+cam2,114,0.26,591.58,418.42,1.06,manuel,pointe,manuel,arrière du corps,173.16,0.00,591.58,418.42
+cam2,115,0.27,616.58,449.77,2.02,manuel,pointe,manuel,arrière du corps,166.81,0.00,616.58,449.77
+cam2,116,0.29,640.52,480.06,2.33,manuel,pointe,manuel,arrière du corps,160.46,0.00,640.52,480.06
+cam2,117,0.31,664.84,,2.51,manuel,pointe,,,,0.01,664.83,
+cam2,118,0.32,689.41,,2.83,manuel,pointe,,,,0.01,689.40,
+cam2,119,0.34,712.49,,3.08,manuel,pointe,,,,-0.00,712.49,
+cam2,120,0.36,736.12,600.48,3.55,manuel,pointe,manuel,arrière du corps,135.64,-0.01,736.13,600.49
+cam2,121,0.37,759.47,631.91,3.96,manuel,pointe,manuel,arrière du corps,127.56,-0.01,759.48,631.92
+cam2,122,0.39,782.89,660.52,4.43,manuel,pointe,manuel,arrière du corps,122.37,-0.00,782.89,660.52
+cam2,123,0.41,804.05,688.61,4.86,manuel,pointe,manuel,arrière du corps,115.44,0.00,804.05,688.61
+cam2,124,0.42,826.68,717.59,5.28,manuel,pointe,manuel,arrière du corps,109.09,-0.00,826.68,717.59
+cam2,125,0.44,847.73,744.99,5.83,manuel,pointe,manuel,arrière du corps,102.74,0.01,847.72,744.98
+cam2,126,0.46,869.69,771.57,6.41,manuel,pointe,manuel,arrière du corps,98.12,0.02,869.67,771.55
+cam2,127,0.47,890.16,798.39,6.79,manuel,pointe,manuel,arrière du corps,91.77,0.02,890.14,798.37
+cam2,128,0.49,910.45,822.71,7.30,manuel,pointe,manuel,arrière du corps,87.74,0.03,910.42,822.68
+cam2,129,0.51,928.78,846.82,7.83,manuel,pointe,manuel,arrière du corps,81.96,0.02,928.76,846.80
+cam2,130,0.52,946.99,870.22,8.42,manuel,pointe,manuel,arrière du corps,76.77,0.02,946.97,870.20
+cam2,131,0.54,,893.64,,,,manuel,arrière du corps,,0.02,,893.62
+cam2,132,0.56,,915.09,,,,manuel,arrière du corps,,0.02,,915.07
+cam2,133,0.57,,935.87,,,,manuel,arrière du corps,,0.02,,935.85
+cam2,134,0.59,,956.72,,,,manuel,arrière du corps,,0.03,,956.69
+cam2,135,0.61,,,,,,,,,0.02,,

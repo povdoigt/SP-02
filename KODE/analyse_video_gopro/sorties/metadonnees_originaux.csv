@@ -1,0 +1,11 @@
+,cam1 (GH020456),cam2 (GH020417)
+création (heure de la caméra),2026-07-17T10:36:27.000000Z,2026-07-17T10:36:13.000000Z
+micrologiciel,H18.02.02.10.00,H18.03.02.10.00
+code temporel de la 1re image,10:36:27:01,10:36:13:33
+image (px),1920 × 1440,1920 × 1440
+cadence (img/s),60.0,60.0
+images,47790,47790
+durée (s),796.5,796.501
+débit (Mbit/s),40.2,40.2
+taille (Go),4.0,4.0
+flux,"GoPro AVC, GoPro AAC, GoPro TCD, GoPro MET, GoPro SOS","GoPro AVC, GoPro AAC, GoPro TCD, GoPro MET, GoPro SOS"
