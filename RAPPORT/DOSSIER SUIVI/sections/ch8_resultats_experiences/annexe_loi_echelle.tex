@@ -1,0 +1,287 @@
+\section{Loi d'échelle des caméras GoPro}
+\label{sec:annexe_echelle_gopro}
+
+Cette annexe établit, étape par étape, la loi qui convertit la position d'un point de l'axe de la fusée sur l'image d'une
+caméra GoPro en sa position réelle le long de cet axe (section~\ref{subsubsec:gopro_rampe}). Elle ne suppose aucune
+connaissance préalable en optique : seuls le théorème de Thalès et des opérations algébriques élémentaires sont utilisés,
+une seule opération par étape.
+
+\subsection{Notations}
+
+Le tableau~\ref{tab:annexe_notations} rassemble toutes les notations de l'annexe. Les premières décrivent la caméra et l'axe
+de la fusée dans l'espace, vus de côté (figure~\ref{fig:annexe_vue_cote}) ; les suivantes décrivent l'image enregistrée, vue
+de face (figure~\ref{fig:annexe_vue_face}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{clc}
+        \toprule
+        Symbole & Signification & Unité \\
+        \midrule
+        \multicolumn{3}{l}{\textit{Caméra et axe de la fusée dans l'espace (figure~\ref{fig:annexe_vue_cote})}} \\
+        $O$ & centre optique de la caméra & -- \\
+        $f$ & distance focale : distance de $O$ au plan de l'image & px \\
+        $C$ & centre de l'image : point où l'axe de visée traverse le plan de l'image & -- \\
+        $P_0$, $P$ & arrière du corps au repos ; point quelconque de l'axe de la fusée & -- \\
+        $X$ & position réelle de $P$ : distance de $P_0$ à $P$ le long de l'axe de la fusée & m \\
+        $H_0$, $H$ & pieds des perpendiculaires abaissées de $P_0$ et de $P$ sur l'axe de visée & -- \\
+        $Z_0$, $Z$ & profondeurs de $P_0$ et de $P$ : distances $OH_0$ et $OH$ & m \\
+        $Y_0$, $Y$ & écarts de $P_0$ et de $P$ à l'axe de visée : distances $H_0P_0$ et $HP$ & m \\
+        $u_Z$, $u_Y$ & variations de la profondeur et de l'écart pour 1~m parcouru le long de l'axe & -- \\
+        $Q_0$, $Q$ & images de $P_0$ et de $P$ & -- \\
+        $x_0$, $x$ & positions de $Q_0$ et de $Q$ sur l'image, comptées depuis $C$ & px \\
+        $\theta$ & angle sous lequel $P$ est vu depuis $O$, par rapport à l'axe de visée & rad \\
+        \midrule
+        \multicolumn{3}{l}{\textit{Image enregistrée, vue de face (figure~\ref{fig:annexe_vue_face})}} \\
+        $A$ & arrière du corps au repos, relevé sur l'image enregistrée & -- \\
+        $\vec{e}$ & vecteur unitaire de l'axe de la fusée sur l'image, dirigé vers le nez & -- \\
+        $s$, $s_0$ & abscisse d'un point pointé le long de l'axe, depuis $A$ ; celle de l'arrière du corps au repos & px \\
+        $M$ & point pointé à l'abscisse $s$ & -- \\
+        $r_\text{GoPro}$ & distance de $M$ au centre $C$ sur l'image enregistrée & px \\
+        $\vec{n}$ & vecteur unitaire dirigé de $C$ vers $M$ & -- \\
+        $M'$, $r$ & point redressé correspondant à $M$ ; sa distance au centre $C$ & --, px \\
+        \midrule
+        \multicolumn{3}{l}{\textit{Constantes de la loi d'échelle}} \\
+        $a$ & échelle de l'image au voisinage de $P_0$ & m/px \\
+        $c$ & coefficient de variation de l'échelle le long de l'axe & px$^{-1}$ \\
+        \bottomrule
+    \end{tabular}
+    \caption{Notations de l'annexe~\ref{sec:annexe_echelle_gopro}}
+    \label{tab:annexe_notations}
+\end{table}
+
+\subsection{Modèle de la caméra : le sténopé}
+\label{subsec:annexe_stenope}
+
+Le modèle le plus simple d'une caméra est le sténopé, ou \textit{pinhole camera model} \cite{Hartley2004}. La caméra y est
+réduite à un point $O$, son centre optique, et à un plan de l'image, perpendiculaire à l'axe de visée et placé à la distance $f$
+de $O$ ; $f$ est la distance focale, exprimée en pixels. Chaque point de l'espace envoie vers $O$ un rayon lumineux, et son
+image est le point où ce rayon traverse le plan de l'image.\\
+
+La figure~\ref{fig:annexe_vue_cote} représente la situation dans le plan qui contient la caméra et l'axe de la fusée, en
+supposant que l'axe de visée se trouve dans ce plan ; c'est presque le cas pour les deux caméras, dont l'image de l'axe de la
+fusée passe à quelques dizaines de pixels du centre de l'image. Les écarts $Y$ et les positions $x$ sur l'image sont comptés
+positivement vers le haut de la figure.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/gopro/vue_cote_stenope.pdf}
+    \caption{Vue de côté dans le plan qui contient la caméra et l'axe de la fusée, l'axe de visée étant tracé horizontalement.
+    $P_0$ est l'arrière du corps au repos, $P$ un point de l'axe à la distance $X$ de $P_0$ ; $Q_0$ et $Q$ sont leurs images.
+    Les deux triangles bleus, $OCQ$ et $OHP$, sont semblables}
+    \label{fig:annexe_vue_cote}
+\end{figure}
+
+\paragraph*{Position de l'image d'un point.} Les points $O$, $Q$ et $P$ sont alignés, puisque $Q$ est sur le rayon issu de $P$ ;
+les points $O$, $C$ et $H$ le sont aussi, sur l'axe de visée. Les droites $(CQ)$ et $(HP)$ sont toutes deux perpendiculaires à
+l'axe de visée, donc parallèles. Le théorème de Thalès, appliqué aux triangles $OCQ$ et $OHP$, donne :
+\begin{align}
+    \frac{CQ}{HP} &= \frac{OC}{OH} \notag\\
+\intertext{On remplace chaque longueur par sa notation :}
+    \frac{x}{Y} &= \frac{f}{Z} \notag\\
+\intertext{On multiplie les deux membres par $Y$ :}
+    x &= f\frac{Y}{Z}. \label{eq:annexe_stenope}
+\end{align}
+Pour un point situé sous l'axe de visée, comme $P_0$ sur la figure, $Y$ et $x$ sont tous deux négatifs et la relation reste
+valable. Un point deux fois plus éloigné de la caméra, pour un même écart $Y$, se forme donc deux fois plus près du centre de
+l'image.
+
+\newpage
+
+\subsection{Position d'un point de l'axe de la fusée}
+
+L'axe de la fusée est une droite. On repère ses points par leur distance $X$, en mètres, à l'arrière du corps au repos, noté
+$P_0$, comptée positivement vers le haut. $P_0$ a pour profondeur $Z_0$ et pour écart $Y_0$. Quand on avance de 1~m le long de
+l'axe, la profondeur augmente d'une quantité fixe, notée $u_Z$, et l'écart d'une quantité fixe, notée $u_Y$ : ce sont les
+composantes de la direction de l'axe, qui vérifient $u_Z^2 + u_Y^2 = 1$. En avançant de $X$, la profondeur et l'écart
+augmentent donc de $u_Z\,X$ et de $u_Y\,X$ :
+\begin{align}
+    Z &= Z_0 + u_Z\,X \label{eq:annexe_Z}\\
+    Y &= Y_0 + u_Y\,X \label{eq:annexe_Y}
+\end{align}
+La composante $u_Z$ mesure la part du déplacement le long de l'axe qui éloigne le point de la caméra : elle est nulle si l'axe
+est perpendiculaire à l'axe de visée.
+
+\subsection{Position sur l'image en fonction de la position réelle}
+
+On remplace $Z$ et $Y$ dans l'équation~\eqref{eq:annexe_stenope} par leurs expressions~\eqref{eq:annexe_Z}
+et~\eqref{eq:annexe_Y} :
+\begin{align}
+    x       &= f\frac{Y_0 + u_Y\,X}{Z_0 + u_Z\,X}\notag \\
+    x - x_0 &= f\frac{Y_0 + u_Y\,X}{Z_0 + u_Z\,X} - f\frac{Y_0}{Z_0}\notag \\
+            &= f\frac{Z_0\,(Y_0 + u_Y\,X) - Y_0\,(Z_0 + u_Z\,X)}{Z_0\,(Z_0 + u_Z\,X)}\notag \\
+            &= f\frac{Z_0\,Y_0 + Z_0\,u_Y\,X - Y_0\,Z_0 - Y_0\,u_Z\,X}{Z_0\,(Z_0 + u_Z\,X)}\notag \\
+            &= f\frac{Z_0\,u_Y\,X - Y_0\,u_Z\,X}{Z_0\,(Z_0 + u_Z\,X)}\notag \\
+            &= f\frac{X\,(Z_0\,u_Y - Y_0\,u_Z)}{Z_0\,(Z_0 + u_Z\,X)}\notag \\
+\intertext{D'après~\eqref{eq:annexe_Z}, $Z_0 + u_Z\,X$ est la profondeur $Z$ du point :}
+    x - x_0 &= f\frac{X\,(Z_0\,u_Y - Y_0\,u_Z)}{Z_0\,Z} \label{eq:annexe_x-x0}
+\end{align}
+
+La quantité $f\left[Z_0\,u_Y - Y_0\,u_Z\right]$ ne dépend que de la caméra et de l'axe de la fusée, et non du point considéré. On
+définit la constante
+\begin{align}
+    a &= \frac{Z_0^2}{f\times(Z_0\,u_Y - Y_0\,u_Z)} \label{eq:annexe_a} \\
+    a f\times(Z_0\,u_Y - Y_0\,u_Z) &= Z_0^2. \notag\\
+    f\times(Z_0\,u_Y - Y_0\,u_Z) &= \frac{Z_0^2}{a}. \notag\\
+\intertext{On remplace $f\times(Z_0\,u_Y - Y_0\,u_Z)$ par $Z_0^2/a$ dans l'expression de $x - x_0$ :}
+    x - x_0 &= \frac{Z_0^2\,X}{a\,Z_0\,Z}. \notag\\
+\intertext{On simplifie $Z_0^2 / Z_0 = Z_0$ :}
+    x - x_0 &= \frac{X}{a}\cdot\frac{Z_0}{Z}. \label{eq:annexe_deplacement}
+\end{align}
+Près de l'arrière du corps au repos, la profondeur $Z$ est voisine de $Z_0$, le rapport $Z_0/Z$ vaut 1 et $x - x_0$ vaut
+$X/a$ : $a$ est l'échelle de l'image en ce point, en mètres par pixel. Plus loin, le déplacement sur l'image est réduit du
+rapport $Z_0/Z$ : un point deux fois plus éloigné de la caméra se déplace deux fois moins sur l'image.
+
+\subsection{Position réelle en fonction de la position sur l'image}
+
+Les mesures donnent $x$ ; il faut donc exprimer $X$ en fonction de $x$. On remplace $Z$ par son
+expression~\eqref{eq:annexe_Z} dans~\eqref{eq:annexe_deplacement} :
+\begin{align*}
+    x - x_0 &= \frac{X\,Z_0}{a\,(Z_0 + u_Z\,X)} \\
+    a\,(x - x_0)\,(Z_0 + u_Z\,X) &= X\,Z_0 \\
+    a\,(x - x_0)\,Z_0 + a\,(x - x_0)\,u_Z\,X &= X\,Z_0 \\
+    a\,(x - x_0)\,Z_0 &= X\,Z_0 - a\,(x - x_0)\,u_Z\,X \\
+    a\,(x - x_0)\,Z_0 &= X\,\big(Z_0 - a\,u_Z\,(x - x_0)\big) \\
+    X &= \frac{a\,(x - x_0)\,Z_0}{Z_0 - a\,u_Z\,(x - x_0)} \\
+    X &= \frac{a\,(x - x_0)}{1 - \dfrac{a\,u_Z}{Z_0}\,(x - x_0)}
+\end{align*}
+On définit enfin la constante
+\begin{equation}
+    c = -\frac{a\,u_Z}{Z_0},
+    \label{eq:annexe_c}
+\end{equation}
+qui donne la loi :
+\begin{equation}
+    X = \frac{a\,(x - x_0)}{1 + c\,(x - x_0)}.
+    \label{eq:annexe_loi}
+\end{equation}
+Une relation de cette forme, quotient de deux fonctions affines, est appelée homographie de la droite, ou transformation
+projective de la droite \cite{Hartley2004}. Dans le cas général où l'axe de visée n'est pas dans le plan de la figure, la
+relation garde la même forme ; seules les expressions de $a$ et de $c$ changent.
+
+\subsection{Signification de \texorpdfstring{$c$}{c}}
+
+On multiplie~\eqref{eq:annexe_c} par $(x - x_0)$ :
+\begin{align}
+    c\,(x - x_0) &= -\frac{a\,u_Z}{Z_0}\,(x - x_0) \notag\\
+                 &= -\frac{a\,u_Z}{Z_0}\cdot\frac{X}{a}\cdot\frac{Z_0}{Z} \notag\\
+                 &= -\frac{u_Z}{Z_0}\cdot X\cdot\frac{Z_0}{Z} \notag\\
+                 &= -\frac{u_Z\,X}{Z} \notag\\
+    1 + c\,(x - x_0) &= 1 - \frac{u_Z\,X}{Z} \notag\\
+                     &= \frac{Z}{Z} - \frac{u_Z\,X}{Z} \notag\\
+                     &= \frac{Z - u_Z\,X}{Z} \notag\\
+\intertext{D'après~\eqref{eq:annexe_Z}, $Z - u_Z\,X = Z_0$ :}
+    1 + c\,(x - x_0) &= \frac{Z_0}{Z} \label{eq:annexe_denominateur}
+\end{align}
+Le dénominateur de la loi~\eqref{eq:annexe_loi} est donc le rapport entre la profondeur de l'arrière du corps au repos et celle
+du point considéré. D'après~\eqref{eq:annexe_c}, $c$ est nul si et seulement si $u_Z$ est nul, c'est-à-dire si l'axe de la
+fusée est perpendiculaire à l'axe de visée : tous ses points sont alors à la même profondeur, et la loi se réduit à
+$X = a\,(x - x_0)$, avec une échelle identique en tout point de l'axe.
+
+\subsection{Correction de l'objectif grand-angle}
+
+Le sténopé ne décrit pas l'objectif grand-angle des GoPro, qui resserre l'image vers les bords pour couvrir un champ très large.
+Pour un sténopé, un point vu sous l'angle $\theta$ par rapport à l'axe de visée vérifie, dans le triangle rectangle $OHP$ :
+\begin{align}
+    \tan\theta &= \frac{HP}{OH}. \notag\\
+\intertext{On remplace chaque longueur par sa notation :}
+    \tan\theta &= \frac{Y}{Z}. \notag\\
+\intertext{L'équation~\eqref{eq:annexe_stenope} s'écrit aussi $x = f \times Y/Z$. On y remplace $Y/Z$ par $\tan\theta$ :}
+    x &= f\tan\theta. \notag\\
+\intertext{La position $x$ est la distance de l'image au centre $C$ ; on la note $r$, comme il est d'usage pour un objectif :}
+    r &= f\tan\theta. \label{eq:annexe_r_stenope}
+\end{align}
+Les objectifs grand-angle de type \textit{fisheye} suivent d'autres lois, recensées par Kannala et Brandt \cite{Kannala2006}.
+La plus simple, à un seul paramètre, est la projection équidistante :
+\begin{equation}
+    r_\text{GoPro} = f\,\theta,
+    \label{eq:annexe_r_gopro}
+\end{equation}
+où $r_\text{GoPro}$ est la distance au centre de l'image réellement enregistrée. Pour un même angle $\theta$ non nul,
+$f\,\theta$ est inférieur à $f\tan\theta$ : l'image est resserrée vers le centre, d'autant plus que l'angle est grand. Ce
+modèle n'est qu'une approximation de l'objectif réel ; sa validité est jugée sur le résultat de l'ajustement
+(section~\ref{subsubsec:gopro_rampe}).\\
+
+Pour retrouver la position qu'aurait donnée un sténopé, on divise~\eqref{eq:annexe_r_gopro} par $f$ :
+\begin{align}
+    \theta &= \frac{r_\text{GoPro}}{f}. \notag\\
+\intertext{On remplace $\theta$ par cette expression dans~\eqref{eq:annexe_r_stenope} :}
+    r &= f\tan\!\left(\frac{r_\text{GoPro}}{f}\right). \label{eq:annexe_redressement}
+\end{align}
+Un point enregistré à la distance $r_\text{GoPro}$ du centre de l'image aurait donc été formé par un sténopé à la distance
+$r$ du centre, dans la même direction. On appelle image redressée l'image obtenue en déplaçant ainsi chaque point : c'est
+l'image qu'aurait donnée un sténopé, et la loi~\eqref{eq:annexe_loi} s'y applique.
+
+\newpage
+
+\subsection{De la position pointée à la position sur l'image redressée}
+
+Les positions sont pointées sur l'image enregistrée, le long de l'axe de la fusée, par leur abscisse $s$ en pixels. Cette
+section relie $s$ à la position $x$ sur l'image redressée qui entre dans la loi~\eqref{eq:annexe_loi}. Le centre optique
+est supposé au centre $C$ de l'image enregistrée, au point de coordonnées (960 ; 720)~pixels. La
+figure~\ref{fig:annexe_vue_face} représente l'image enregistrée vue de face, avec les points et les longueurs utilisés
+ci-dessous.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/exp/gopro/vue_face_redressement.pdf}
+    \caption{Image enregistrée vue de face ; le déplacement dû au redressement est exagéré pour la lisibilité. $M$ est le
+    point pointé à l'abscisse $s$ le long de l'axe ; le point redressé $M'$ se trouve sur la demi-droite issue de $C$ qui
+    passe par $M$, à la distance $r$ du centre au lieu de $r_\text{GoPro}$ ; $x$ est la position de $M'$ le long de la
+    direction $\vec{e}$, comptée depuis $A$}
+    \label{fig:annexe_vue_face}
+\end{figure}
+
+\paragraph*{Point pointé.} Sur l'image enregistrée, l'axe de la fusée au repos est la droite qui passe par le point $A$,
+arrière du corps relevé sur une image au repos, et qui est dirigée vers le nez par le vecteur unitaire $\vec{e}$. Le point
+$M$ pointé à l'abscisse $s$ est défini par
+\begin{equation}
+    \overrightarrow{AM} = s\,\vec{e}.
+    \label{eq:annexe_point}
+\end{equation}
+
+\paragraph*{Distance au centre.} La relation de Chasles décompose le vecteur qui va du centre au point :
+\begin{align}
+    \overrightarrow{CM} &= \overrightarrow{CA} + \overrightarrow{AM}. \notag\\
+\intertext{On remplace $\overrightarrow{AM}$ par son expression~\eqref{eq:annexe_point} :}
+    \overrightarrow{CM} &= \overrightarrow{CA} + s\,\vec{e}. \notag\\
+\intertext{La distance du point au centre est la norme de ce vecteur :}
+    r_\text{GoPro} &= \big\|\overrightarrow{CM}\big\|. \label{eq:annexe_rgopro_s}
+\end{align}
+
+\paragraph*{Point redressé.} L'équation~\eqref{eq:annexe_redressement} donne la distance $r$ du point redressé $M'$ au
+centre. Le vecteur unitaire qui va de $C$ vers $M$ s'obtient en divisant $\overrightarrow{CM}$ par sa norme :
+\begin{align}
+    \vec{n} &= \frac{\overrightarrow{CM}}{r_\text{GoPro}}. \notag\\
+\intertext{Le point redressé $M'$ se trouve dans cette direction, à la distance $r$ du centre :}
+    \overrightarrow{CM'} &= r\,\vec{n}. \notag\\
+\intertext{On remplace $\vec{n}$ par son expression :}
+    \overrightarrow{CM'} &= \frac{r}{r_\text{GoPro}}\,\overrightarrow{CM}. \label{eq:annexe_point_redresse}
+\end{align}
+
+\paragraph*{Position le long de l'axe.} La position $x$ du point redressé est sa coordonnée le long de la direction
+$\vec{e}$ de l'axe, comptée depuis $A$ ; c'est le produit scalaire
+\begin{align}
+    x &= \overrightarrow{AM'}\cdot\vec{e}. \notag\\
+\intertext{La relation de Chasles donne $\overrightarrow{AM'} = \overrightarrow{CM'} - \overrightarrow{CA}$ ; on remplace :}
+    x &= \big(\overrightarrow{CM'} - \overrightarrow{CA}\big)\cdot\vec{e}. \label{eq:annexe_x_de_s}
+\end{align}
+La position $x_0$ de l'arrière du corps au repos est la valeur de~\eqref{eq:annexe_x_de_s} pour l'abscisse $s_0$ à laquelle
+il se trouve. L'origine $A$ de $x$ n'a pas d'importance : seule la différence $x - x_0$ intervient dans la
+loi~\eqref{eq:annexe_loi}. Sur l'image redressée, l'axe de la fusée s'écarte de moins de 1° de la direction de $\vec{e}$ :
+mesurer $x$ le long de $\vec{e}$ plutôt que le long de l'axe redressé est sans effet sur le résultat.
+
+\paragraph*{Enchaînement complet.} Pour chaque position pointée $s$, on calcule successivement : $r_\text{GoPro}$
+par~\eqref{eq:annexe_rgopro_s}, $r$ par~\eqref{eq:annexe_redressement}, le point redressé
+par~\eqref{eq:annexe_point_redresse}, sa position $x$ par~\eqref{eq:annexe_x_de_s}, puis la position réelle $X$
+par~\eqref{eq:annexe_loi}.
+
+\subsection{Ajustement des paramètres}
+
+La loi complète dépend de quatre paramètres : la distance focale $f$, qui intervient dans le
+redressement~\eqref{eq:annexe_redressement}, les constantes $a$ et $c$ de la loi~\eqref{eq:annexe_loi}, et l'abscisse $s_0$ de
+l'arrière du corps au repos, qui donne $x_0$. Les grandeurs $Z_0$, $Y_0$, $u_Z$ et $u_Y$ n'ont pas à être connues
+séparément : elles n'interviennent qu'à travers $a$, $c$ et $x_0$. Pour chaque caméra, les quatre paramètres sont ajustés par
+la méthode des moindres carrés, de sorte que, sur chaque image, la loi redonne la distance connue entre les deux repères
+pointés, et que l'arrière du corps soit en $X = 0$ sur les images où la fusée est au repos.

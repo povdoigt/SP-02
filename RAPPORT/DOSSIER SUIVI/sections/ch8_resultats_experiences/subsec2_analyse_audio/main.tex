@@ -1,0 +1,388 @@
+\subsection{Analyse audio}
+\label{subsec:analyse_audio}
+
+Les images ne suivent la fusée que pendant les huit premières secondes du vol : la vidéo de la zone publique la perd ensuite
+dans les nuages, et aucune donnée embarquée ne prend le relais. Les deux caméras GoPro de la rampe ont en revanche enregistré
+le son pendant tout le vol, soit environ 35~s. Cette partie en tire les instants qu'aucune image ne montre : les apogées des
+deux étages et l'ouverture du parachute.
+
+\paragraph*{Les enregistrements.} Les caméras cam1 et cam2 (paragraphe~\ref{subsubsec:gopro_rampe}) enregistrent le son à
+48\,000 échantillons par seconde, avec leurs réglages audio automatiques, et le compressent elles-mêmes. Cette compression
+supprime tout le contenu au-delà de 12,8~kHz environ ; les autres effets de ces réglages sont traités là où ils interviennent.\\
+
+Pour voir quels sons se succèdent, on le représente comme une partition : le temps en abscisse, sa fréquence $f$, en ordonnée, et
+son intensité en couleur. Cette représentation, le spectrogramme, s'obtient par la transformée de Fourier à court terme : le signal
+est découpé en tranches courtes, puis chaque tranche est décomposée en fréquences. La caméra relève la valeur du signal toutes les
+$\delta t = 1/48\,000$~s ; $x[n]$ désigne le $n$-ième de ces échantillons. Chaque tranche réunit 2048 échantillons consécutifs, soit
+42,7~ms de son, et fournit une colonne du spectrogramme. Les tranches ne sont pas mises bout à bout : chacune commence 512
+échantillons, soit 10,7~ms, après la précédente, et recouvre ainsi les trois quarts de celle-ci. La tranche $j$ s'étend donc de
+l'échantillon $512\,j$ à l'échantillon $512\,j + 2047$, et le spectrogramme compte une colonne toutes les 10,7~ms. Chaque tranche
+est pondérée par une fenêtre de Hann, $w[n] = \sin^2(\pi n/2048)$, qui l'atténue progressivement vers ses bords, car une coupure
+franche ferait apparaître des fréquences parasites. Grâce au recouvrement, le son atténué au bord d'une tranche est pris en compte
+au centre de ses voisines. La transformée de Fourier de la tranche $j$
+\begin{equation}
+    X_j(f) = \sum_{n=0}^{2047} w[n]\; x[512\,j + n]\; \mathrm{e}^{-2\mathrm{i}\pi f n\,\delta t}
+    \label{eq:audio_tfct}
+\end{equation}
+mesure la part du son de fréquence $f$ dans la tranche. Divisé par une constante propre à la fenêtre, son module au carré
+$|X_j(f)|^2$ donne la densité spectrale de puissance (DSP) $P_j(f)$, énergie du son par hertz autour de $f$. Elle est tracée en
+décibels, $10\log_{10} P_j(f)$. La durée des tranches fixe la finesse de l'image : des tranches plus longues séparent mieux les
+fréquences, mais situent moins bien les instants. Avec 42,7~ms, les fréquences sont calculées tous les 23,4~Hz, assez finement
+pour suivre un son qui change de hauteur, et les instants restent connus à quelques centièmes de seconde près.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/exp/audio/spectrogramme_vol.pdf}
+    \caption{Spectrogrammes bruts du vol enregistrés par les deux caméras GoPro, en temps mission $T$ : densité spectrale de
+    puissance en décibels (référence arbitraire), sur une échelle de fréquence logarithmique. Repères de lecture : propulsion,
+    sifflements A, B, C et D, bouffées graves de cam1}
+    \label{fig:audio_spectro_vol}
+\end{figure}
+
+Le spectrogramme du vol (figure~\ref{fig:audio_spectro_vol}) se lit en quatre temps. De $T = 0$ à 4,5~s, la propulsion produit
+un son intense qui couvre toutes les fréquences, puis décroît jusque vers $T = 7{,}5$~s. À partir de $T = 7$~s, une fois ce
+bruit retombé, une raie fine se détache nettement : le sifflement noté A, dont la hauteur descend de 1,4~kHz à 650~Hz jusque
+vers $T = 14{,}5$~s. Entre 14,5 et 22~s, aucun sifflement ne se détache plus. À partir de $T = 22$~s, trois raies montent : de 2,1 à 4,7~kHz pour B, de 1,0 à 1,4~kHz pour C,
+de 530 à 590~Hz pour D, qui n'apparaît qu'à $T = 28$~s. Toutes cessent vers $T = 35$~s. Sous 150~Hz, des bouffées graves
+ponctuent en outre tout l'enregistrement de cam1. La caméra cam2 enregistre les mêmes sons, plus faiblement : sous 1~kHz, elle reçoit la
+propulsion 13 à 23~dB moins fort que cam1, et seuls A et C y restent nettement visibles.\\
+
+Ces raies suggèrent un lien avec la vitesse de la fusée. La hauteur de A baisse pendant que la fusée ralentit en montant ; les
+sifflements disparaissent vers le sommet de la trajectoire, où la vitesse est la plus faible ; B, C et D montent pendant la
+chute, à mesure que la vitesse croît. Les paragraphes suivants éprouvent cette intuition, avant d'en tirer les instants des
+apogées et de l'ouverture du parachute.
+
+\paragraph*{Instant du décollage.} Pour confronter le son aux images et aux chronologies prévues du séquenceur
+(section~\ref{subsec:chronologies_vol}), ses instants doivent être exprimés en temps mission $T$. Le son et l'image d'une même
+caméra partagent la même horloge : le départ de la fusée, daté sur chaque vidéo par l'ajustement d'un départ arrêté
+(paragraphe~\ref{subsubsec:gopro_rampe}), fixe donc directement l'origine $T = 0$ de sa piste sonore. Deux sons enregistrés par
+les deux caméras permettent de contrôler cette origine. Ils se lisent sur le niveau sonore, valeur efficace du signal sur des
+trames de 10~ms, exprimée en décibels par rapport à la plus grande valeur enregistrable (figure~\ref{fig:audio_decollage}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/audio/niveau_decollage.pdf}
+    \caption{Niveau sonore de chaque caméra autour du décollage, en temps mission $T$ : claquement de l'allumeur, fumée de
+    l'allumeur vue sur la vidéo, départ daté sur la vidéo et front du bruit du moteur repéré à l'oreille}
+    \label{fig:audio_decollage}
+\end{figure}
+
+Le premier est un claquement bref, entendu à $T = -0{,}70$~s sur cam1 et à $T = -0{,}68$~s sur cam2. Il provient de l'allumeur,
+dont la vidéo montre la fumée à $T = -0{,}67$ et $-0{,}69$~s : le son et l'image d'un même événement coïncident à 0,03~s près.
+Le niveau monte ensuite d'une vingtaine de décibels jusqu'au départ, pendant que l'allumeur brûle et que le moteur s'allume.
+Le second est le front du bruit du moteur, que l'oreille situe à $T = +0{,}10$~s sur cam1 et à $T = +0{,}12$~s sur cam2. Ce
+bruit ne devient fort qu'une fois la poussée établie, et il met en outre 15 à 30~ms à parcourir les 5 à 10~m qui séparent la
+rampe des caméras. Une origine prise sur ce front, comme on le ferait à l'oreille, aurait retardé tous les instants
+d'environ 0,1~s.\\
+
+Ces deux sons mesurent aussi le décalage entre les horloges des deux enregistrements : 13,105~s d'après le front du moteur et
+13,110~s d'après le claquement, contre 13,086~s d'après les départs datés sur les deux vidéos. Les temps mission des deux
+caméras concordent donc à 0,02~s près, l'écart déjà relevé entre les deux vidéos. Enfin, l'accéléromètre de chaque caméra
+enregistre la plus forte vibration de ses treize minutes d'enregistrement moins d'une seconde après le départ, ce qui confirme
+l'instant du décollage, à la seconde près, indépendamment du son et de l'image.
+
+\newpage
+
+\paragraph*{Bruit de fond.} Après la propulsion, les sifflements dépassent à peine le bruit de fond : vent, voix, bruit propre
+du micro et de la compression. Avant d'en mesurer la fréquence, il faut savoir distinguer, dans le spectrogramme, ce qui
+appartient au vol de ce qui relève de ce bruit. Hors du vol, l'enregistrement ne contient que du bruit. L'intervalle du vol,
+délimité à l'oreille sur chaque caméra, s'étend du front du bruit du moteur à $T \approx 34{,}5$~s, quand les sifflements
+s'éteignent. Le bruit est mesuré sur les 150~s qui le précèdent et les 80~s qui le suivent, avec une marge de 3~s de part et
+d'autre, soit 224~s ou environ 21\,000 tranches par caméra (figure~\ref{fig:audio_intervalles}). Dans le vol, la propulsion
+occupe les 4,5 premières secondes ; la phase étudiée ensuite commence à $T = 8$~s, une fois le bruit du moteur éteint.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/exp/audio/intervalles_etude.pdf}
+    \caption{Niveau sonore de chaque caméra autour du vol (valeur efficace sur 10~ms, lissée sur 0,1~s, en décibels par
+    rapport à la plus grande valeur enregistrable) et intervalles d'étude : référence de bruit, propulsion et phase qui suit
+    la propulsion}
+    \label{fig:audio_intervalles}
+\end{figure}
+
+Le spectre du bruit est large et lisse, sans raie qui trahirait un ronflement électrique ou un sifflement parasite
+(figure~\ref{fig:audio_bruit_snr}a). Il est surtout stable : dans chaque bande d'octave, sa médiane diffère de moins de
+0,5~dB entre avant et après le vol sur cam2, et de 1,5~dB au plus sur cam1. Le bruit mesuré autour du vol vaut donc aussi
+pendant le vol.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/exp/audio/bruit_snr.pdf}
+    \caption{(a) DSP médiane du bruit de référence de chaque caméra, avant et après le vol ; les zones colorées s'étendent entre
+    les centiles 10 et 90 de ses tranches. (b) Rapport signal sur bruit de cam1 pendant le vol, en temps mission $T$. (c) Cases
+    significatives de cam1 : DSP au-dessus du centile 99 du bruit pendant au moins trois tranches consécutives}
+    \label{fig:audio_bruit_snr}
+\end{figure}
+
+\newpage
+
+\paragraph*{Rapport signal sur bruit.} Chaque case du spectrogramme est comparée au bruit moyen $\bar N(f)$ à la même
+fréquence, par le rapport signal sur bruit
+\begin{equation}
+    \mathrm{SNR}_j(f) = 10\log_{10}\frac{P_j(f)}{\bar N(f)} .
+    \label{eq:audio_snr}
+\end{equation}
+Le bruit moyen n'est pas calculé comme la moyenne des tranches de référence, qu'un bruit bref, rafale ou voix, suffirait à
+gonfler, mais à partir de leur médiane $m(f)$, qu'un tel bruit déplace à peine. Le coefficient $X_j(f)$, somme de 2048
+échantillons, suit approximativement une loi normale ; pour un bruit stationnaire, la DSP d'une case suit alors une loi
+exponentielle de moyenne $\bar N(f)$~\cite{Percival1993}, de fonction de répartition $F(P) = 1 - \mathrm{e}^{-P/\bar N}$. La
+médiane est la valeur que la DSP ne dépasse qu'une fois sur deux, $F(m) = 1/2$ :
+\begin{align*}
+    1 - \mathrm{e}^{-m/\bar N} &= \frac{1}{2} \\
+    \mathrm{e}^{-m/\bar N} &= \frac{1}{2} \\
+    -\frac{m}{\bar N} &= -\ln 2 \\
+    m &= \bar N \ln 2 .
+\end{align*}
+Le bruit moyen s'en déduit à chaque fréquence : $\bar N(f) = m(f)/\ln 2$.\\
+
+Une case est jugée significative, c'est-à-dire attribuable à autre chose qu'au bruit stationnaire, si sa DSP dépasse le
+centile 99 du bruit à la même fréquence pendant au moins trois tranches consécutives, soit 32~ms. En présence du seul bruit, ce
+centile est dépassé dans 1~\% des cases ; l'exigence de durée écarte la plupart de ces dépassements isolés, alors qu'un son réel
+dure bien davantage. Ce taux est vérifié sur des données qui n'ont pas servi à fixer le seuil : appris sur le bruit d'avant le
+vol et appliqué à celui d'après, le centile 99 est dépassé dans 0,95~\% des cases sur cam1 et 0,93~\% sur cam2, et pendant
+trois tranches dans 0,17 et 0,10~\% seulement.\\
+
+Sur cam1, les cases significatives couvrent 73~\% du spectrogramme pendant la propulsion et 2,8~\% après $T = 8$~s
+(figure~\ref{fig:audio_bruit_snr}c) ; sur cam2, 55 et 0,09~\%. Les quatre sifflements ressortent nettement, sans que le signal
+ait été modifié. Au-delà de 12,8~kHz, la référence est vide, la compression ayant tout supprimé : ces fréquences sont exclues.
+Sous 150~Hz, en revanche, les bouffées graves de cam1 sont elles aussi significatives : la carte sépare ce qui dépasse le bruit
+stationnaire du reste, non la fusée de son environnement. Éloignées des sifflements, ces bouffées sont examinées à part, avec
+l'ouverture du parachute.
+
+% \newpage
+
+\paragraph*{Mesure des sifflements.} Pour être confrontés à un modèle, les sifflements doivent être décrits par leur
+fréquence à chaque instant. Sur la carte de rapport signal sur bruit, ils se mêlent pourtant au bruit et s'affaiblissent par
+endroits jusqu'à disparaître. Un sifflement se distingue du bruit par sa continuité : c'est une ligne lisse, plus forte que son
+voisinage, alors que le bruit ne dessine aucun trajet suivi. La fréquence d'un sifflement est donc cherchée comme le trajet, à
+travers le spectrogramme, qui accumule le plus grand rapport signal sur bruit sans faire de sauts.\\
+
+Quatre zones, lues sur le spectrogramme, encadrent chacune un sifflement au-dessus de 350~Hz ; celle de A suit la pente de son
+trajet à partir de $T = 7$~s, quand le bruit du moteur ne le masque plus (figure~\ref{fig:audio_principe_cretes}a). Dans
+chaque zone, la DSP, moyennée sur 70~Hz et 53~ms, est ramenée sur une grille de 48 fréquences par octave : chaque case,
+repérée par sa tranche $j$ et sa fréquence $k$, porte un rapport signal sur bruit lissé $\overline{\mathrm{SNR}}_j(k)$
+(figure~\ref{fig:audio_principe_cretes}b). Le trajet cherché passe par une case de chaque tranche ; d'une tranche à la
+suivante, il peut monter ou descendre de deux cases au plus, soit 3~\% de fréquence, au prix d'une pénalité de
+$0{,}3\,d^2$~dB pour un saut de $d$ cases (figure~\ref{fig:audio_principe_cretes}c). Son score est la somme des
+$\overline{\mathrm{SNR}}_j(k)$ de ses cases, diminuée des pénalités de ses sauts. L'algorithme de
+Viterbi~\cite{Viterbi1967} trouve le trajet de meilleur score sans essayer les trajets possibles, plus de $5^{1000}$ dans la
+zone de B : le meilleur trajet qui aboutit à la case $k$ de la tranche $j$ prolonge le meilleur de ceux qui aboutissent aux
+cinq cases permises de la tranche précédente, si bien que son score $\Phi_j(k)$ se calcule de proche en proche,
+\begin{equation}
+    \Phi_j(k) = \overline{\mathrm{SNR}}_j(k) + \max_{|d| \le 2} \left[ \Phi_{j-1}(k - d) - 0{,}3\,d^2 \right] ,
+    \label{eq:audio_viterbi}
+\end{equation}
+puis le trajet se lit à rebours depuis la case de meilleur score de la dernière tranche. Un point est jugé fiable si son
+rapport signal sur bruit lissé atteint 8~dB, valeur que le bruit de référence ne dépasse que dans 1,4 à 2~\% des cases sur
+cam1, et 4 à 5~\% sur cam2.
+
+% \vfill
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.94\textwidth]{figures/exp/audio/principe_cretes.pdf}
+    \caption{Principe du suivi d'une crête, sur le sifflement A de cam1. (a) Zone de recherche ramenée sur la grille de
+    fréquences, rapport signal sur bruit lissé en niveaux de gris, crête retenue en bleu ; le cadre rouge délimite le détail.
+    (b) Détail : chaque case correspond à une tranche et à une fréquence de la grille. (c) Les cinq sauts permis vers une
+    case et leur pénalité}
+    \label{fig:audio_principe_cretes}
+\end{figure}
+
+% \vfill\vfill
+
+% \newpage
+
+Sur cam1, les quatre crêtes suivent les lignes visibles sur le spectrogramme (figure~\ref{fig:audio_cretes}), avec 6,8, 11,0,
+9,0 et 6,1~s de points fiables pour A, B, C et D. Sur cam2, moins sensible, les crêtes ne sont fiables que pendant 4,1, 3,0,
+6,0 et 0,4~s : la suite s'appuie sur cam1.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.94\textwidth]{figures/exp/audio/cretes_sifflements.pdf}
+    \caption{Crêtes des quatre sifflements suivies sur cam1, tracées sur le rapport signal sur bruit lissé, en temps mission
+    $T$ : points fiables en trait plein, autres points en pointillés ; les cadres délimitent les zones de recherche}
+    \label{fig:audio_cretes}
+\end{figure}
+
+\paragraph*{Du mouvement au son reçu.} Entre le mouvement d'un étage et le sifflement qu'enregistre la caméra s'interposent
+trois effets.\\
+
+Le premier tient à la fréquence émise. Un sifflement aérodynamique se produit lorsqu'un flux d'air se détache d'un bord vif ou
+survole une cavité, générant ainsi un lâcher périodique de tourbillons. Pour une géométrie donnée, de dimension caractéristique $d$,
+la fréquence de ce lâcher suit la vitesse de l'air : le nombre de Strouhal $\mathrm{St} = f_e\,d/V$ reste à peu près
+constant~\cite{Blevins1990}. En multipliant par $V/d$, la fréquence émise s'écrit
+\begin{equation}
+    f_e = \frac{\mathrm{St}}{d}\,V = \kappa\,V ,
+    \label{eq:audio_strouhal}
+\end{equation}
+où le coefficient $\kappa$, en hertz par mètre par seconde, est propre à chaque mode de sifflement.\\
+
+\newpage
+
+Le deuxième est l'effet Doppler~\cite{Pierce1989}. L'étage émet une crête de l'onde sonore toutes les $\tau_e = 1/f_e$
+secondes. S'il s'éloigne de la caméra à la vitesse $v_r$, il a reculé de $v_r\,\tau_e$ quand il émet la crête suivante, tandis
+que la précédente a parcouru $c\,\tau_e$ vers la caméra, $c$ étant la célérité du son : les crêtes arrivent espacées de
+$\lambda_r = (c + v_r)\,\tau_e$. La caméra en reçoit une toutes les $\lambda_r/c$ secondes,
+soit la fréquence
+\begin{equation}
+    f_r = \frac{c}{\lambda_r} = \frac{c}{(c + v_r)\,\tau_e} = f_e\,\frac{c}{c + v_r} ,
+    \label{eq:audio_doppler}
+\end{equation}
+où $v_r$ est positive quand l'étage s'éloigne et négative quand il se rapproche, et $c = 338{,}6$~m/s dans l'atmosphère
+standard à 430~m d'altitude~\cite{ISO2533}. À 100~m/s d'éloignement, le son reçu est 23~\% plus grave que le son émis.\\
+
+Le troisième est le temps de trajet du son. Émis à l'instant $t_e$ par l'étage, à la distance $r(t_e)$ des caméras, un son
+n'arrive qu'à l'instant $t_r = t_e + r(t_e)/c$ : à 1~km, il met près de 3~s. Les caméras se trouvant à 5 à 10~m de la rampe,
+$r$ est pris égal à la distance de l'étage à la rampe.\\
+
+Réunis, ces trois effets donnent le sifflement attendu à chaque instant de réception :
+\begin{equation}
+    f_r(t_r) = \kappa\,V(t_e)\,\frac{c}{c + v_r(t_e)}, \qquad t_r = t_e + \frac{r(t_e)}{c} .
+    \label{eq:audio_son_recu}
+\end{equation}
+Ils demandent la vitesse $V$, la vitesse d'éloignement $v_r$ et la distance $r$ de l'étage à chaque instant d'émission.
+Aucune mesure ne les fournit après la séparation : un modèle de mouvement doit les calculer.
+
+\paragraph*{Modèle de mouvement.} Chaque étage est assimilé à un point matériel qui se déplace dans le plan de tir, soumis à
+son poids $m\vec g$, à la poussée $F$ du moteur, dirigée selon la vitesse $\vec v$, et à la traînée
+$D = \tfrac12\,\rho\,V^2 C_d\,S$, opposée à la vitesse, où $m$ est la masse, $\rho$ la masse volumique de l'air, $C_d$ le
+coefficient de traînée et $S$ la surface de référence. Le principe fondamental de la dynamique s'écrit alors
+\begin{equation}
+    m\,\frac{\mathrm{d}\vec v}{\mathrm{d}t} = (F - D)\,\frac{\vec v}{V} + m\,\vec g .
+    \label{eq:audio_dynamique}
+\end{equation}
+Il est intégré par la méthode de Runge-Kutta d'ordre 4~\cite{Press2007}, au pas de 5~ms, dans l'atmosphère standard au-dessus
+de la rampe. Les paramètres sont ceux de la simulation \gls{OpenRocket} du vol réalisé (tableau~\ref{tab:audio_parametres}).
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{lccc}
+        \toprule
+         & Fusée entière & Premier étage & Second étage \\
+         & ($T = 0$ à 4,35~s) & (après la séparation) & (après la séparation) \\
+        \midrule
+        Masse (kg) & 9,18 au départ & 4,99 & 3,15 \\
+        Poussée (N) & 608 en moyenne pendant 3,84~s & -- & -- \\
+        Surface de référence (cm²) & 80 & 80 & 60 \\
+        Coefficient de traînée $C_d$ & 0,75 à 0,77 & 1,06 à 1,12 & 0,60 à 0,63 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Paramètres du modèle de mouvement, tirés de la simulation \gls{OpenRocket} du vol réalisé (scénario
+    « Séparation, passif avec moteur, 80 ») ; le coefficient de traînée varie avec le nombre de Mach}
+    \label{tab:audio_parametres}
+\end{table}
+
+Seul le départ est corrigé d'après les mesures. Sur la rampe, la fusée est guidée selon son axe, incliné à 80°, sur la
+longueur mesurée de 5,51~m et non sur les 4~m de la simulation ; une force de frottement constante de 219~N, soit 2,4 fois son
+poids, la freine, ajustée pour qu'elle sorte de la rampe à 25,2~m/s comme mesuré (tableau~\ref{tab:gopro_comparaison}). Après
+la séparation, à $T = 4{,}35$~s comme dans la simulation, le premier étage retombe en chute balistique jusqu'au sol et le
+second est suivi jusqu'à son apogée, après laquelle son parachute s'ouvre. Le coefficient de traînée du premier étage pendant
+sa chute reste en revanche inconnu : \gls{OpenRocket} l'estime à 1,07, mais il dépend de la forme de l'étage après la
+séparation et de son orientation pendant la chute, que rien n'a mesurées.
+
+\paragraph*{Recherche du coefficient de traînée.} Les sifflements de chute B, C et D montent à mesure que l'étage qui les émet
+accélère. Cette montée suit l'accélération d'une chute libre, que seul le premier étage, sans parachute, a connue, le second
+étant freiné par le sien. Leur forme dépend donc du $C_d$ du premier étage, et l'équation~\eqref{eq:audio_son_recu} permet de
+mesurer l'accord entre un $C_d$ supposé et les crêtes. Pour un $C_d$ donné, le modèle calcule la trajectoire du premier étage,
+donc $V$, $v_r$ et $r$. Pour chaque mode, $\kappa$ est alors la médiane, en échelle logarithmique, du rapport entre la
+fréquence mesurée et $V\,c/(c + v_r)$. A cette médiane est associé un écart quadratique moyen entre les fréquences mesurées et
+prédites. Plus le $C_d$ est proche de la réalité, plus l'écart est faible : un $C_d$ qui ne reproduit pas la vitesse de l'étage
+au cours de sa chute ne peut pas reproduire la forme des sifflements, tel qu'ils ont été entendus. Le calcul est répété pour des
+$C_d$ de 0,53 à 2,1, et l'on retient celui qui minimise l'écart (figure~\ref{fig:audio_ajustement}a).\\
+
+Ce minimum est atteint pour $C_d = 0{,}75$, à 0,1 près, soit 70~\% de la valeur d'\gls{OpenRocket}. L'écart vaut alors
+6,6~\% : 8,4~\% pour B, 4,0~\% pour C et 5,8~\% pour D, sans dérive notable, de 0,4 à 0,8~\% par seconde.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/audio/ajustement_chute.pdf}
+    \caption{(a) Écart quadratique moyen entre les sifflements de chute B, C et D et le modèle, selon le $C_d$ du premier étage
+    pendant sa chute. (b), (c) Fréquence mesurée, effet Doppler retiré, avec le $C_d$ d'\gls{OpenRocket} puis avec le $C_d$
+    ajusté ; droites : $f_e = \kappa V$. Les mesures sont les mêmes dans les deux panneaux : seule change la vitesse que le
+    modèle attribue à l'étage à l'instant d'émission de chaque point, portée en abscisse}
+    \label{fig:audio_ajustement}
+\end{figure}
+
+\paragraph*{Apogées et impact.} Avec ce $C_d$, le modèle fournit la trajectoire des deux étages
+(figure~\ref{fig:audio_trajectoire}). Le premier atteint son apogée à $T = 15{,}1$~s, à 1168~m au-dessus de la rampe, le second
+à $T = 15{,}2$~s, à 1178~m : l'instant nominal prévu par le séquenceur pour le second étage est de 15,3~s
+(section~\ref{subsec:chronologies_vol}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.94\textwidth]{figures/exp/audio/trajectoire_etages.pdf}
+    \caption{Trajectoires (a) et vitesses (b) des deux étages calculées par le modèle, avec la rampe mesurée et le $C_d$ ajusté
+    du premier étage ; triangle : séparation ; points : apogées}
+    \label{fig:audio_trajectoire}
+\end{figure}
+
+À ces instants, les étages se trouvent à 1240~m des caméras, et leur son met 3,7~s à leur parvenir
+(figure~\ref{fig:audio_son_recu}). Les apogées sont donc entendues à $T = 18{,}8$ et 18,9~s, au milieu du silence.\\
+
+\newpage
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/audio/son_recu.pdf}
+    \caption{Du mouvement du premier étage au sifflement reçu, pour le mode C. (a) Position de l'étage à quatre instants
+    d'émission $t_e$ et distance $r$ aux caméras. (b) Vitesse et fréquence émise $f_e = \kappa V$. (c) Facteur Doppler et vitesse
+    d'éloignement $v_r$. (d) Fréquence reçue, placée à l'instant d'émission puis à l'instant de réception}
+    \label{fig:audio_son_recu}
+\end{figure}
+
+
+La figure~\ref{fig:audio_simules} superpose aux crêtes mesurées sur cam1 les sifflements B, C et D que prédit le modèle sur
+tout le vol du premier étage. Les sifflements enregistrés suivent ces courbes de leur apparition à leur disparition.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/audio/sifflements_simules.pdf}
+    \caption{Rapport signal sur bruit lissé de cam1, crêtes mesurées des quatre sifflements (points) et sifflements B, C et D
+    prédits par le modèle sur tout le vol du premier étage (tirets), en temps mission $T$}
+    \label{fig:audio_simules}
+\end{figure}
+
+\newpage
+
+\paragraph*{Chronologie du vol.} Les instants tirés du son peuvent enfin être confrontés à la chronologie prévue par le
+séquenceur (section~\ref{subsec:chronologies_vol}). Pour chaque scénario, celle-ci fixe une fenêtre de détection de l'apogée de
+chaque étage, dans laquelle le séquenceur ouvre la trappe de son parachute : à l'apogée si sa mesure de pression la détecte,
+sinon à la fin de la fenêtre. Le vol réalisé suit le scénario \texttt{SCE\_1}, séparation sans allumage du second étage, dont
+les variantes \texttt{SCE\_1.1} et \texttt{SCE\_1.2} ont la même chronologie de récupération. Ces fenêtres portent sur les
+instants atteints par les étages. Pour les comparer aux sons, chacune de leurs bornes est reportée à l'instant où un son émis à
+ce moment par l'étage concerné serait entendu à la rampe, avec la distance que donne le modèle
+(figure~\ref{fig:audio_chronologie}b).\\
+
+Les apogées tombent dans leurs fenêtres. Celle du second étage, atteinte à $T = 15{,}2$~s, coïncide avec l'instant nominal du
+séquenceur, 15,3~s ; celle du premier étage, atteinte à $T = 15{,}1$~s, se trouve dans sa fenêtre de 14,3 à 17,2~s.\\
+
+Un seul son d'ouverture de parachute a été repéré à l'oreille sur l'enregistrement de cam1, à $T = 22{,}04$~s. Il se voit aussi sur
+le spectrogramme, sous la forme d'un bref son à large bande juste après cet instant (figure~\ref{fig:audio_chronologie}a). Le
+modèle permet de remonter à l'instant où chaque étage l'aurait émis. Émis par le second étage, près de son sommet, ce son serait
+parti à $T = 18{,}35$~s, 1,5~s après la fermeture de sa fenêtre de détection d'apogée (16,8~s). La voile du second étage, retrouvée
+sortie mais torsadée en torche (section~\ref{subsubsec:video_zone_publique}), ne s'est toutefois jamais gonflée et n'a pu produire
+qu'un claquement faible. Émis par le premier étage, le son serait parti à $T = 18{,}44$~s, 3,3~s après son apogée et 1,2~s après la
+fermeture de sa fenêtre (17,2~s), à 1115~m au-dessus de la rampe, alors que l'étage tombait déjà à 38~m/s. Un parachute qui s'ouvre
+aussi tard, à cette vitesse et sur un étage en rotation, produit un claquement fort et subit un effort qui aurait pu le rompre.\\
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/exp/audio/chronologie.pdf}
+    \caption{(a) Rapport SNR lissé de cam1, crêtes modélisé, avec les instants d'apogée et d'ouverture de parachute. (b) Fenêtres de
+    détection d'apogée du séquenceur}
+    \label{fig:audio_chronologie}
+\end{figure}
+
+Sans autre preuve, et surtout n'ayant pas récupéré cette étage, il est impossible de savoir exactement ce qu'il s'est passé et même
+si nos hypothèses sont correctes. Toutefois, nous avons une théorie sur la cause possible de ce phénomène. Le support servomoteur
+du système de récupération du premier étage ne contraint pas ce premier à ne pas bouger sur l'axe longitudinal de la fusée. Lorsque
+la trappe est fermée, elle apporte ces contraintes et le servomoteur est maintenu en position par les interactions
+crochet-loquet-trappe-corps. Avec une décélération assez forte subit après la poussée du propulseur du premier étage, le servomoteur
+a du être poussé vers l'avant de la fusée, ce qui a pu augmenter les frottements entre le crochet du servomoteur et le loquet de
+la trappe. Lorsque l'ordre d'ouverture a été donné, le servomoteur s'est probablement mis en sécurité "overload". Il a suffit d'une
+secousse subit par la fusée à cause du vent / d'une turbulence pour que le servomoteur se remette en place et ouvre la trappe. Le
+parachute du premier étage s'est donc ouvert plus tard que prévu, ce qui explique le claquement entendu. Les contraintes ensuite
+subbit par le parachute et sa corde ont été trop importante ce qui a entraîné leur rupture.
+
+\newpage

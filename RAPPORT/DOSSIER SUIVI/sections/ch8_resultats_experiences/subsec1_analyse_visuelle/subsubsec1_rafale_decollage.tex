@@ -1,0 +1,504 @@
+\subsubsection{Rafale du décollage}
+\label{subsubsec:rafale_decollage}
+
+La rafale de photos a été prise par \textit{Sarah Schlernitzauer}, membre de l'AéroIPSA. Elle compte 24 images, prises de 0,6~s
+avant le décollage à 1,6~s après (figure~\ref{fig:rafale_decollage}). L'appareil photo suit ensuite la fusée dans le ciel. Chaque
+photo porte dans ses métadonnées l'heure de prise de vue, au centième de seconde, et les réglages de l'appareil, identiques sur
+toute la rafale : temps de pose de 1/125~s, ouverture f/5,9 et sensibilité ISO~100, pour des images de 4896 × 3672~pixels.\\
+
+Ces images couvrent la première demi-seconde du vol, le long de la rampe puis juste après. L'objectif est d'en tirer
+l'accélération de la fusée sur la rampe et sa vitesse à la sortie, moment où la stabilité est la plus critique, puis de les
+confronter aux prévisions d'\gls{OpenRocket} et du \gls{Stabtraj}. Cela suppose de passer des photos brutes à la position de la
+fusée, en mètres, à chaque instant ; les paragraphes suivants décrivent les étapes de ce traitement.
+
+\vfill
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/rafale/planche_contact.jpg}
+    \caption{Les photos telles que prises par l'appareil. Les cinq premières (\textit{avant}) montrent la fusée sur la rampe
+    une demi-minute avant le tir ; viennent ensuite les 24 images de la rafale : cadrage fixe sur la rampe (\textit{sol}),
+    bascule de l'appareil vers le ciel (\textit{bascule}), puis fusée suivie dans le ciel (\textit{ciel})}
+    \label{fig:rafale_decollage}
+\end{figure}
+
+\vfill\vfill
+
+\newpage
+
+\paragraph*{Cadence de la rafale.} Le calcul d'une vitesse requiert l'intervalle de temps séparant deux images. Les
+horodatages, arrondis par l'appareil au centième de seconde, donnent cependant des écarts de 90 ou 100~ms
+(figure~\ref{fig:rafale_cadence}, à gauche) : leur emploi direct entacherait chaque vitesse d'une erreur pouvant atteindre
+8~\%. Une rafale
+est pourtant cadencée par l'électronique de l'appareil, et ses images sont en réalité régulièrement espacées. On ajuste donc
+par moindres carrés une droite sur les horodatages des 24 images :
+\[
+    t_i = t_0 + i\,T, \qquad i = 0, 1, \dots, 23
+\]
+Elle donne une période $T = 97{,}62$~ms, soit 10,24 images par seconde. Si le modèle est valide, l'écart de chaque horodatage
+à la droite, ou résidu, doit rester dans la marge de $\pm 5$~ms due à l'arrondi ; le résidu maximal, de 4,8~ms, satisfait
+cette condition (figure~\ref{fig:rafale_cadence}, à droite). Les résidus présentent en outre une dent de scie régulière, signature de l'arrondi :
+$T$ n'étant pas un multiple de 10~ms, l'horodatage arrondi prend 2,4~ms d'avance à chaque image, puis accuse un retard de
+7,6~ms sur une seule image, d'où un écart brut de 90~ms. L'arrondi explique donc tout l'écart à la droite : la suite utilise les temps régularisés
+$t_i$, comptés à partir de l'image 233.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.70\textwidth]{figures/exp/rafale/cadence.pdf}
+    \caption{Cadence de la rafale : écarts bruts entre horodatages successifs et période ajustée (à gauche), écart de chaque
+    horodatage à la droite ajustée (à droite)}
+    \label{fig:rafale_cadence}
+\end{figure}
+
+\paragraph*{Angle vu par un pixel.} La conversion des pixels en mètres nécessite en outre une échelle. Chaque pixel du capteur voit
+un petit angle fixe $\alpha$, égal au rapport du pas $p$ des pixels à la focale $f$. Un objet de longueur $L$, vu de côté à la
+distance $D$, couvre donc
+\[
+    N = \frac{L}{\alpha\,D}~\text{pixels}, \qquad \alpha = \frac{p}{f}
+\]
+Les métadonnées donnent la focale réelle, $f = 215$~mm, et son équivalent pour un capteur 24×36, 1200~mm : leur rapport, 5,58,
+est le facteur de recadrage du capteur. Celui-ci mesure donc 6,20 × 4,65~mm, et ses pixels ont un pas de 1,27~µm. Chaque pixel
+voit ainsi $\alpha = 5{,}89$~µrad, et l'image entière un champ de 1,24° × 1,65° seulement. À 600~m, un pixel représente 3,5~mm,
+et la fusée, longue de 2,29~m, en couvre environ 650. L'équivalent 24×36 étant arrondi par le fabricant, $\alpha$ n'est connu
+qu'à quelques pour cent près : il servira de contrôle, l'échelle des mesures venant de la fusée elle-même.
+
+
+\hspace*{-\parindent}%
+\begin{minipage}{0.38\textwidth}
+    \paragraph*{Correction de la brume.} Toutes les photos sont voilées par la brume. Le contraste est écrasé, les couleurs sont
+    ternes à dominante gris-vert. L'histogramme d'une image, qui compte ses pixels à chaque niveau de luminosité, de 0 (noir) à
+    255 (blanc), pour chacun des canaux rouge, vert et bleu, le confirme (figure~\ref{fig:rafale_brume_histo}, en haut) : sur
+    l'image 238, presque tous les pixels se concentrent entre les niveaux 125 et 170, et le bas de l'échelle, celui des noirs, est
+    vide. La fusée blanche se détache mal de la forêt, et le décor, qui servira de repère à l'étape suivante, manque de contraste.
+\end{minipage}
+\hfill
+\begin{minipage}{0.60\textwidth}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{figures/exp/rafale/brume_histogrammes.pdf}
+        \caption{Histogrammes de l'image 238 avant et après correction, pour les canaux rouge, vert et bleu. Les tirets marquent
+        les points noirs et blancs de chaque canal}
+        \label{fig:rafale_brume_histo}
+    \end{figure}
+\end{minipage}
+
+\newpage
+
+Entre la scène et l'objectif, l'air chargé de gouttelettes agit de deux façons : il atténue la lumière venue de la scène d'une
+fraction $t$, la transmission, et il y ajoute un voile, la lumière du jour qu'il diffuse vers l'objectif, de luminosité $A$.
+L'image enregistrée $I$ mélange donc la scène nette $J$ et ce voile :
+\[
+    I = J\,t + A\,(1 - t)
+\]
+Au zoom maximal, tout le champ, de la rampe à la forêt, est à peu près à la même distance de l'appareil photo : $t$ et $A$ sont
+les mêmes en tout point de l'image. La relation entre $I$ et $J$ est alors la même pour tous les pixels ; la correction consiste
+à l'inverser. Les grandeurs $t$ et $A$, qui ne sont pas mesurées, se déduisent de l'histogramme. Une partie noire de la scène
+($J = 0$) apparaît au niveau du voile, $A(1-t)$ : c'est le point noir $I_\text{noir}$, sous lequel on laisse 0,5~\% des pixels.
+Une partie blanche ($J = 1$) apparaît au niveau $A(1-t) + t$ : c'est le point blanc $I_\text{blanc}$, sous lequel se trouvent
+99,7~\% des pixels (au-delà, seule la fumée sature légèrement). Leur écart vaut donc $t$. Les niveaux étant ramenés entre 0 et
+1, l'inversion du modèle s'écrit, pour chaque canal de couleur repéré par l'indice $c \in \{R, V, B\}$ (respectivement rouge,
+vert et bleu) :
+\[
+    J_c = \frac{I_c - I_{\text{noir},c}}{I_{\text{blanc},c} - I_{\text{noir},c}}
+\]
+Elle envoie le point noir sur 0 et le point blanc sur 1. Deux retouches donnent ensuite l'image corrigée $J'$ :
+\[
+    J'_c = M - s\,\big(M - J_c^{\gamma}\big), \qquad M = \max\big(J_R^{\gamma},\, J_V^{\gamma},\, J_B^{\gamma}\big)
+\]
+L'exposant $\gamma = 0{,}85$, inférieur à 1, éclaircit les tons moyens sans toucher aux extrêmes. Le facteur $s = 1{,}35$
+ravive les couleurs ternies par la brume : chaque canal est écarté du plus lumineux, $M$, d'un facteur $s$. Un gris, dont les
+trois canaux sont égaux, reste inchangé ; une couleur voit les écarts entre ses canaux multipliés par 1,35, sans que sa
+teinte ni sa luminosité $M$ changent. Cette opération revient à multiplier par $s$ la saturation du codage teinte-saturation-valeur ;
+pour les rares pixels déjà très colorés, le facteur est réduit afin qu'aucun canal ne passe sous 0.\\
+
+Les points noir et blanc sont calculés une seule fois, sur l'ensemble des pixels des seize images cadrées sur la rampe (233 à
+248), puis appliqués à toutes les images au sol. Ils valent respectivement 116, 121 et 116 pour les canaux rouge, vert et bleu,
+et 198, 202 et 204 (tirets de la figure~\ref{fig:rafale_brume_histo}) : les quelque 85 niveaux utiles sont étirés d'un
+facteur 3,1 en rouge et en vert, et 2,9 en bleu. Ces facteurs, différents d'un canal à l'autre, corrigent au passage la
+dominante de couleur : le voile, plus vert, relevait le point noir du canal vert.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/rafale/brume_avant_apres.jpg}
+    \caption{Correction de la brume sur les images 238 (fusée encore immobile sur la rampe) et 243 (fusée en vol)}
+    \label{fig:rafale_brume}
+\end{figure}
+
+Après correction, les niveaux occupent toute l'échelle (figure~\ref{fig:rafale_brume_histo}, en bas), et les images
+retrouvent leur contraste et leurs couleurs (figure~\ref{fig:rafale_brume}). Les trous réguliers de
+l'histogramme corrigé rappellent que l'étirement répartit les niveaux d'origine sans en créer de nouveaux : le bruit du
+capteur et les défauts de la compression JPEG sont amplifiés dans le même rapport, ce qui se voit à pleine résolution mais ne
+gêne pas la suite. Les mêmes réglages valant pour toutes les images, le rendu ne varie pas d'une image à l'autre. Enfin, la
+correction modifie la valeur de chaque pixel sans en déplacer aucun ; elle n'affecte donc aucune mesure de position.
+
+\paragraph*{Recalage des images.} Un pixel ne voyant qu'un angle $\alpha$ de 5,9~µrad, tout mouvement de
+l'appareil, même infime, est visible : une rotation de l'appareil de 0,1~mrad, soit 0,006°,
+décale toute l'image de 17~pixels. Ce mouvement s'ajoute à celui de la fusée : sans correction, on mesurerait la vitesse de la
+fusée par rapport à l'appareil, et non par rapport au sol. La différence entre deux images le montre
+(figure~\ref{fig:rafale_recalage_diff}, à gauche) : si l'appareil n'avait pas bougé, le décor s'annulerait et seules la
+fusée et la fumée resteraient visibles ; ici, tous les contours du décor ressortent. Chaque image doit donc être ramenée dans le
+repère d'une image de référence, la 233, prise avant l'allumage ; cette opération est appelée recalage.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/rafale/recalage_differences.jpg}
+    \caption{Différence entre une image et la référence 233 : image 240 brute, puis images 240, 243 et 246 recalées. Le gris
+    moyen correspond à une différence nulle ; le contour rouge délimite les zones exclues du recalage}
+    \label{fig:rafale_recalage_diff}
+\end{figure}
+
+L'appareil photo ne se déplace pas : il pivote seulement sur lui-même, de quelques millièmes de radian. Avec un champ de
+1,24° × 1,65° seulement, une telle rotation se traduit dans l'image par un glissement $u = (u_x, u_y)$ quand l'appareil pivote
+vers la gauche, la droite, le haut ou le bas, et par une rotation $\theta$ de l'image quand il bascule autour de l'axe de
+visée. La focale restant constante pendant la rafale (zoom en butée, mise au point verrouillée), l'échelle de l'image l'est
+aussi. Un point $p$
+de l'image se retrouve ainsi dans la référence en
+\[
+    p_\text{réf} = R(\theta)\,p + u, \qquad
+    R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}
+\]
+soit trois inconnues par image : c'est une transformation dite rigide.\\
+
+\hspace*{-\parindent}%
+\begin{minipage}{0.38\textwidth}
+    Pour les estimer, on cherche des points communs à l'image et à la référence sur le décor fixe. L'algorithme \acrfull{SIFT}
+    repère dans chaque image de petits motifs reconnaissables, une cime d'arbre, une touffe d'herbe, un nœud de la rampe, et les
+    décrit de façon à les retrouver d'une image à l'autre. La brume laisse toutefois peu de texture, surtout dans la forêt sombre : l'image
+    est d'abord réduite au quart, ce qui moyenne le bruit, puis filtrée pour ne garder que les détails de taille moyenne, avec un
+    contraste égalisé entre zones sombres et claires. On obtient ainsi 8000 points par image
+    (figure~\ref{fig:rafale_recalage_points}).
+\end{minipage}
+\hfill
+\begin{minipage}{0.60\textwidth}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{figures/exp/rafale/recalage_points.jpg}
+        \caption{Extrait de la référence 233 (bord de forêt et prairie, à droite de la rampe), avant et après filtrage, avec les
+        points repérés par \acrshort{SIFT}}
+        \label{fig:rafale_recalage_points}
+    \end{figure}
+\end{minipage}
+
+\vspace{0.2cm}
+
+Certaines associations sont fausses, ou portent sur des objets qui bougent. La méthode \acrfull{RANSAC} les écarte : elle tire au
+hasard deux correspondances, calcule la transformation qu'elles impliquent, compte combien d'autres s'y accordent à 4~pixels
+près, et recommence pour garder la transformation la plus partagée. Une difficulté subsiste : le nuage de fumée qui gonfle
+peut à lui seul former un faux consensus. Sans traitement particulier, il simulait un zoom de 0,3~\% sur les images 245 à 247 et décalait le
+glissement de 3 à 6~pixels. Après un premier alignement, on masque donc les zones qui ont fortement changé par rapport à la
+référence (fumée, flamme, fusée), puis l'on refait l'ajustement, par moindres carrés, sur le seul décor fixe. Seules les
+images 233 à 248 sont recalées : ensuite, le flou de la bascule puis le ciel ne laissent plus aucun repère fixe.\\
+
+Le décor se déplace à l'opposé de l'appareil (figure~\ref{fig:rafale_recalage_mvt}). Avant le décollage, l'appareil pivote
+lentement vers la gauche, par à-coups, jusqu'à $u_x \approx -80$~pixels (0,5~mrad), et se lève un peu ($u_y \approx
+-36$~pixels). Après, $u_x$ se stabilise vers $-95$~pixels tandis que $u_y$ décroît de plus en plus vite, jusqu'à
+$-194$~pixels (1,1~mrad) en 248 : l'appareil photo commence à suivre la fusée vers le haut. La rotation atteint 2~mrad, soit
+0,1° : bien que faible, elle décale de 4~pixels les points situés à 2000~pixels du centre de l'image ; elle doit donc
+également être corrigée.
+
+\vspace{-0.2cm}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/exp/rafale/recalage_mouvement.pdf}
+    \caption{Mouvement de l'appareil estimé par le recalage : glissement (en haut, avec son équivalent angulaire à droite) et
+    rotation de l'image (en bas). La bande rouge marque l'intervalle où a lieu le décollage}
+    \label{fig:rafale_recalage_mvt}
+\end{figure}
+
+\vspace{-0.2cm}
+
+Une fois l'image recalée, sa différence avec la référence ne montre plus le décor (figure~\ref{fig:rafale_recalage_diff}) :
+il ne reste que la fumée, la flamme, la fusée, claire à sa nouvelle position et sombre à l'ancienne, et la rampe, qui change
+d'aspect quand la fumée passe derrière elle.\\
+
+Corrigées et recalées, les images peuvent enfin être accolées (figure~\ref{fig:rafale_recalee}). Prise dans la même zone de
+chacune, la bande de décor se prolonge d'une image à l'autre sans décrochement : seul le mouvement de la fusée subsiste. La
+figure présente ainsi l'ensemble du décollage, de la fusée immobile sur la rampe à sa sortie du cadre.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/exp/rafale/rafale_recalee.jpg}
+    \caption{La rafale du décollage après correction et recalage : la même zone des images 233 à 247, accolées. Les
+    graduations rouges, sur les bords de chaque bande, sont espacées de 500~pixels}
+    \label{fig:rafale_recalee}
+\end{figure}
+
+\newpage
+
+\paragraph*{Repérage de la fusée.} Le calcul d'une vitesse requiert la position de la fusée à l'instant de chaque image,
+c'est-à-dire au milieu de la pose, auquel correspondent les temps $t_i$.\\
+
+\begin{wrapfigure}{r}{0.50\textwidth}
+    \vspace{-0.8cm}
+    \centering
+    \includegraphics[width=0.50\textwidth]{figures/exp/rafale/detection_flou.jpg}
+    \caption{Nez de la fusée immobile (238) et en vol, étiré par le flou de mouvement (244)}
+    \label{fig:rafale_detection_flou}
+\end{wrapfigure}
+
+Trois difficultés s'y opposent. D'abord le flou de mouvement : pendant les 8~ms de pose, la fusée parcourt jusqu'à 140~pixels, et
+son nez apparaît étiré (figure~\ref{fig:rafale_detection_flou}). Repérer le pixel le plus haut donnerait la position en fin de
+pose, avec une erreur pouvant atteindre 70~pixels. Ensuite, le fond change le long du trajet : buissons, pylône, forêt, puis
+fumée et flamme sous la fusée. Enfin, une fois en vol, la fusée peut s'écarter de l'axe de la rampe.\\
+
+La fusée est cependant un objet rigide : le long de son axe, la silhouette qu'elle découpe sur le fond (nez, corps, ailerons
+des deux étages, rétreint) est la même dans toutes les images ; seuls changent sa position et son flou. Pour la décrire, on
+prélève dans chaque image recalée une bande redressée le long de l'axe de la rampe, repérée par l'abscisse $s$ le long de
+l'axe, d'origine le nez de la fusée au repos et positive vers le haut, et par l'écart $w$ en travers
+(figure~\ref{fig:rafale_detection_gabarit}, en haut). L'axe passe par deux points relevés sur l'image 233, le nez et la base de
+la fusée, puis il est recentré automatiquement sur son corps ; il est incliné de 6,0° sur la verticale de l'image. Dans cette
+bande, on calcule pour chaque pixel la part $\varphi$ couverte par la fusée :
+\[
+    \varphi = \frac{I - I_\text{fond}}{I_\text{fusée} - I_\text{fond}}
+\]
+où $I$ est la luminosité du pixel, $I_\text{fusée}$ celle de la fusée, mesurée sur son corps, et $I_\text{fond}$ celle du fond
+au même endroit : $\varphi$ vaut 0 sur le fond et 1 sur la fusée. Au-dessus de la position de repos, le fond est donné
+exactement par l'image 233, que la fusée n'a pas encore atteinte, pylône compris ; plus bas, par les bords de la bande. La
+somme de $\varphi$ en travers donne le profil $P(s) = \sum_w \varphi$, c'est-à-dire la largeur de fusée vue sur chaque rangée.
+Moyenné sur les sept images où la fusée est immobile (233 à 239), il fournit un gabarit $G(s)$ de sa silhouette
+(figure~\ref{fig:rafale_detection_gabarit}, en bas). Ces calculs se font sur les images originales recalées, dont on retire
+d'abord le codage gamma du JPEG : le flou et la brume ajoutent de la lumière, phénomènes qui ne se modélisent simplement
+qu'en lumière linéaire. La correction de la brume, qui servait au recalage, n'intervient donc pas ici.\\
+
+Le flou s'interprète comme une moyenne : pendant la pose, la fusée occupe toutes les positions d'un segment de longueur $b$, et l'image
+enregistrée est la moyenne des images de la fusée en ces positions. Pour chaque image $n$, on cherche donc le décalage $d$ et
+le flou $b$ qui font coïncider le gabarit avec le profil mesuré $P_n$ :
+\[
+    P_n(s) = g\,\frac{1}{b}\int_{-b/2}^{b/2} G(s - d - \tau)\,\mathrm{d}\tau + h
+\]
+où $\tau$ parcourt le segment du flou, et où le gain $g$ et le décalage $h$ absorbent de petites différences de contraste et
+de fond. Les quatre paramètres $(d, b, g, h)$ sont ajustés par moindres carrés sur une fenêtre allant de $-420$ à
+$+200$~pixels autour du nez, qui couvre le second étage et ses ailerons ; le premier étage, noyé dans la fumée et la flamme,
+est laissé de côté. Le segment parcouru étant centré sur la position du milieu de la pose, $d$ donne cette position quel que
+soit le flou (figure~\ref{fig:rafale_detection_ajust}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/exp/rafale/detection_gabarit.pdf}
+    \caption{Bande redressée le long de l'axe de la rampe (image 238, nez à droite) et gabarit $G$ de la fusée, moyenne des
+    profils des images 233 à 239}
+    \label{fig:rafale_detection_gabarit}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/exp/rafale/detection_ajustement.pdf}
+    \caption{Ajustement du gabarit sur les images 241, 243 et 245 : profil mesuré, gabarit net, et gabarit décalé et flouté
+    qui reproduit le profil. La zone grisée est la fenêtre d'ajustement}
+    \label{fig:rafale_detection_ajust}
+\end{figure}
+
+\paragraph*{Positions mesurées.} Le nez est mesuré sur toutes les images recalées ; en 246, il sort par le haut de l'image, et
+la dernière mesure est donc la 245 (tableau~\ref{tab:rafale_detection} et figure~\ref{fig:rafale_detection_positions}). Sur
+les sept images où la fusée est immobile, le déplacement mesuré reste nul à 0,8~pixel près (écart-type) : c'est le plancher de
+précision de la méthode. Pour contrôler la mesure en vol, le même ajustement est refait sur deux parties de la fusée
+seulement, le nez puis le jeu d'ailerons du second étage (figure~\ref{fig:rafale_detection_controle}, en haut). Le nez seul
+redonne la position de l'ajustement global à 1~pixel près jusqu'en 242, puis à 3 à 5~pixels près quand le flou dépasse
+90~pixels ; les ailerons la confirment jusqu'en 243, avant que le flou et la fumée ne les effacent. L'incertitude retenue est
+donc $\sigma_d = \max\big(0{,}8~\text{px},\ |d_\text{nez} - d|\big)$, où $d_\text{nez}$ est la position donnée par le nez
+seul. Elle reste faible devant le déplacement entre deux images, qui va de 53 à 854~pixels. Le flou ajusté croît avec
+la vitesse, de 13~pixels en 240 à 136~pixels en 245.
+
+\hspace*{-\parindent}%
+\begin{minipage}[t]{0.6\textwidth}
+    \vspace{0pt}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{figures/exp/rafale/detection_controle.pdf}
+        \caption{En haut, écart entre les ajustements de contrôle (nez seul, ailerons du second étage seuls) et l'ajustement
+        global ; en bas, écart latéral du nez à l'axe de la rampe}
+        \label{fig:rafale_detection_controle}
+    \end{figure}
+    \begin{table}[H]
+        \centering
+        \begin{tabular}{ccccc}
+            \toprule
+            Image & $t_i$ (s) & $d$ (px) & $\sigma_d$ (px) & $w$ (px) \\
+            \midrule
+            240 & 0,682 & 54,8   & 1,1 & 2,4  \\
+            241 & 0,780 & 288,2  & 0,8 & 3,9  \\
+            242 & 0,878 & 682,5  & 1,1 & 10,8 \\
+            243 & 0,975 & 1222,3 & 5,5 & 12,2 \\
+            244 & 1,073 & 1924,0 & 3,3 & 16,9 \\
+            245 & 1,171 & 2778,1 & 4,2 & 28,2 \\
+            \bottomrule
+        \end{tabular}
+        \caption{Position du nez le long de l'axe ($d$), son incertitude ($\sigma_d$) et son écart latéral ($w$) sur les
+        images où la fusée est en mouvement ; les temps $t_i$ sont comptés depuis l'image 233}
+        \label{tab:rafale_detection}
+    \end{table}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.37\textwidth}
+    \vspace{0pt}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\textwidth]{figures/exp/rafale/detection_positions.jpg}
+        \caption{Positions mesurées du nez, reportées sur l'image 245 recalée}
+        \label{fig:rafale_detection_positions}
+    \end{figure}
+\end{minipage}
+
+\vfill
+
+Enfin, le nez s'écarte peu à peu de l'axe de la rampe, de 2~pixels en 240 à 28~pixels en 245
+(figure~\ref{fig:rafale_detection_controle}, en bas), soit un angle d'environ 10~mrad (0,6°) entre la trajectoire mesurée et
+cet axe. La bande suit la fusée en travers, et cet écart n'allonge la distance parcourue que de 0,005~\% : il ne fausse pas la
+mesure le long de l'axe.
+
+\paragraph*{Échelle.} À ce stade, les positions $d$ sont exprimées en pixels et non encore en mètres. L'angle $\alpha$ vu par un pixel ne suffit pas :
+il faudrait connaître la distance $D$ de l'appareil photo à la rampe, à quelques mètres près. De plus, la rampe peut être
+inclinée vers l'appareil photo ou à l'opposé : un déplacement le long de la rampe apparaît alors raccourci par la perspective,
+d'un facteur inconnu.\\
+
+La solution retenue consiste à utiliser la fusée elle-même comme étalon. Sa longueur est portée par le même axe que son mouvement : la perspective raccourcit la
+fusée et son déplacement dans la même proportion, et le rapport des deux reste exact. Si $L$ est la longueur visible de la
+fusée et $L_\text{px}$ sa longueur en pixels sur l'image, l'échelle $k$ et la distance $x_\text{rail}$ réellement parcourue le
+long de la rampe valent :
+\[
+    k = \frac{L}{L_\text{px}}, \qquad x_\text{rail} = k\,d
+\]
+La fusée mesure 2290~mm au contrôle final mais sa pointe, en aluminium anodisé rouge, réfléchit très peu la lumière et ne
+ressort pas sur le fond. La partie mesurée va donc de la fin de la peinture blanche au rétreint, soit $L = 2290 - 57 = 2233$~mm.
+La longueur $L_\text{px}$ est mesurée sur les cinq photos prises une demi-minute avant le tir (228 à 232) : en 233, la fumée de
+l'allumage cache déjà le rétreint. Recalées sur l'image 233 comme les autres, elles fournissent chacune un profil de luminosité
+le long de l'axe de la fusée, sur une bande de 7~pixels de large, en lumière linéaire (figure~\ref{fig:rafale_echelle_profil}).
+Chaque extrémité est placée là où la luminosité passe à mi-chemin entre celle de la fusée et celle du fond : le flou de
+l'objectif étale un bord de part et d'autre de façon symétrique, sans le déplacer.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/exp/rafale/echelle_profil.pdf}
+    \caption{Image 230 : bande prélevée le long de l'axe de la fusée (en haut) et profils de luminosité le long de la fusée et
+    des montants du rail (en bas). Les tirets marquent les repères mesurés}
+    \label{fig:rafale_echelle_profil}
+\end{figure}
+
+Sur les cinq images, la fusée mesure $L_\text{px} = 643{,}2$~pixels, avec un écart-type de 3,9~pixels (0,6~\%). L'échelle vaut
+donc :
+\[
+    k = \frac{2233~\text{mm}}{643{,}2~\text{px}} = 3{,}472~\text{mm/px}
+\]
+à 0,5~\% près, en combinant la dispersion entre les images et la définition des extrémités, estimée à $\pm 10$~mm (limite
+entre peinture et aluminium, bord du rétreint).\\
+
+Deux contrôles confirment cette valeur. La même méthode place le bord de fuite des ailerons du second étage à 1229~mm de la
+pointe réelle, à 1~\% des 1217~mm du second étage. L'échelle et l'angle par pixel placent par ailleurs l'appareil photo à
+$D = k/\alpha = 589$~m de la rampe, ce qui correspond à sa position dans la zone publique. Enfin, la même mesure sur la rampe à
+gauche de la fusée, le long des montants du rail, place leur sommet à 5,51~m au-dessus du rétreint au repos : c'est la longueur
+sur laquelle la fusée est guidée, qui servira à la sortie de rampe. L'échelle ne vaut toutefois que le long de l'axe : en
+travers, la perspective n'agit pas de la même façon, et les écarts latéraux ne sont donnés qu'en pixels. La même échelle
+fournit enfin deux longueurs reprises par l'étude de la vidéo (section~\ref{subsubsec:video_zone_publique}) : 3,271~m de la
+fin de la peinture blanche au sommet du rail, fusée au repos, et 1,062~m entre les bords de fuite des ailerons des deux
+étages.
+
+\paragraph*{Cinématique.} Les positions $x_{\text{rail},i} = k\,d_i$ sont désormais connues en mètres toutes les 97,6~ms, avec une
+incertitude $\sigma_{x,i} = k\,\sigma_{d,i}$ comprise entre 3 et 19~mm. La vitesse et l'accélération s'en déduisent par
+dérivation, opération qui amplifie les erreurs : une erreur de 1~cm sur chaque position entraîne une incertitude de
+0,15~m/s sur une vitesse calculée entre deux images, et de 3~m/s² sur une accélération. Par ailleurs, l'instant du départ
+tombe entre deux images, la 239 et la 240.\\
+
+Sur la rampe, la poussée du moteur, à peu près constante pendant la première demi-seconde, le poids et les frottements varient
+peu : l'accélération y est donc presque constante. Partant du repos à l'instant $t_\mathrm{d}$, la fusée suit alors une
+parabole :
+\[
+    x_\text{rail}(t) = \tfrac12\,a\,(t - t_\mathrm{d})^2
+\]
+dont l'ajustement par moindres carrés sur les images 240 à 245, pondéré par $1/\sigma_{x,i}^2$, fournit à la fois l'instant
+du départ $t_\mathrm{d}$ et l'accélération $a$. Deux contrôles accompagnent ce modèle. Le premier est une variante dans
+laquelle l'accélération varie linéairement avec le temps, avec une secousse $j$ :
+\[
+    x_\text{rail}(t) = \tfrac12\,a\,\tau^2 + \tfrac16\,j\,\tau^3, \qquad \tau = t - t_\mathrm{d}
+\]
+Le second, qui ne suppose aucun modèle, est le calcul par différences finies : vitesse moyenne entre deux images successives,
+puis accélération entre deux vitesses. Les images 233 à 239 servent seulement à vérifier que la fusée est immobile avant
+$t_\mathrm{d}$.\\
+
+Le modèle à accélération constante place le départ à $t_\mathrm{d} = 0{,}595 \pm 0{,}002$~s après l'image 233 et donne une
+accélération $a = 58{,}5 \pm 0{,}7$~m/s², soit 6,0~$g$ (figure~\ref{fig:rafale_cinematique}). Les différences finies
+confirment une accélération à peu près constante sur la rampe : 59, 53, 59 et 56~m/s², à 1 à 3~m/s² près. La variante à
+accélération variable reproduit également les mesures, avec une accélération de 66~m/s² au départ qui décroît d'environ
+32~m/s² par seconde (tableau~\ref{tab:rafale_cinematique}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/exp/rafale/cinematique.pdf}
+    \caption{Distance parcourue, vitesse et accélération en fonction du temps écoulé depuis le départ. Les points sont les
+    mesures (distance) et les différences finies (vitesse, accélération) ; les courbes, les modèles à accélération constante
+    et variable}
+    \label{fig:rafale_cinematique}
+\end{figure}
+
+Le patin inférieur de la fusée se trouve au niveau du rétreint (section~\ref{subsec:mise_en_rampe}) : il quitte le rail
+lorsque la fusée a parcouru la longueur guidée $L_\mathrm{g} = 5{,}51$~m mesurée au paragraphe précédent. Avec le modèle à
+accélération constante, cette distance est atteinte au bout de
+$\tau_\mathrm{s} = \sqrt{\frac{2\,L_\mathrm{g}}{a}} = 0{,}434~\text{s}$, à la vitesse
+$v_\mathrm{s} = \sqrt{2\,a\,L_\mathrm{g}} = 25{,}4~\text{m/s}$ soit entre les images 243 et 244. La variante à accélération
+variable donne 0,423~s et 25,0~m/s : selon le modèle retenu, la vitesse de sortie de rampe varie de 0,4~m/s.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lccccc}
+        \toprule
+        Modèle & $t_\mathrm{d}$ (s) & $a$ (m/s²) & $j$ (m/s³) & $\tau_\mathrm{s}$ (s) & $v_\mathrm{s}$ (m/s) \\
+        \midrule
+        Accélération constante & 0,595 & $58{,}5 \pm 0{,}7$ & -- & 0,434 & 25,4 \\
+        Accélération variable  & 0,604 & $66{,}0 \pm 2{,}0$ & $-32 \pm 9$ & 0,423 & 25,0 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Paramètres ajustés sur les positions de la fusée et sortie de rampe : instant du départ $t_\mathrm{d}$, compté
+    depuis l'image 233, accélération $a$ au départ, secousse $j$, durée de guidage $\tau_\mathrm{s}$ et vitesse $v_\mathrm{s}$
+    en sortie de rampe}
+    \label{tab:rafale_cinematique}
+\end{table}
+
+\paragraph*{Confrontation aux simulations.} La simulation \gls{OpenRocket} du vol réalisé, scénario « Séparation, passif
+avec moteur, 80 » du fichier de conception (moteurs K570 et F85), suppose une rampe de 4,0~m inclinée de 10° sur la
+verticale. Son départ est repéré comme celui des mesures, par une parabole ajustée sur sa première demi-seconde. Pour
+comparer les deux mouvements, on calcule aussi la poussée apparente, c'est-à-dire la force qui produirait à elle seule
+l'accélération $a$ en compensant la composante du poids le long de la rampe :
+\[
+    F_\mathrm{app} = m\,\big(a + g\cos 10°\big)
+\]
+avec la masse au décollage de la simulation, $m = 9{,}18$~kg (tableau~\ref{tab:rafale_confrontation} et
+figure~\ref{fig:rafale_confrontation}).\\
+
+La fusée a accéléré 29~\% moins vite que prévu : 58,5~m/s² contre 82,6~m/s² dans la simulation, soit une poussée apparente
+de 625~N au lieu de 846~N. Dans la simulation, cette poussée apparente égale à 1~\% près la poussée moyenne de la courbe du
+moteur sur la même durée, 840~N : \gls{OpenRocket} ne compte pratiquement aucune résistance sur la rampe. Trois causes peuvent
+expliquer l'écart, sans que les photos permettent de les départager : le frottement des patins sur le rail, une poussée
+réelle inférieure à la courbe du constructeur au démarrage, ou une masse au décollage supérieure à la masse simulée.\\
+
+La longueur guidée mesurée, 5,51~m, dépasse par ailleurs de 38~\% celle de la simulation. La fusée reste donc guidée plus
+longtemps, 0,43~s au lieu de 0,31~s, et quitte le rail à 25,4~m/s, à 2~\% des 26,0~m/s simulés. Cet accord résulte d'une
+compensation : le rail plus long rattrape l'accélération plus faible. Sur les 4,0~m de la simulation, le mouvement mesuré
+n'aurait atteint que 21,6~m/s. Le \gls{Stabtraj} prévoyait, quant à lui, une vitesse de sortie de rampe de 25~m/s, proche
+de la valeur mesurée.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/exp/rafale/confrontation_openrocket.pdf}
+    \caption{Distance parcourue et vitesse de la fusée : mesures, parabole ajustée et simulation \gls{OpenRocket}. Les
+    losanges marquent la sortie de rampe, après 5,51~m de guidage pour les mesures et 4,0~m pour la simulation}
+    \label{fig:rafale_confrontation}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lccccc}
+        \toprule
+                                                & Photos & \gls{OpenRocket} & Écart        & \gls{Stabtraj} & Écart      \\
+        \midrule
+        Accélération sur la rampe (m/s²)        & 58,5   & 82,6             & $-29$~\%     & 75,6           & $-23$~\%   \\
+        Longueur guidée (m)                     & 5,51   & 4,00             & $+38$~\%     & 4,00           & $+38$~\%   \\
+        Durée de guidage (s)                    & 0,43   & 0,31             & $+38$~\%     & 0,33           & $+30$~\%   \\
+        Vitesse de sortie de rampe (m/s)        & 25,4   & 26,0             & $-2$~\%      & 25,0           & $+1,6$~\%  \\
+        Vitesse après 4,0~m de guidage (m/s)    & 21,6   & 26,0             & $-17$~\%     & 25,0           & $-13$~\%   \\
+        \bottomrule
+    \end{tabular}
+    \caption{Mouvement sur la rampe mesuré sur les photos, comparé aux simulations}
+    \label{tab:rafale_confrontation}
+\end{table}
+
+\newpage

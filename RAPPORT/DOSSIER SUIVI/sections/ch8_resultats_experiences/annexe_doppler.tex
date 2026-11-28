@@ -1,0 +1,48 @@
+\section{Effet Doppler d'une source qui s'éloigne}
+\label{sec:annexe_doppler}
+
+Cette annexe démontre la relation~\eqref{eq:audio_doppler} entre la fréquence $f_e$ d'un son émis par une source mobile et la
+fréquence $f_r$ que reçoit une caméra immobile~\cite{Pierce1989}. La source émet une crête de l'onde sonore toutes les
+$\tau_e = 1/f_e$~secondes. Elle s'éloigne de la caméra à la vitesse $v_r$, supposée constante pendant une période : celle-ci
+dure de 0,2 à 2~ms pour les sifflements étudiés, un intervalle trop court pour que le mouvement de la fusée change. Le son se
+propage à la célérité $c$ (figure~\ref{fig:annexe_doppler}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/exp/audio/doppler_schema.pdf}
+    \caption{Deux crêtes successives émises par une source qui s'éloigne de la caméra à la vitesse $v_r$, à l'instant où la
+    seconde est émise : la première a parcouru $c\,\tau_e$, la source $v_r\,\tau_e$}
+    \label{fig:annexe_doppler}
+\end{figure}
+
+La première crête part de $S_1$, à la distance $r$ de la caméra, à l'instant $t_e$ ; elle arrive à
+\begin{equation*}
+    t_1 = t_e + \frac{r}{c} .
+\end{equation*}
+La seconde part de $S_2$ une période plus tard, à l'instant $t_e + \tau_e$, et de plus loin, la source s'étant éloignée de
+$v_r\,\tau_e$ entre-temps ; elle arrive à
+\begin{equation*}
+    t_2 = t_e + \tau_e + \frac{r + v_r\,\tau_e}{c} .
+\end{equation*}
+La période reçue $\tau_r$ est l'intervalle entre les deux arrivées :
+\begin{align*}
+    \tau_r &= t_2 - t_1 \\
+    \intertext{soit, en remplaçant $t_1$ et $t_2$ par leurs expressions,}
+    \tau_r &= t_e + \tau_e + \frac{r + v_r\,\tau_e}{c} - t_e - \frac{r}{c} \\
+    \intertext{puis, en simplifiant $t_e$ et $r/c$,}
+    \tau_r &= \tau_e + \frac{v_r\,\tau_e}{c} \\
+    \intertext{et, en factorisant $\tau_e$,}
+    \tau_r &= \tau_e\,\frac{c + v_r}{c} .
+\end{align*}
+La fréquence reçue est l'inverse de la période reçue :
+\begin{align*}
+    f_r &= \frac{1}{\tau_r} \\
+    \intertext{soit, en remplaçant $\tau_r$,}
+    f_r &= \frac{1}{\tau_e}\,\frac{c}{c + v_r} \\
+    \intertext{et, puisque $1/\tau_e = f_e$,}
+    f_r &= f_e\,\frac{c}{c + v_r} .
+\end{align*}
+Quand la source s'éloigne ($v_r > 0$), le facteur $c/(c + v_r)$ est inférieur à 1 et le son reçu est plus grave que le son
+émis ; quand elle se rapproche ($v_r < 0$), il est supérieur à 1 et le son reçu est plus aigu. Seule compte la composante de la
+vitesse selon la direction de la caméra : un déplacement perpendiculaire à cette direction ne modifie la distance qu'au second
+ordre.

@@ -1,0 +1,148 @@
+\subsubsection{Vidéos des GoPro de la rampe}
+\label{subsubsec:gopro_rampe}
+
+Deux caméras GoPro HERO7, installées au sol à quelques mètres de la rampe, ont filmé le décollage sous deux angles différents,
+notés cam1 et cam2 (figure~\ref{fig:gopro_deroule}). Les fichiers d'origine, de 1920 × 1440~pixels à 60 images par seconde,
+ont conservé leurs métadonnées, et cam2 enregistre en outre l'heure de son récepteur GPS, ce qui permet de dater le décollage en
+temps universel. L'étude porte sur les trois secondes qui entourent le décollage.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/exp/gopro/deroule_rampe.jpg}
+    \caption{Une image sur deux de chaque caméra GoPro, dans une bande de 140~pixels centrée sur la rampe, de l'instant qui
+    précède la première flamme à la sortie du cadre. Les instants sont exprimés en temps mission $T$, compté depuis le
+    décollage}
+    \label{fig:gopro_deroule}
+\end{figure}
+
+Les deux caméras montrent la même séquence. La fumée de l'allumeur apparaît au pied de la fusée 0,68~s avant le décollage ;
+la première flamme du moteur devient visible à l'instant même où la fusée se met en mouvement, à une image près ; la fusée se
+trouve entièrement au-dessus du pylône 0,47~s plus tard et sort du cadre entre 0,74 et 0,78~s selon le cadrage.\\
+
+Ces enregistrements complètent les deux précédents sur trois points : une image toutes les 16,7~ms, six fois plus souvent que
+la rafale ; une fusée vue de près, longue de 260~pixels au repos ; et deux mesures indépendantes d'un même départ. Ils ne
+couvrent en revanche que les 0,8 premières secondes du vol. Les traitements de la rafale sont repris : les distances sont
+rapportées aux longueurs connues de la fusée, puis un départ arrêté est ajusté sur ses positions le long de son axe. Deux étapes
+deviennent inutiles. Les caméras étant fixes, aucun recalage n'est nécessaire : seule cam1 tremble au décollage, d'un
+demi-pixel à un pixel pendant 0,15~s, et ce décalage, mesuré sur des zones fixes du décor, est retiré des positions. À cette
+distance, la brume ne voile pas l'image et ne demande aucune correction. Dans toute la suite, les instants sont exprimés en
+temps mission $T$, compté depuis le décollage, que le départ arrêté date sur chaque caméra.
+
+\newpage
+
+\paragraph*{Repérage de la fusée.} Comme pour la rafale, la position de la fusée est relevée dans une bande d'image prélevée
+le long de son axe et redressée, repérée par l'abscisse $s$ le long de l'axe, d'origine l'arrière du corps au repos et positive
+vers le haut (figure~\ref{fig:gopro_controle}). Trois repères, à des distances connues les uns des autres, sont pointés à la
+main sur chaque image : la pointe de la fusée, à 2,290~m de l'arrière du corps (longueur mesurée au contrôle final) ; la fin
+de la peinture blanche, 57~mm plus bas, la pointe en aluminium anodisé rouge se distinguant mal du pylône ; et l'arrière du
+corps, au bas des ailerons du premier étage. Le repère de tête dépend de la caméra. Sur cam1, la fusée longe le pylône du
+côté du ciel et sa pointe reste visible. Sur cam2, elle passe devant le treillis du pylône : la fin de la peinture blanche est
+pointée tant que la fusée se trouve devant lui, la pointe dès qu'elle se détache sur le ciel. Au total, 46 repères de tête et
+49 arrières sont pointés sur cam1, 43 et 48 sur cam2, à un pixel près environ (figure~\ref{fig:gopro_positions}a). Sur cam2,
+une goutte d'eau sur l'objectif masque la fusée sur quelques images, entre $T = 0{,}31$ et 0,46~s.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/gopro/detection_controle.jpg}
+    \caption{Bandes redressées le long de l'axe de la fusée, une image sur trois, avec les repères pointés à la main : repère
+    de tête en rouge (pointe sur cam1 ; fin de la peinture blanche, puis pointe, sur cam2) et arrière du corps en cyan. Sous
+    chaque bande : temps mission $T$ (s)}
+    \label{fig:gopro_controle}
+\end{figure}
+
+Ces pointages font apparaître la principale différence avec la rafale. Vue à 600~m au téléobjectif, la fusée gardait la même
+taille sur toutes les photos ; ici, la même fusée de 2,290~m mesure 260~pixels au repos et une cinquantaine en haut du cadre
+(figure~\ref{fig:gopro_positions}b). Posée au sol à quelques mètres, la caméra voit en effet la fusée s'éloigner à mesure
+qu'elle monte, et son objectif grand-angle resserre encore l'image vers les bords. Un pixel représente ainsi quatre à cinq fois
+plus de longueur en haut du cadre qu'en bas : une échelle unique, comme pour la rafale, ne suffit plus.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/gopro/detection_positions.pdf}
+    \caption{(a) Positions pointées le long de l'axe, en fonction du temps mission. (b) Longueur apparente de la fusée entière,
+    distance des deux repères ramenée à 2,290~m, selon la position de son milieu}
+    \label{fig:gopro_positions}
+\end{figure}
+
+\paragraph*{Échelle le long de l'axe.} Il faut donc une loi qui donne, pour chaque position $s$ pointée le long de l'axe, en
+pixels, la position réelle $X$ du point correspondant, en mètres, comptée depuis l'arrière du corps au repos. La fusée elle-même
+permet de l'établir : sur chaque image, ses deux repères sont séparés d'une distance connue, 2,290 ou 2,233~m, et la loi doit
+redonner cette distance que la fusée soit en bas ou en haut du cadre ; en montant, la fusée étalonne ainsi tout l'axe. La loi
+corrige successivement les deux effets qui déforment l'image. Elle est démontrée étape par étape en
+annexe~\ref{sec:annexe_echelle_gopro}.\\
+
+La loi reproduit la longueur apparente de la fusée sur tout le cadre (figure~\ref{fig:gopro_echelle}). Les distances qu'elle
+donne s'écartent de la longueur connue de 14,5 et 11,8~mm en écart-type sur cam1 et cam2, moins de 1~\% de la fusée, sans
+tendance le long de l'axe ; sans correction du grand-angle, l'écart atteindrait 128 et 86~mm. Un pixel vaut 8,2~mm au repos,
+13~mm au sommet du rail et jusqu'à 34~mm en haut du cadre.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/gopro/echelle_axe.pdf}
+    \caption{(a) Longueur apparente de la fusée selon la position de son milieu : mesures et loi ajustée. (b) Écart, sur
+    chaque image, entre la distance des deux repères donnée par la loi et la distance connue. (c) Échelle locale le long de
+    l'axe ; pointillés : sommet du rail}
+    \label{fig:gopro_echelle}
+\end{figure}
+
+\newpage
+
+\paragraph*{Cinématique.} Chaque repère pointé donne désormais une position en mètres. La fusée étant rigide, sa tête et
+l'arrière de son corps se déplacent de la même distance $D$ depuis le repos : l'arrière donne directement $D$, la tête la donne
+après soustraction de sa distance à l'arrière du corps, 2,290 ou 2,233~m. Les deux valeurs concordent à 1,5~cm près en
+écart-type sur cam1 et à 1,2~cm près sur cam2, et leur moyenne est retenue. Comme pour la rafale, un départ arrêté à
+accélération constante, $D(t) = D_0 + \tfrac12\,a\,(t - t_0)^2$, est ajusté sur les images où la fusée est encore guidée par
+le rail, c'est-à-dire tant que $D$ reste inférieur à 5,51~m ; la position de repos $D_0$ est laissée libre, et l'instant $t_0$
+du départ fixe l'origine du temps mission $T = t - t_0$ (figure~\ref{fig:gopro_cinematique}). L'accélération vaut
+$57{,}2 \pm 0{,}5$~m/s² sur cam1 et $58{,}3 \pm 0{,}5$~m/s² sur cam2 ; la fusée quitte le rail 0,44~s après le départ, à 25,1 et
+25,3~m/s.\\
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/exp/gopro/cinematique_gopro.pdf}
+    \caption{(a, b) Déplacement $D$ de la fusée depuis le repos, mesuré par l'arrière du corps et par la tête, et départ arrêté
+    à accélération constante ajusté sur le rail ; le losange marque la sortie de rampe. (c, d) Accélération locale, obtenue par
+    une parabole ajustée sur $\pm 0{,}06$~s autour de chaque image, comparée à l'accélération constante ajustée, au modèle à
+    accélération variable et à la valeur mesurée sur la rafale}
+    \label{fig:gopro_cinematique}
+\end{figure}
+
+\paragraph*{Confrontation des deux caméras.} Les deux caméras ont filmé le même départ sous deux angles, avec deux objectifs et
+deux lois d'échelle établies séparément. Chacune date ses images depuis le début de son propre enregistrement ; le départ
+ajusté sur chaque caméra sert donc d'origine commune, et la synchronisation se vérifie sur ce qui n'a pas servi à la construire.
+En temps mission, les événements relevés à l'œil coïncident sur les deux caméras à 3 à 20~ms près, soit à une image près
+environ : fumée de l'allumeur à $T = -0{,}67$ et $-0{,}69$~s, première flamme à $T = +0{,}01$~s, fusée entièrement au-dessus
+du pylône à $T = 0{,}46$ et 0,48~s. Les déplacements mesurés sur le rail concordent eux aussi ; leur écart croît régulièrement
+jusqu'à 10~cm au sommet du rail, soit 1,7~\% des 5,51~m parcourus. Une différence d'échelle de 2~\% entre les deux étalonnages,
+ou un décalage de synchronisation de 4~ms, durée pendant laquelle la fusée parcourt 10~cm à 25~m/s, en rendrait compte aussi
+bien l'une que l'autre. Les accélérations moyennes des deux caméras diffèrent de 1,1~m/s², soit 2~\% : l'exactitude de
+l'échelle, plus que le pointage, limite donc leur précision, à $\pm 1$~m/s² environ. En combinant les deux caméras, la fusée
+accélère de $57{,}7 \pm 1$~m/s² sur le rail et le quitte à $T = 0{,}437$~s, à 25,2~m/s. L'horloge GPS de cam2 date enfin le
+décollage à 8~h~47~min~32,08~s en temps universel, à 0,02~s près.
+
+\paragraph*{Comparaison avec les autres mesures.} Le tableau~\ref{tab:gopro_comparaison} rassemble les résultats obtenus sur la
+rampe. Les trois mesures indépendantes, la rafale prise à 600~m au téléobjectif et les deux GoPro placées à quelques mètres au
+grand-angle, donnent la même accélération moyenne à 2~\% près et la même vitesse de sortie de rampe à 1~\% près. Toutes
+confirment l'écart avec les simulations : l'accélération mesurée est inférieure d'environ 30~\% à celle d'\gls{OpenRocket} et
+de 24~\% à celle de \gls{Stabtraj}, alors que la vitesse de sortie de rampe reste voisine, la longueur guidée réelle, 5,51~m,
+dépassant celle des simulations, 4,0~m.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{lcccccc}
+        \toprule
+                                            & Rafale       & cam1         & cam2         & GoPro      & \gls{OpenRocket} & \gls{Stabtraj} \\
+        \midrule
+        Accélération sur la rampe (m/s²)    & $58{,}5 \pm 0{,}7$ & $57{,}2 \pm 0{,}5$ & $58{,}3 \pm 0{,}5$ & $57{,}7 \pm 1$ & 82,6 & 75,6 \\
+        Longueur guidée (m)                 & 5,51         & 5,51         & 5,51         & 5,51       & 4,00             & 4,00 \\
+        Durée de guidage (s)                & 0,43         & 0,44         & 0,44         & 0,44       & 0,31             & 0,33 \\
+        Vitesse de sortie de rampe (m/s)    & 25,4         & 25,1         & 25,3         & 25,2       & 26,0             & 25,0 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Mouvement sur la rampe : mesures sur la rafale et sur chaque caméra GoPro, combinaison des deux caméras, et
+    simulations}
+    \label{tab:gopro_comparaison}
+\end{table}
+
+\newpage

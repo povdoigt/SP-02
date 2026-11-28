@@ -1,0 +1,233 @@
+\subsubsection{Vidéo de la zone publique}
+\label{subsubsec:video_zone_publique}
+
+La vidéo a été filmée avec un téléphone depuis la zone publique, à environ 600~m de la rampe, par une personne du public dont
+nous ne connaissons pas le nom et que nous remercions. Le fichier disponible est un export compressé : 815 images de
+480 × 854~pixels, en format portrait, sur 13,8~s, encodées à 1,5~Mbit/s. Contrairement aux photos de la rafale, il ne porte
+ni date, ni position, ni modèle d'appareil, ni réglages. Ces informations ne figurent que dans le fichier original du
+téléphone. La vidéo comprend trois phases (figure~\ref{fig:video_planche_corrigee}) : un plan fixe sur la rampe jusqu'à 4,4~s, puis la
+caméra se lève et suit la fusée au départ, et, à partir de 6,4~s, le ciel seul, dans lequel la fusée n'est plus qu'une petite
+silhouette sombre de 25 à 45~pixels de long.\\
+
+Moins résolue que la rafale, puisque la fusée y mesure 47~pixels de long sur la rampe contre 643 sur les photos, la vidéo
+couvre en revanche 13,8~s au lieu de 2,2~s, à près de 60 images par seconde, et suit le vol jusqu'à ce que la fusée se perde
+dans les nuages. Elle permet ainsi de dater les premiers événements du vol (départ, sortie de rampe, fin de combustion,
+séparation), de mesurer la façon dont les deux étages s'écartent l'un de l'autre, objectif principal de SP-02, et d'observer
+la rotation de la fusée sur elle-même. Les traitements de la rafale sont repris chaque fois que possible. Faute de métadonnées,
+l'angle vu par un pixel est inconnu : comme pour la rafale, les distances sont rapportées à des longueurs connues portées par
+l'axe de la fusée.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/video/planche_video_corrigee.jpg}
+    \caption{Une image sur 35 de la vidéo, après correction : plan fixe sur la rampe (\textit{fixe}), caméra qui se lève et
+    suit la fusée (\textit{suivi}), puis ciel seul (\textit{ciel}). Les temps sont comptés depuis le début de la vidéo}
+    \label{fig:video_planche_corrigee}
+\end{figure}
+
+Les instants mesurés sur la vidéo sont comptés depuis le décollage, instant de référence $T_0$ de la chronologie du vol.
+Celui-ci est daté comme sur la rafale (figure~\ref{fig:rafale_cinematique}), par un départ arrêté à accélération constante
+ajusté sur les positions du nez le long de la rampe ; large de 2 à 3~pixels, la fusée est trop fine pour la méthode du gabarit
+et son nez est repéré par différence avec une image prise avant l'allumage. Le décollage a lieu à
+$t_\mathrm{d} = 5{,}388 \pm 0{,}02$~s de vidéo. L'incertitude tient surtout au modèle : une accélération variable place le départ
+17~ms plus tard. Un instant $t$ de la vidéo correspond donc à l'instant $t - t_\mathrm{d}$ du vol.
+
+\newpage
+
+\paragraph*{Fin de combustion.} La chronologie prévue place l'extinction du moteur du premier étage vers 3,5~s après le
+décollage, au plus tard à 3,7~s, avant l'ouverture des aérofreins à 3,6~s et l'ordre de séparation à 4,3~s
+(section~\ref{sec:sce2}). La flamme, plus claire que le ciel, permet de dater cette extinction. Dans un carré de 25~pixels
+centré sur le culot de la fusée, la flamme est décrite par deux grandeurs : la taille du panache, nombre de pixels au moins
+15~\% plus clairs que le ciel, qui suit la longueur du jet de gaz chauds, et son éclat, valeur maximale de $r$, qui dépasse le
+bruit tant qu'une flamme est visible, même réduite à un point. Sur chacune, un modèle à trois segments (plateau, décroissance
+linéaire, plancher) est ajusté ; son premier coude date le début de la décroissance.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/exp/video/extraits_fusee.jpg}
+    \caption{Fusée agrandie (48 × 48~pixels, après correction de l'image) toutes les 0,1~s pendant la fin de combustion. Les
+    temps sont comptés depuis le décollage}
+    \label{fig:video_extraits}
+\end{figure}
+
+Les extraits de la figure~\ref{fig:video_extraits} montrent une extinction progressive : jusqu'à 3,7~s, un long panache
+blanc prolonge le culot ; il raccourcit ensuite et se réduit, vers 4,2~s, à un point brillant qui pâlit puis disparaît. Sur
+les dernières images, les deux étages sont déjà séparés, et le premier porte encore la flamme. Les mesures confirment cette
+lecture (figure~\ref{fig:video_suivi_ciel}). La taille du panache décroît à partir de $3{,}73 \pm 0{,}03$~s ; l'éclat se
+maintient, et augmente même, jusqu'à $4{,}21 \pm 0{,}07$~s, puis baisse et retombe au niveau du ciel seul à 5,26~s.\\
+
+Le raccourcissement du panache, signe de la baisse du débit de gaz, donc de la poussée, commence ainsi à la limite de la
+fenêtre prévue, et 0,2~s avant la fin de poussée simulée par \gls{OpenRocket}, à 3,9~s. La flamme reste en revanche
+visible 1,6~s au-delà de la limite prévue : une combustion résiduelle, de poussée inconnue, se poursuit après l'ordre de
+séparation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/exp/video/suivi_ciel.pdf}
+    \caption{Taille du panache et éclat de la flamme au culot, avec les modèles à trois segments ajustés. La bande grise est
+    la fenêtre d'extinction prévue ; les tirets marquent le début de la décroissance du panache, puis de l'éclat, et la
+    disparition de la flamme}
+    \label{fig:video_suivi_ciel}
+\end{figure}
+
+\paragraph*{Séparation des étages.} La séparation par aérofreinage est l'objectif principal de SP-02 : une fois le moteur
+éteint, les aérofreins du premier étage augmentent sa traînée, il ralentit plus vite que le second, et les deux étages
+s'écartent. Les deux étages se trouvant dans la même image, leur écart ne dépend pas des mouvements de la caméra ; il se
+mesure le long de leur axe commun. Les deux jeux d'ailerons, plus larges que le corps, y forment les deux zones les plus
+sombres. À chaque image, l'assombrissement de la silhouette, c'est-à-dire son écart relatif de luminosité au ciel
+environnant, est relevé le long de son axe sur une bande de 6~pixels de large : le profil obtenu présente un pic par jeu
+d'ailerons (figure~\ref{fig:video_profils_sep}), et l'écart entre les deux pics, en pixels, est suivi d'une image à l'autre.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.74\textwidth]{figures/exp/video/profils_separation.pdf}
+    \caption{Fusée 0,5~s avant la détection de la séparation, à la détection, puis 0,5~s après}
+    \label{fig:video_profils_sep}
+\end{figure}
+
+Empilés, ces profils forment un kymogramme, image dont l'abscisse est le temps et l'ordonnée la position le long de l'axe
+(figure~\ref{fig:video_kymo_sep}, en haut). Le repère suivant la silhouette, le mouvement d'ensemble de la fusée y disparaît :
+tant que la fusée est entière, les deux jeux d'ailerons tracent deux traits parallèles, qui se rapprochent lentement à
+mesure qu'elle s'éloigne ; après la séparation, ils s'écartent en V. Avant la séparation, l'écart des ailerons suit une
+droite à 0,23~pixel près (écart-type). La séparation est détectée à la première image à partir de laquelle l'écart dépasse
+durablement cette tendance de plus de trois écarts-types, à 4,66~s (figure~\ref{fig:video_kymo_sep}, en bas). Cet instant
+marque le moment où l'écartement devient mesurable ; il commence nécessairement un peu plus tôt.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.74\textwidth]{figures/exp/video/kymogramme_separation.pdf}
+    \caption{Kymogramme de l'assombrissement le long de l'axe de la silhouette}
+    \label{fig:video_kymo_sep}
+\end{figure}
+
+La conversion de cet écart en mètres requiert l'échelle à chaque instant : la fusée s'éloigne pendant la mesure, et la
+perspective, inconnue, raccourcit les longueurs portées par son axe. Comme pour la rafale, l'échelle est tirée d'une
+longueur connue portée par le même axe et mesurée dans la même image, que la perspective raccourcit dans la même
+proportion que l'écart à mesurer.\\
+
+Soit $\ell(t)$ la distance entre les deux jeux d'ailerons, en mètres, et $\ell_\text{px}(t)$ sa longueur apparente sur
+l'image, en pixels, mesurée à chaque instant. La première ne varie qu'avec la séparation ; la seconde varie aussi avec la
+perspective. Fusée entière, $\ell$ vaut $\ell_0 = 1{,}062$~m, distance entre les bords de fuite des ailerons des deux étages
+mesurée sur la rafale (section~\ref{subsubsec:rafale_decollage}). La longueur connue est celle du second étage, de ses
+ailerons à son nez, visible avant comme après la séparation ; soit $L_{2,\text{px}}(t)$ sa longueur apparente, en pixels.
+Sa longueur réelle, 1,172~m hors pointe, ne peut toutefois pas servir telle quelle : sur une vidéo aussi peu résolue, le nez
+effilé se fond dans le ciel, et la longueur vue est plus courte. On note donc $L_2'$ la longueur du second étage telle que
+la vidéo la voit, en mètres. Elle est déterminée à partir de $\ell_0$, car la distance entre les deux jeux d'ailerons se
+mesure avec bien plus de certitude : chaque jeu forme un pic sombre et net, que le flou étale sans le déplacer. Sur les
+images des 1,5~s qui précèdent la séparation, où $\ell = \ell_0$, la médiane donne :
+\[
+    L_2' = \ell_0\,\frac{L_{2,\text{px}}}{\ell_\text{px}} = 0{,}956~\text{m}
+\]
+soit 18~\% de moins que la longueur réelle. À chaque instant, avant comme après la séparation, l'échelle, la distance entre
+les jeux d'ailerons et l'écart entre les étages valent alors :
+\[
+    k(t) = \frac{L_2'}{L_{2,\text{px}}(t)}, \qquad \ell(t) = k(t)\,\ell_\text{px}(t), \qquad
+    x_\text{étage}(t) = \ell(t) - \ell_0
+\]
+où $L_{2,\text{px}}$, longue de 8 à 16~pixels et donc bruitée, est lissée par une droite en fonction du temps.\\
+
+Avant la séparation, l'écart calculé fluctue de $\pm 2$~cm autour de zéro : c'est la précision de la mesure. La longueur
+$L_2'$ ne varie pas de façon significative sur cette période : elle vaut 0,98, 0,95 puis 0,95~m sur trois intervalles
+successifs d'une demi-seconde, pour une dispersion de 4~\% d'une image à l'autre. Son emploi après la séparation reste
+toutefois une extrapolation, car la fusée continue de s'éloigner et $L_{2,\text{px}}$ passe de 11 à 8~pixels : si $L_2'$
+suivait sa légère baisse d'avant la séparation, l'écart final serait inférieur de 0,13~m. L'échelle double pendant la
+mesure, de 6 à 12~cm par pixel entre 3,1 et 5,7~s (figure~\ref{fig:video_ecart}, en haut). À 5,70~s, dernier instant où le
+suivi voit les deux étages ensemble, ceux-ci sont écartés de 3,4~m, à 0,1~m près (figure~\ref{fig:video_ecart}, en bas).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/video/ecart_etages.pdf}
+    \caption{Échelle le long de l'axe de la fusée (en haut) et écart entre les deux étages (en bas). La bande grise est la
+    dispersion de l'écart avant la séparation}
+    \label{fig:video_ecart}
+\end{figure}
+
+\paragraph*{Vitesse et accélération relatives.} Deux efforts peuvent écarter les étages : la poussée des ressorts, brève,
+qui leur communique d'un coup une vitesse relative, et l'écart de traînée dû aux aérofreins, qui les accélère l'un par
+rapport à l'autre de façon durable. Leurs parts respectives se liraient sur l'accélération relative des étages, dérivée
+seconde de l'écart $x_\text{étage}$. La dérivation amplifiant le bruit de mesure, l'écart est d'abord rééchantillonné à
+intervalles réguliers de 1/60~s, puis lissé par un filtre passe-bas de fréquence de coupure 3~Hz, avant d'être dérivé
+(figure~\ref{fig:video_vitesse_acc}). Les incertitudes sont estimées en appliquant le même traitement à un bruit de même
+dispersion que les mesures.\\
+
+La vitesse relative est bien déterminée, à 0,1~m/s près : nulle tant que la fusée est entière, elle atteint 5~m/s à
+5,5~s. L'accélération relative ne l'est pas. Tant que la fusée est entière, elle devrait être nulle ; elle fluctue pourtant
+d'environ 1~m/s² (écart-type), avec des pics de 2 à 2,5~m/s². Après la séparation, elle est plus élevée, mais varie de $-1$
+à 8~m/s² en quelques dixièmes de seconde, et l'écart avec les fluctuations observées avant la séparation est trop faible
+pour que sa forme soit interprétée. Ces données ne permettent donc pas de distinguer la part des ressorts de celle de
+l'aérodynamique dans la séparation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/video/vitesse_acceleration_etages.pdf}
+    \caption{Vitesse (en haut) et accélération (en bas) relatives des deux étages, obtenues par dérivation de l'écart
+    filtré. Les bandes représentent un écart-type ; la zone grise marque la fin de la mesure, où le filtrage est moins
+    fiable}
+    \label{fig:video_vitesse_acc}
+\end{figure}
+
+\paragraph*{Roulis de la fusée.} Sur la vidéo, les ailerons dessinent pendant la montée un motif qui se répète : la fusée tourne
+sur elle-même autour de son axe longitudinal, mouvement appelé roulis. Un tel roulis n'est pas rare sur les fusées amateurs : un
+léger défaut d'alignement des ailerons ou une faible dissymétrie de la fusée suffit à le provoquer. De plus, la fusée étant dotée
+d'un double jeu d'ailerons, deux scénarios sont possibles : soit chacun des jeux d'ailerons favorise un mouvement de rotation
+contraire, ce qui limite le roulis total mais favorise l'instabilité, soit les deux jeux entraînent une rotation dans le même sens
+ce qui amplifie l'effet au global tout en favorisant la surstabilité.\\
+
+La fusée ne mesurant que 25 à 45~pixels de long, et ses ailerons ne dépassant du corps que d'un ou deux pixels, la rotation ne
+peut pas être suivie directement ; elle se devine en mesurant sur la largeur apparente des jeux d'ailerons.\\
+
+Vu de côté, un jeu de quatre ailerons paraît plus ou moins large selon son orientation
+(figure~\ref{fig:video_roulis_principe}). Lorsqu'une paire d'ailerons est perpendiculaire à la ligne de visée, elle dépasse
+du corps de toute son envergure, de part et d'autre ; tourné de 45°, le jeu ne paraît plus large que de 71~\% de cette
+valeur ($\cos 45°$). Le jeu reprenant la même allure à chaque quart de tour, sa largeur apparente oscille quatre fois par
+tour : si elle oscille à la fréquence $f$, la fusée tourne à $f/4$~tours par seconde. Le corps, cylindrique, garde au
+contraire la même largeur quelle que soit son orientation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/video/roulis_principe.pdf}
+    \caption{Jeu de quatre ailerons du premier étage vu depuis le nez, tourné de 0° (a) puis de 45° (b), et largeur vue par
+    la caméra au cours d'un tour (c)}
+    \label{fig:video_roulis_principe}
+\end{figure}
+
+À chaque image, entre 1,2~s, où la silhouette devient nette, et 4,4~s, avant la séparation, l'assombrissement est relevé en
+travers de l'axe de la silhouette, sur une coupe de 3~pixels le long de l'axe, au niveau de chaque jeu d'ailerons et du
+corps (figure~\ref{fig:video_roulis_exemples}). La largeur apparente d'un jeu est mesurée par l'étalement du profil obtenu,
+égal à deux fois son écart-type. La fusée rapetissant en s'éloignant, cette largeur est rapportée à sa tendance lente,
+ajustée par un polynôme de degré~3. Sur les deux images de la figure~\ref{fig:video_roulis_exemples}, prises à 0,17~s
+d'intervalle, le profil du premier jeu présente d'abord deux sommets, formés par les ailerons qui dépassent du corps de part
+et d'autre, puis un seul : sa largeur passe de 4,11 à 2,95~pixels, soit un rapport de 0,72, proche du rapport géométrique de
+0,71. Le profil du corps, lui, ne change pas.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/video/roulis_exemples.jpg}
+    \caption{Deux images d'une même oscillation, à largeur maximale puis minimale du premier jeu d'ailerons. Chaque paire de
+    traits borne une coupe : premier jeu (cyan), corps (bleu), second jeu (orange). À droite, les profils en travers du
+    premier jeu et du corps aux deux instants}
+    \label{fig:video_roulis_exemples}
+\end{figure}
+
+\newpage
+
+La largeur des deux jeux d'ailerons oscille pendant toute la mesure (figure~\ref{fig:video_roulis_mesure}, en haut). Sa
+fréquence est déterminée sur des fenêtres glissantes d'une seconde, en cherchant la sinusoïde qui reproduit le mieux ses
+variations. Elle croît de 2,4 à 3,8~Hz entre 1,7 et 3,9~s : la fusée tourne sur elle-même à une vitesse qui passe de 0,60 à
+0,95~tour par seconde, soit de 36 à 57~tours par minute (figure~\ref{fig:video_roulis_mesure}, en bas).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/exp/video/roulis_mesure.pdf}
+    \caption{Largeur apparente des deux jeux d'ailerons, rapportée à sa tendance lente (en haut), et vitesse de roulis
+    déduite de la fréquence de ses oscillations, mesurée sur une fenêtre glissante d'une seconde (en bas)}
+    \label{fig:video_roulis_mesure}
+\end{figure}
+
+Ce roulis a vraisemblablement ajouté des contraintes aux systèmes de récupération. Un étage qui tourne encore à l'ouverture
+de son parachute transmet sa rotation aux suspentes, qui se torsadent. Le roulis contribue ainsi à expliquer pourquoi le
+parachute du second étage, retrouvé fortement torsadé, n'a pas réussi à se gonfler complètement, entraînant une torche. La
+séparation a en revanche fonctionné malgré ce roulis : peu avant, la fusée tournait à près d'un tour par seconde. Le système de
+séparation est ainsi validé en présence de roulis.
+
+\newpage
