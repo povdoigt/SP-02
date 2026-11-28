@@ -40,14 +40,59 @@ AéroIPSA, ``{\relax Site officiel d'AéroIPSA}.''
 S.~David, ``Runcam thumb esp32-c3 controller.''
   \url{https://github.com/steemandavid/RunCam-Thumb-ESP32-C3-Controller}, 2025.
 
+\bibitem{Percival1993}
+D.~B. Percival and A.~T. Walden, {\em Spectral Analysis for Physical
+  Applications: Multitaper and Conventional Univariate Techniques}.
+\newblock Cambridge University Press, 1993.
+
+\bibitem{Viterbi1967}
+A.~J. Viterbi, ``Error bounds for convolutional codes and an asymptotically
+  optimum decoding algorithm,'' {\em IEEE Transactions on Information Theory},
+  vol.~13, no.~2, pp.~260--269, 1967.
+
+\bibitem{Blevins1990}
+R.~D. Blevins, {\em Flow-Induced Vibration}.
+\newblock Van Nostrand Reinhold, 2~ed., 1990.
+
+\bibitem{Pierce1989}
+A.~D. Pierce, {\em Acoustics: An Introduction to Its Physical Principles and
+  Applications}.
+\newblock Acoustical Society of America, 1989.
+
+\bibitem{ISO2533}
+{International Organization for Standardization}, ``Iso 2533:1975 standard
+  atmosphere,'' tech. rep., ISO, 1975.
+
+\bibitem{Press2007}
+W.~H. Press, S.~A. Teukolsky, W.~T. Vetterling, and B.~P. Flannery, {\em
+  Numerical Recipes: The Art of Scientific Computing}.
+\newblock Cambridge University Press, 3~ed., 2007.
+
 \bibitem{NavierStokes}
 Wikipedia, ``Equations de navier-stokes.''
   \url{https://fr.wikipedia.org/wiki/Équations_de_Navier-Stokes}, 2025.
+
+\bibitem{RANSAC_wiki}
+Wikipedia, ``Ransac.'' \url{https://fr.wikipedia.org/wiki/RANSAC}, 2026.
+
+\bibitem{SIFT_wiki}
+Wikipedia, ``Scale-invariant feature transform.''
+  \url{https://fr.wikipedia.org/wiki/Scale-invariant_feature_transform}, 2026.
 
 \bibitem{Stabtraj}
 {\relax \gls{Planète Sciences} et le \acrshort{CNES}}, ``Logiciel de
   simulation de trajectoire \gls{Stabtraj}.''
   \url{https://www.planete-sciences.org/espace/Documentation-technique/Trajectoire},
   2024.
+
+\bibitem{Hartley2004}
+R.~Hartley and A.~Zisserman, {\em Multiple View Geometry in Computer Vision}.
+\newblock Cambridge University Press, 2~ed., 2004.
+
+\bibitem{Kannala2006}
+J.~Kannala and S.~S. Brandt, ``A generic camera model and calibration method
+  for conventional, wide-angle, and fish-eye lenses,'' {\em IEEE Transactions
+  on Pattern Analysis and Machine Intelligence}, vol.~28, no.~8,
+  pp.~1335--1340, 2006.
 
 \end{thebibliography}

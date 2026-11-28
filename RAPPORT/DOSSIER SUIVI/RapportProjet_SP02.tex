@@ -49,6 +49,7 @@
 \usepackage{booktabs}
 \usepackage{dirtree}
 \usepackage{pgfplots}
+\usepackage{etoc} % table des matières propre aux annexes
 
 \renewcommand{\arraystretch}{1.3}
 
@@ -240,6 +241,9 @@
 
 \setcounter{secnumdepth}{4}
 \setcounter{tocdepth}{4}
+\etocsetlevel{subsubsubsection}{4}
+\etocsetlevel{paragraph}{5}
+\etocsetlevel{subparagraph}{6}
 
 \counterwithin{figure}{section}
 \AtBeginDocument{\numberwithin{lstlisting}{section}}
@@ -271,13 +275,26 @@
 \maketitle
 \thispagestyle{empty}
 
-\newpage
+\newpage \ \newpage
 
-
-
-\newpage
+% Le détail des annexes n'apparaît que dans leur propre table, imprimée avant elles.
+\etocsettagdepth{annexes}{none}
 \tableofcontents
+\etocdepthtag.toc{principal}
+
 \newpage
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.98\textheight]{figures/FX05-02_HugoA_2.jpg}
+    \caption{Photo de la fusée SP-02 prise au décollage par Hugo A.}
+    \label{fig:sp02_decol}
+\end{figure}
+
+\newpage
+
+% Starting sections to ...:
+% \setcounter{section}{7}
 
 \input{sections/Introduction.tex}
 \input{sections/ch1_generalites/main.tex}
@@ -287,13 +304,16 @@
 \input{sections/ch5_elec/main.tex}
 \input{sections/ch6_logiciel/main.tex}
 \input{sections/ch7_campagne_lancement/main.tex}
-\input{sections/ch8_retour_experience/main.tex}
+\input{sections/ch8_resultats_experiences/main.tex}
+% \input{sections/ch9_retour_experience/main.tex}
 \input{sections/mots_de_fin.tex}
 
 \newpage
 
 \addcontentsline{toc}{section}{\protect\numberline{}Liste des figures}
 \listoffigures
+
+\newpage
 
 \addcontentsline{toc}{section}{\protect\numberline{}Liste des tableaux}
 \listoftables
@@ -306,13 +326,26 @@
 
 \newpage
 
-\addcontentsline{toc}{section}{\protect\numberline{}Glossaire et acronymes}
-\setglossarystyle{listgroup}
-\printnoidxglossaries
+\addcontentsline{toc}{section}{\protect\numberline{}Glossaire}
+\printnoidxglossary[type=main, title=Glossaire]
+
+% Force page break before acronyms
+\newpage
+\addcontentsline{toc}{section}{\protect\numberline{}Acronymes}
+\printnoidxglossary[type=\acronymtype, title=Acronymes]
 
 \newpage
 
 \appendix
+\addcontentsline{toc}{section}{\protect\numberline{}Annexes}
+\etocdepthtag.toc{annexes}
+\begingroup
+\etocsettagdepth{principal}{none}
+\etocsettagdepth{annexes}{all}
+\renewcommand{\contentsname}{Table des annexes}
+\tableofcontents
+\endgroup
+\newpage
 \input{sections/annexe.tex}
 
 \end{document}

@@ -1,0 +1,74 @@
+\subsubsection{Électronique}
+\label{subsubsec:rex_elec}
+
+\paragraph*{Conception des cartes électroniques.} L'électronique de SP-02 compte dix types de cartes différents, soit
+dix-sept cartes au total (section~\ref{subsec:presentation}), un nombre élevé pour une fusée de cette catégorie. L'architecture
+électronique de la fusée n'étaient maîtrisées que par quelques membres de l'équipe, qui ont réalisé l'ensemble des schémas et
+des routages. Cette concentration a exercé une forte pression sur le planning et laissé trop peu de place aux revues de
+conception, c'est-à-dire à la relecture d'une carte par un autre membre avant sa commande. À leur réception, plusieurs cartes
+se sont révélées erronées : de nombreuses corrections ont dû être apportées, qui ont entraîné de nouvelles commandes. Former
+davantage de membres à la conception des cartes, à la maitrise de l'architecture système et systématiser les revues faite par
+d'autre personne avant chaque commande constituent les deux enseignements de ce constat.\\
+
+Le découpage de l'électronique en de nombreuses cartes présente par ailleurs des avantages comme des inconvénients. Chaque
+sous-système disposant de sa propre carte, une carte défectueuse peut être revue, corrigée ou remplacée sans compromettre les
+autres sous-systèmes. Ce découpage facilite également la répartition des tâches entre les membres et évite de figer d'un seul
+coup l'ensemble du système. En contrepartie, chaque carte supplémentaire est un produit de plus à maintenir en état de
+fonctionnement, et les liaisons entre cartes multiplient les câbles, dont l'intégration dans la fusée constitue un véritable
+défi.
+
+\paragraph*{Système d'allumage du second étage.} Le système d'allumage du moteur du second étage concentrait le plus
+d'incertitudes du projet. Le cahier des charges en vigueur, dont la version date de 2017 \cite{CDC_BiEtage}, ne prévoit qu'un
+seul type d'inflammateur, défini par un courant de 4~A pendant 30~ms (section~\ref{subsec:ligne_mise_a_feu}). Cependant, ce
+ne sont pas ces conditions qui sont demandé pour l'allumage des moteurs. Il ne distingue pas non plus les inflammateurs de faible
+énergie, employés pour les petits moteurs comme le Pro24 du second étage, de ceux de forte énergie, destinés aux moteurs plus
+gros comme le Pro54.\\
+
+L'association disposait en outre de peu d'expérience sur ce type de système, ce qui faisait peser un risque important sur le
+projet. Pour réduire les coûts, les cartes du système d'allumage ont pourtant été commandées en même temps que toutes les autres.
+Leur conception a ensuite dû être modifiée à plusieurs reprises, à mesure que l'équipe gagnait en compétence et recevait les
+informations nécessaires, qui contredisaient parfois le cahier des charges. Chacune de ces reprises a alourdi la charge des
+quelques membres qualifiés en électronique. Pour un système critique encore mal maîtrisé, il convient donc de recueillir les
+informations qui manquent au cahier des charges avant d'en figer la conception, et d'accepter le surcoût d'une commande séparée
+plutôt que de l'intégrer à celle des systèmes déjà maîtrisés.
+
+\paragraph*{Interfaces entre les blocs.} Les montages et démontages successifs de la fusée pendant la semaine de campagne ont
+apporté un enseignement sur le câblage évoqué plus haut. Le second étage en donne l'exemple
+(figure~\ref{fig:sp02_s2_ork}) : ses batteries sont logées tout en haut, dans la coiffe, tandis que le bloc d'allumage se
+trouve plus bas, sous le bloc parachute et le bloc électronique. À l'origine, un câble d'alimentation d'un seul tenant
+descendait des batteries jusqu'au bloc d'allumage en traversant ces deux blocs. Cette solution restait gérable, mais elle
+rendait chaque montage et chaque démontage très compliqué, puisque les blocs restaient liés entre eux par ce câble. La liaison
+a donc été divisée en plusieurs câbles, un par bloc, chacun traversant son bloc et se raccordant aux câbles des blocs voisins.\\
+
+Plus généralement, chaque bloc de la fusée doit disposer de ses propres entrées et sorties électriques, facilement accessibles.
+Un signal ou une alimentation qui ne fait que traverser un bloc, sans y être utilisé, doit être considéré comme une interface
+de ce bloc au même titre que les autres. Le montage et le démontage d'un bloc se réduisent alors au branchement et au
+débranchement de ses connecteurs.
+
+\paragraph*{Choix de conception et de composants.} Plusieurs choix se sont révélés judicieux. Les servomoteurs STS3215
+(section~\ref{subsec:elec_servomoteur}) ont donné entière satisfaction : relativement abordables et simples à commander, ils
+offrent un couple plus que suffisant pour les besoins de la fusée et mesurent eux-mêmes le couple qu'ils subissent. Leur seul
+véritable défaut tient à leur liaison \acrshort{UART} half-duplex sur un fil unique n'est pas un standard géré par tous les
+microcontrôleurs. Puisque les microcontrôleurs STM32 gérant nativement ce type de liaison, il n'a posé aucune difficulté.\\
+
+Une bonne partie de la logique des boucles de détection du décollage et de la séparation est assurée matériellement par la carte
+de routage (figure~\ref{fig:systeme_jack_sepa}), le séquenceur n'ayant plus qu'à lire l'état de chaque boucle. Cette séparation
+des rôles a apporté un confort important pour le logiciel comme pour son débogage, et rendu le système simple et fiable à
+l'usage.\\
+
+À l'inverse, le microcontrôleur du séquenceur n'a pas été bien choisi. La version initialement retenue, le STM32F072R8, un peu
+moins chère, ne disposait pas d'assez de mémoire programme pour accueillir le logiciel du séquenceur. Il a fallu la remplacer en
+cours de développement par le STM32F072RB, qui en offre deux fois plus. La mémoire programme doit donc être dimensionnée avec
+une marge confortable dès le choix du microcontrôleur, quitte à retenir une version un peu plus chère.
+
+\paragraph*{Interface Homme Fusée.} L'\acrshort{IHF} (section~\ref{subsec:ihf}) devait concilier deux exigences opposées :
+rester la plus petite possible, pour limiter l'ouverture pratiquée dans la peau de la fusée, et donner accès à l'ensemble des
+fonctions de la fusée assemblée. Elle y est parvenue : petite, discrète et facile d'utilisation, elle doit beaucoup à trois
+choix. L'empreinte prévue pour un câble Tag-Connect TC2030, qui se plaque sur la carte sans connecteur soudé, permet de
+programmer et de déboguer le séquenceur sans démonter la fusée ; elle a représenté un réel confort, notamment lors des derniers
+réglages du jeudi de la campagne (section~\ref{subsub:campagne_jeudi}). Une seule LED RGB, dont les couleurs et les
+clignotements sont exploités avec soin, s'est révélée suffisante pour suivre le déroulement des procédures. Enfin, le sélecteur
+de programme permet d'entrer un code binaire à quatre chiffres, soit seize valeurs affichées sur quatre LED. Cette idée a permis
+d'embarquer de nombreuses fonctions d'assemblage, d'intégration et de test (\acrshort{AIT}) directement dans le programme
+principal du séquenceur (section~\ref{par:seq_ground_funcs}) : déployer les aérofreins, ouvrir une trappe de parachute ou
+actionner le système de séparation ne demande ainsi aucune reprogrammation.

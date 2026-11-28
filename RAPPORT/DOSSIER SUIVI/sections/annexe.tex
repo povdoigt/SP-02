@@ -11,6 +11,21 @@
 
 
 
+\includepdf[page=1, scale=.85, offset=0 -40, pagecommand={
+    \section{Documents de la campagne de lancement}
+    \label{sec:annexe_campagne}
+    \subsection{Chronologie de lancement}
+    \label{subsec:annexe_chronologie}
+}]{figures/annexe/CAMPAGNE/Chronologie_lancement_SP-02.pdf}
+\includepdf[page=2-, angle=90, scale=.90, pagecommand={}]{figures/annexe/CAMPAGNE/Chronologie_lancement_SP-02.pdf}
+
+\includepdf[page=1, angle=90, scale=.75, offset=0 -20, pagecommand={
+    \subsection{Procédure pyrotechnique}
+    \label{subsec:annexe_procedure_pyro}
+}]{figures/annexe/CAMPAGNE/Procedure_mise_en_oeuvre_SP-02.pdf}
+\includepdf[page=2, angle=90, scale=.85, pagecommand={}]{figures/annexe/CAMPAGNE/Procedure_mise_en_oeuvre_SP-02.pdf}
+
+
 
 
 \includepdf[page=1, angle=90, scale=.75, offset=0 -20, pagecommand={
@@ -109,7 +124,10 @@
 \newpage
 
 
+\input{sections/ch8_resultats_experiences/annexe_loi_echelle.tex}
 
+
+% \newpage \ \newpage
 
 
 \phantomsection
@@ -119,14 +137,8 @@
 \includepdf[page=-]{figures/annexe/RapportProjet_SP02_CFD.pdf}
 
 
-
-
-
 \phantomsection
 \stepcounter{section}
 \addcontentsline{toc}{section}{\protect\numberline{\thesection}Etude FEM et validation du système de séparation}
 \label{sec:annexe_fem}
 \includepdf[page=-]{figures/annexe/RapportProjet_SP02_FEM.pdf}
-
-
-

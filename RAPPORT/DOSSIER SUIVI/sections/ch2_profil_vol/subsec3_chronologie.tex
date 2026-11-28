@@ -1,4 +1,5 @@
 \subsection{Chronologies de vol}
+\label{subsec:chronologies_vol}
 
 \subsubsection{Note de lecture des chronogrammes}
 
@@ -93,7 +94,7 @@ non ($T_{\beta2}$ et $T_{\beta3}$).
 
 \newpage
 
-\subsubsection{\texttt{SCE 2} : Vol sans séparation}
+\subsubsection{\texttt{SCE\_2} : Vol sans séparation}
 \label{sec:sce2}
 
 Ce scénario correspond au cas où la séparation des deux étages n'intervient pas. C'est le cas de figure le plus simple : le
@@ -110,7 +111,7 @@ La séquence se lit comme suit :
 
 \begin{itemize}
     \item \textbf{$t = T_0 = 0$~s — Décollage.} La combustion occupe la ligne \texttt{Propulsion} jusqu'à environ 3,5~s ; la
-    courte extension hachurée jusqu'à 3,5~s traduit la dispersion attendue sur l'instant d'extinction.\\
+    courte extension hachurée jusqu'à 3,7~s traduit la dispersion attendue sur l'instant d'extinction.\\
 
     \item \textbf{$t = T_{\alpha\beta0} = 2{,}0$~s — \texttt{sepa\_unlock}.} Commande de déverrouillage du mécanisme de
     séparation. Elle est émise en pleine phase propulsée et non après l'extinction afin d'absorber le délai qui sépare la
@@ -120,7 +121,7 @@ La séquence se lit comme suit :
     \item \textbf{$t = 3{,}5$~s — Fin de combustion du premier étage.}\\
 
     \item \textbf{$t = T_{\alpha\beta1} = 3{,}6$~s — \texttt{af}.} Déploiement des aérofreins, dont l'action s'achève
-    vers 4,1~s. Au début du déploiement, les étages se comportent déjà comme deux corps distincts.\\  
+    vers 4,1~s.\\  
 
     \item \textbf{$t = T_{\alpha\beta2} = 3{,}6$~s à $7,0~s$ — \texttt{FT\_sepa}.} Fenêtre de détection de la séparation, ouverte
     simultanément sur les deux étages.\\
@@ -141,15 +142,16 @@ La séquence se lit comme suit :
 
 \newpage
 
-\subsubsection{\texttt{SCE 1} : Vol avec séparation sans allumage du 2e étage}
+\subsubsection{\texttt{SCE\_1} : Vol avec séparation sans allumage du 2e étage}
 
 Ce scénario reprend le déroulement de \texttt{SCE\_2} jusqu'à la séparation, qui cette fois est effectivement constatée. Le vol
 se scinde alors en deux chronologies indépendantes. Cependant le moteur du second étage ne s'est jamais allumé.
 
-\subsubsubsection{\texttt{SCE 1.2} : Attitude non conforme}
+\subsubsubsection{\texttt{SCE\_1.2} : Attitude non conforme}
 \label{sec:sce1-2}
 
 \begin{figure}[H]
+    \vspace{-0.5cm}
     \centering
     \includegraphics[width=\textwidth]{figures/timeline_sce1_2.jpg}
     \caption{Chronologie du scénario 1.2}
@@ -164,10 +166,12 @@ ici. Les éléments nouveaux ou modifiés sont les suivants :
     ont constaté la séparation des deux étages. Le second étage démarre sa propre séquence : le chronogramme se lit désormais
     sur deux chronologies indépendantes.\\
 
-    \item \textbf{$t = T_{\beta0} = 3{,}9$~s à $10,3$~s — \texttt{FT\_attitude}.} Fenêtre pendant laquelle la logique du second
-    étage surveille son orientation et sa stabilité, conditions préalables à l'autorisation d'allumage du propulseur.\\
+    \item \textbf{$t = 4{,}1$~s à $10,3$~s — \texttt{FT\_attitude}.} Fenêtre pendant laquelle la logique du second
+    étage surveille son orientation et sa stabilité, conditions préalables à l'autorisation d'allumage du propulseur. Elle
+    s'ouvre dès que la séparation est constatée, et au plus tôt $T_{\beta0} = 3{,}9$~s après le décollage : la séparation
+    étant détectée ici à 4,1~s, la fenêtre s'ouvre à cet instant.\\
 
-    \item \textbf{Ligne Propulsion du second étage.} L'enveloppe de la combustion est représentée de $3,9$~s à $10,3$~s.
+    \item \textbf{Ligne Propulsion du second étage.} L'enveloppe de la combustion est représentée de $4,1$~s à $10,3$~s.
     La combustion est attendue dans cette fenêtre mais n'a jamais lieu.\\
 
     \item \textbf{$t = T_{\beta3} = 13{,}8$~s à $16,7$~s — \texttt{FT\_apogee\_detection} (étage 2).} Le second étage dispose désormais de
@@ -186,7 +190,7 @@ suivie à l'identique en vol nominal, son comportement ne dépendant plus du sec
 
 \newpage
 
-\subsubsubsection{\texttt{SCE 1.1} : Poussée du 2e étage non mesurée}
+\subsubsubsection{\texttt{SCE\_1.1} : Poussée du 2e étage non mesurée}
 
 Ce scénario prolonge le précédent d'un cran dans la chaîne de conditions : les conditions d'attitude sont cette fois réunies et
 l'ordre d'allumage est bien émis, mais l'allumage lui-même n'est jamais confirmé.
@@ -198,7 +202,7 @@ l'ordre d'allumage est bien émis, mais l'allumage lui-même n'est jamais confir
     \label{fig:timeline_sce1-1}
 \end{figure}
 
-Par rapport à SCE\_1.2 (section~\ref{sec:sce1-2}), deux éléments s'ajoutent :
+Par rapport à \texttt{SCE\_1.2} (section~\ref{sec:sce1-2}), deux éléments s'ajoutent :
 
 \begin{itemize}
   \item \textbf{$t \approx 5{,}0$~s — \texttt{ignition}.} Ordre d'allumage, émis dès que les conditions surveillées dans
@@ -212,12 +216,12 @@ L'ordre \texttt{ignition} et sa confirmation \texttt{ignition\_detected} sont de
 est émis par le séquenceur dès que ses conditions d'entrée sont satisfaites alors que le second est une constatation physique,
 subordonnée au comportement de la chaîne d'allumage réelle et du moteur.\\
 
-La suite du vol est en conséquence identique à celle de SCE\_1.2 : les deux étages poursuivent un vol balistique et exécutent
+La suite du vol est en conséquence identique à celle de \texttt{SCE\_1.2} : les deux étages poursuivent un vol balistique et exécutent
 chacun leur séquence de récupération aux mêmes instants.
 
 \newpage
 
-\subsubsection{\texttt{SCE 0} : Vol avec séparation et allumage du 2e étage}
+\subsubsection{\texttt{SCE\_0} : Vol avec séparation et allumage du 2e étage}
 
 Ce scénario est celui du vol nominal : la chaîne de conditions est parcourue jusqu'à son terme, l'allumage du second étage est
 confirmé et la combustion a lieu.
@@ -235,9 +239,9 @@ Les éléments nouveaux sont les suivants :
     \item \textbf{$t \approx 5{,}2$~s — \texttt{ignition\_detected}.} La confirmation attendue en vain dans \texttt{SCE\_1.1}
     est cette fois déclarée, à l'intérieur de la fenêtre \texttt{FT\_ignition\_detect}.
 
-    \item \textbf{$t \approx 4{,}9$~s à $5,7$~s — combustion du second étage.} Un c \oe ur apparaît pour la première fois sur
+    \item \textbf{$t \approx 5{,}0$~s à $5,8$~s — combustion du second étage.} Un c\oe ur apparaît pour la première fois sur
     la ligne \texttt{Propulsion} du second étage, à l'intérieur de l'enveloppe déjà présente dans les scénarios précédents. La
-    combustion, d'environ une seconde, constitue le seul apport d'énergie postérieur à la séparation.
+    combustion, de moins d'une seconde, constitue le seul apport d'énergie postérieur à la séparation.
 \end{itemize}
 
 Dans ce scénario, aucune fenêtre ne reste vide : séparation constatée, conditions d'attitude réunies, ordre d'allumage émis,
@@ -259,8 +263,8 @@ ici sur un même axe afin d'être comparées entre elles.
     \label{fig:timeline_sce_apo}
 \end{figure}
 
-Les scénarios SCE\_1.1 et SCE\_1.2 sont ici confondus sous l'appellation
-SCE\_1 : aucune combustion n'ayant lieu dans l'un comme dans l'autre, leur
+Les scénarios \texttt{SCE\_1.1} et \texttt{SCE\_1.2} sont ici confondus sous l'appellation
+\texttt{SCE\_1} : aucune combustion n'ayant lieu dans l'un comme dans l'autre, leur
 chronologie de récupération est rigoureusement identique. Le maillon de la
 chaîne d'allumage sur lequel la séquence s'est interrompue n'a donc aucun effet
 en aval.
@@ -271,11 +275,11 @@ en aval.
         \toprule
         Scénario & Étage & Nom & \texttt{FT\_apogee\_detection} & \texttt{apogee\_detected} \\
         \midrule
-        SCE\_0  & Étage 1   & $T_{\alpha0}$         & 14,3 -- 17,2~s & 15,7~s \\
-        SCE\_0  & Étage 2   & $T_{\beta2}$          & 14,7 -- 17,7~s & 16,2~s \\
-        SCE\_1  & Étage 1   & $T_{\alpha0}$         & 14,3 -- 17,2~s & 15,7~s \\
-        SCE\_1  & Étage 2   & $T_{\beta3}$          & 13,8 -- 16,8~s & 15,3~s \\
-        SCE\_2  & Ensemble  & $T_{\alpha\beta4}$    & 15,9 -- 18,9~s & 17,4~s \\
+        \texttt{SCE\_0}  & Étage 1   & $T_{\alpha0}$         & 14,3 -- 17,2~s & 15,7~s \\
+        \texttt{SCE\_0}  & Étage 2   & $T_{\beta2}$          & 14,7 -- 17,7~s & 16,2~s \\
+        \texttt{SCE\_1}  & Étage 1   & $T_{\alpha0}$         & 14,3 -- 17,2~s & 15,7~s \\
+        \texttt{SCE\_1}  & Étage 2   & $T_{\beta3}$          & 13,8 -- 16,8~s & 15,3~s \\
+        \texttt{SCE\_2}  & Ensemble  & $T_{\alpha\beta4}$    & 15,9 -- 18,9~s & 17,4~s \\
         \bottomrule
     \end{tabular}
     \caption{Fenêtres de détection d'apogée et instants théoriques associés.}
@@ -284,12 +288,13 @@ en aval.
 
 \noindent On remarque un ordonnancement des apogées, qui s'explique selon l'énergie et la masse de chaque corps.\\
 \begin{enumerate}
-    \item L'ensemble non séparé de SCE\_2 culmine le plus tard : il conserve la masse totale et donc l'inertie la plus grande.
+    \item L'ensemble non séparé de \texttt{SCE\_2} culmine le plus tard : il conserve la masse totale et donc l'inertie la plus grande.
     Il décélère donc le moins.\\
-    \item Le second étage de SCE\_0, seul corps à avoir reçu une impulsion après la séparation. Cependant, le propulseur utilisé
+    \item Le second étage de \texttt{SCE\_0}, seul corps à avoir reçu une impulsion après la séparation. Cependant, le propulseur utilisé
     pour la campagne de vol n'est pas très performant pour la masse du second étage.\\
-    \item Le premier étage est l'étage seul suivant une trajectoire purement balistique le plus lourd.\\
-    \item Enfin, le second étage non allumé de SCE\_1 culmine le plus tôt.
+    \item Le premier étage suit lui aussi une trajectoire purement balistique, mais il est plus lourd que le second étage non
+    allumé : il décélère moins et culmine donc après lui.\\
+    \item Enfin, le second étage non allumé de \texttt{SCE\_1} culmine le plus tôt.
 \end{enumerate}
 
 \newpage

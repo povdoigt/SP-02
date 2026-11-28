@@ -4,20 +4,45 @@
 Enfin, nous détaillons l'intégration finale de la fusée sur la rampe de lancement. Nous prévoyons une installation
 en plusieurs étapes :
 \begin{itemize}
-    \item Le positionnement du premier étage via ses deux patins (un au niveau du rétrein et le second au niveau des aérofreins),
+    \item Le positionnement du premier étage via ses deux patins (un au niveau du rétreint et le second au niveau des aérofreins),
     \item Le positionnement du second étage avec son extension de rampe avec sa cale d'arrêt,
-    \item L'insertion du Pro24-6G,
+    \item L'insertion du Pro24-3G,
     \item Le couplage des deux vecteurs,
     \item Le retrait de l'extension de rampe du second étage,
     \item L'élévation de la rampe pour les opérations pyrotechniques du Pro54-5G
 \end{itemize}
 
 Comme nous possédons quatre ailerons par étage, nous avons décallé notre jeu d'ailerons supérieur de 15°, ce qui nous donne un
-angle maximal entre les deux étages de 70° pour le passage de la rampe. Cette contrainte visible ci-dessous devra être validée
+angle maximal entre les deux étages de 75° pour le passage de la rampe. Cette contrainte visible ci-dessous devra être validée
 concernant le treillis de la rampe qui doit passer dans cet intervalle.
-\begin{figure}[h!] 
-    \centering 
-    \includegraphics[width=0.8\textwidth]{figures/meca/mise_en_rampe_narval.png} 
-    \caption{Angles entre les ailerons proches de la rampe sur la configuration de mise en rampe} 
+\begin{figure}[h!]
+    \centering
+    % Repère : 1 unité = 1 pixel de l'image (1109 x 1209 px), origine au coin bas gauche
+    \begin{tikzpicture}[x=0.8\textwidth/1109, y=0.8\textwidth/1109]
+        \definecolor{vertangle}{RGB}{84,174,50}
+        \definecolor{rougeangle}{RGB}{218,59,38}
+        \node[anchor=south west, inner sep=0] at (0,0)
+            {\includegraphics[width=0.8\textwidth]{figures/meca/mise_en_rampe_narval.png}};
+        % Origine sur l'axe de la fusée, au pixel (600,6 ; 688,8) compté depuis le coin haut gauche.
+        % L'image est étirée de 3 % verticalement : yscale=1.03 fait tomber les angles nominaux
+        % (ailerons à ±37,5° et ±52,5° de l'axe de la rampe) sur les ailerons dessinés.
+        \begin{scope}[shift={(600.6,1209-688.8)}, yscale=1.03]
+            % Axe de la rampe
+            \draw[densely dotted, line width=0.6pt] (157,0) -- (480,0);
+            % Ailerons les plus proches de la rampe : 75° entre eux (arc intérieur),
+            % dont 37,5° entre l'axe de la rampe et l'aileron supérieur (arc extérieur)
+            \draw[<->, rougeangle, line width=1.5pt, shorten <=2pt, shorten >=2pt]
+                (-37.5:340) arc[start angle=-37.5, end angle=37.5, radius=340];
+            \node[rougeangle, anchor=west] at (-18.75:350) {75°};
+            \draw[<->, rougeangle, line width=1.5pt, shorten >=2pt]
+                (0:420) arc[start angle=0, end angle=37.5, radius=420];
+            \node[rougeangle, anchor=west] at (18.75:430) {37,5°};
+            % Décalage de 15° entre les jeux d'ailerons des deux étages
+            \draw[<->, vertangle, line width=1.5pt, shorten <=2pt, shorten >=2pt]
+                (127.5:400) arc[start angle=127.5, end angle=142.5, radius=400];
+            \node[vertangle] at (135:455) {15°};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{Angles entre les ailerons proches de la rampe sur la configuration de mise en rampe}
     \label{fig:angles_rampe} 
 \end{figure}
