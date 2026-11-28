@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[a4paper,landscape,margin=0.6cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{2.5pt}
+\setlength{\arrayrulewidth}{0.8pt}
+\renewcommand{\arraystretch}{1.03}
+
+\newcolumntype{N}{>{\centering\arraybackslash}p{0.055\linewidth}}
+\newcolumntype{Z}{>{\raggedright\arraybackslash}p{0.13\linewidth}}
+\newcolumntype{P}{>{\raggedright\arraybackslash}p{0.28\linewidth}}
+\newcolumntype{A}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}m{0.045\linewidth}}
+\newcounter{pyroetape}
+\newcommand{\pyroetape}{\stepcounter{pyroetape}\arabic{pyroetape}}
+\definecolor{mauve}{RGB}{170,80,210}
+\definecolor{orangejaune}{RGB}{255,210,40}
+\newcommand{\swatch}[2]{\cellcolor{#1}\textbf{\strut #2}}
+\newcommand{\barred}{\cellcolor{white}\begin{tikzpicture}[baseline=-0.35ex]\useasboundingbox (0,0) rectangle (0.48,0.34);\draw[line width=0.9pt] (0.02,0.02) -- (0.46,0.32);\end{tikzpicture}}
+
+\begin{document}
+
+\begin{center}
+{\Huge\textbf{SP-02 -- PROCÉDURE PYRO}}\\[-1mm]
+{\Large\textbf{APRÈS DÉPART DU CLUB DE LA RAMPE}}
+\end{center}
+
+\textbf{\Large Si un état ne correspond pas : STOP. Appeler le club.}
+
+\vspace{1mm}
+\textbf{\Large E1 = étage bas / premier étage. E2 = étage haut / deuxième étage.}
+
+\vspace{1mm}
+\begin{minipage}[t]{0.38\linewidth}
+\textbf{\Large ÉTAT À RÉCEPTION}\par\vspace{1mm}
+{\small
+\begin{tabularx}{\linewidth}{|P|A|}
+\hline
+\textbf{Point} & \textbf{État attendu} \\
+\hline
+Configuration & Deux étages sur la rampe. Étages séparés. \\
+\hline
+Outil de retenue du moteur E2 & Outil de retenue posé sous la fusée. \\
+\hline
+Outils sur aileron & Outils d'extraction du moteur E2. Tournevis Torx pour les patins du moteur E1. Tout est scotché sur l'aileron de E1. \\
+\hline
+Connecteurs & 4 éléments branchés : jack E1, shunt séquenceur E1, shunt pyro E2, shunt séquenceur E2. \\
+\hline
+Séquenceur E1 & Bleu clignotant. Attend E2. \\
+\hline
+Séquenceur E2 & Bleu/vert clignotant. Attend E1. \\
+\hline
+Carte pyro E2 & 1 interrupteur sur 3 déjà sur VOL, 2 autres en SÉCURITÉ. Deux LED rouges et une LED bleue côté sol des interrupteurs. \\
+\hline
+\end{tabularx}
+}
+
+\vspace{1mm}
+\centering
+\textbf{\large IHM DU SÉQUENCEUR}\par\vspace{1mm}
+\includegraphics[width=\linewidth,height=0.24\textheight,keepaspectratio]{54db06fea656f618fdb5a5005499c7aebb0fe94642fbc9ab64da0fc3f916f8ec.png}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.60\linewidth}
+\textbf{\Large OPÉRATIONS}\par\vspace{1mm}
+{\footnotesize
+\begin{tabularx}{\linewidth}{|N|Z|A|}
+\hline
+\textbf{N°} & \textbf{Zone} & \textbf{Action} \\
+\hline
+\setcounter{pyroetape}{-1}\pyroetape & Rampe & Contrôler l'état à réception. Si non conforme : STOP. \\
+\hline
+\pyroetape & E2 & Vérifier la présence du shunt pyro face au sol entre les ailerons du deuxième étage (E2). \\
+\hline
+\pyroetape & E2 & Insérer le moteur E2. \\
+\hline
+\pyroetape & E2 & Sur l'outil blanc disposé sous la fusée, vérifier que les témoins verts sont alignés. La bague est alors aimantée. \\
+\hline
+\pyroetape & E2 & Visser la bague de retenue avec l'outil. \\
+\hline
+\pyroetape & E2 & Connecter l'inflammateur au câble qui pend sous E2. \\
+\hline
+\pyroetape & E2 & Poser l'inflammateur et le bouchon moteur selon la procédure pyro. \\
+\hline
+\pyroetape & E2 & Pousser le câble et le connecteur de l'inflammateur dans le trou à côté du moteur jusqu'à ce que le connecteur ne dépasse plus de la bague moteur. Vous pouvez vous aider du tournevis pour pousser le câble dans le trou. \\
+\hline
+\pyroetape & E2 & Caler l'excédent de câble au fond pour ne pas bloquer le verrouillage. \\
+\hline
+\pyroetape & E1/E2 & Assembler les étages. Attention, un léger alignement en rotation peut être nécessaire. Aucun jour ne doit apparaître entre les deux pièces une fois assemblées. \\
+\hline
+\pyroetape & E1/E2 & Maintenir en force 5 s minimum. Attendre le verrouillage. \\
+\hline
+\pyroetape & E1/E2 & Sur les IHM des deux étages, vérifier que les LED clignotent en mauve. \\
+\hline
+\pyroetape & E2 & Armer la carte d'allumage. Mettre les 2 interrupteurs de droite sur VOL. \\
+\hline
+\pyroetape & E2 & Les 3 interrupteurs sont désormais sur VOL. Vérifier qu'une LED verte s'allume. \\
+\hline
+\pyroetape & Rampe & Retirer les patins de montage d'E2 en retirant les élastiques avec les petites cordes vertes, puis en ouvrant la bague. Tourner ensuite le patin de 90 degrés pour le retirer du rail. \\
+\hline
+\pyroetape & Rampe & Ériger la rampe. \\
+\hline
+\pyroetape & E1 & Mettre en œuvre le moteur E1 selon la procédure pyro. \\
+\hline
+\pyroetape & E1 & Serrer les patins avec le tournevis Torx. \\
+\hline
+\pyroetape & Rampe & Emporter tout le matériel, puis s'éloigner de la rampe en tenant les 3 ficelles des shunts. \\
+\hline
+\pyroetape & Rampe & Retirer les 2 shunts de séquenceur (flammes bleues, cordes vertes). \\
+\hline
+\pyroetape & Rampe & Retirer le shunt pyro (flamme rouge, corde blanche). \\
+\hline
+\pyroetape & Rampe & Vérifier autant que possible que les deux IHM séquenceurs clignotent en rouge après 3 secondes. \\
+\hline
+\pyroetape & Rampe & Fin. \\
+\hline
+\end{tabularx}}
+
+\vspace{1mm}
+\textbf{\Large CONFIG AU DÉPART DES PYROS}\par\vspace{1mm}
+{\footnotesize
+\begin{tabularx}{\linewidth}{|P|A|}
+\hline
+\textbf{Point} & \textbf{État attendu} \\
+\hline
+Fusée & E1 et E2 assemblés. Verrouillage fait. \\
+\hline
+Moteurs & Moteur E2 installé. Moteur E1 mis en œuvre. \\
+\hline
+Carte pyro E2 & 3 interrupteurs sur VOL. \\
+\hline
+Shunts & 2 shunts de séquenceur retirés. Shunt pyro retiré. \\
+\hline
+Séquenceurs & Rouge clignotant : étage prêt, en attente de l'arrachement du jack fixé à la rampe. \\
+\hline
+\end{tabularx}
+}
+\end{minipage}
+
+\newpage
+
+\begin{center}
+{\Huge\textbf{SP-02 -- EN CAS DE BESOIN}}\\[-1mm]
+{\Large\textbf{DÉPOSE MOTEUR E2 - CODES COULEURS - CONNECTEURS - CARTE PYRO}}
+\end{center}
+
+\textbf{\Large Si un état ne correspond pas : STOP. Appeler le club.}
+
+\vspace{1mm}
+\textbf{\Large TEMPORISATIONS DE VOL}\par\vspace{1mm}
+{\scriptsize
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{0.15\linewidth}|>{\centering\arraybackslash}p{0.10\linewidth}|>{\centering\arraybackslash}p{0.10\linewidth}|>{\centering\arraybackslash}p{0.13\linewidth}|>{\centering\arraybackslash}p{0.13\linewidth}|A|}
+\hline
+\textbf{Cas de vol} & \textbf{Séparation} & \textbf{Allumage moteur E2} & \textbf{Ouverture trappe / parachute E1} & \textbf{Ouverture trappe / parachute E2} & \textbf{Logique} \\
+\hline
+Nominal & T+\ldots{} s & T+\ldots{} s & T+\ldots{} s & T+\ldots{} s & Séparation effective, allumage du moteur du deuxième étage, puis ouverture du premier étage et du deuxième étage. \\
+\hline
+Séparation effective, moteur E2 non allumé & T+\ldots{} s & Non allumé & T+\ldots{} s & T+\ldots{} s & La séparation est confirmée. Le moteur du deuxième étage ne s'allume pas. Ouverture du parachute du deuxième étage, puis du premier étage. \\
+\hline
+Séparation non effective & Non effective & Non applicable & T+\ldots{} s & Non applicable & Les étages restent solidaires. Seule la temporisation d'ouverture du premier étage est utilisée. \\
+\hline
+\end{tabularx}}
+
+\vspace{1mm}
+\begin{minipage}[t]{0.68\linewidth}
+\textbf{\Large CODES}\par\vspace{1mm}
+\begin{tabularx}{\linewidth}{|C|C|P|P|A|}
+\hline
+\textbf{C1} & \textbf{C2}  & \textbf{Élément} & \textbf{Couleur} & \textbf{Sens} \\
+\hline
+\swatch{blue!70}{ } & \barred & E1 laissé par le club & Bleu clignotant & Attend E2. \\
+\hline
+\swatch{blue!70}{ } & \swatch{green!65!black}{ } & E2 laissé par le club & Bleu / vert clignotant & Attend E1 et le jack commun. \\
+\hline
+\swatch{mauve}{ } & \barred & Shunt de séquenceur manquant ou E1 et E2 après couplage & Mauve clignotant & Couplage OK. \\
+\hline
+\swatch{red!75}{ } & \barred & Étage complètement prêt & Rouge clignotant & Attend le décollage, détecté par arrachement du jack fixé à la rampe. \\
+\hline
+\swatch{orangejaune}{ } & \barred & Points servo & Jaune clignotant & Régler les servos. \\
+\hline
+\end{tabularx}
+
+\vspace{1mm}
+{\textcolor{red!75}{\textbf{\Large DÉPOSE MOTEUR E2 SI BESOIN}}}\par\vspace{1mm}
+\begin{tabularx}{\linewidth}{|>{\raggedright\arraybackslash}p{0.18\linewidth}|A|}
+\hline
+\textbf{Action} & \textbf{Détail} \\
+\hline
+Sécurité & Shunt pyro E2 en place. Remettre les 2 interrupteurs d'armement sur OFF. \\
+\hline
+Programme 6 & Avec le petit tournevis rouge, tourner le sélecteur de E1 de 6 crans dans le sens horaire. Vérifier 0110 sur les LED puis appuyer sur le bouton de validation. \\
+\hline
+Sans extraction moteur & Si le moteur reste en place, ne pas remettre le programme 0. Le programme 6 reboucle vers 0. Pour reprendre, recoupler les étages. \\
+\hline
+Extraction moteur & Séparer E1 et E2. Retirer l'inflammateur. Dévisser la bague de retenue du moteur E2. Passer le tournevis Torx entre deux ailerons. Pousser le moteur par l'arrière pour l'attraper. \\
+\hline
+\end{tabularx}
+
+\vspace{1mm}
+\textbf{LED programme 6 -- lecture de haut en bas}\par\vspace{1mm}
+\begin{tabular}{|>{\centering\arraybackslash}m{0.18\linewidth}|>{\centering\arraybackslash}m{0.10\linewidth}|}
+\hline
+\cellcolor{white}\strut & 0 \\
+\hline
+\cellcolor{red!75}\strut & 1 \\
+\hline
+\cellcolor{red!75}\strut & 2 \\
+\hline
+\cellcolor{white}\strut & 3 \\
+\hline
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.30\linewidth}
+\textbf{\Large CONNECTEURS}\par\vspace{1mm}
+\begin{tabularx}{\linewidth}{|P|A|}
+\hline
+\textbf{Étage} & \textbf{Éléments branchés} \\
+\hline
+E1 bas & Jack détection décollage. Shunt de séquenceur. \\
+\hline
+E2 haut & Shunt pyro. Shunt de séquenceur. \\
+\hline
+\end{tabularx}
+
+\vspace{5mm}
+\textbf{\Large CARTE PYRO E2}\par\vspace{1mm}
+\begin{tabularx}{\linewidth}{|P|A|}
+\hline
+\textbf{Moment} & \textbf{Interrupteurs} \\
+\hline
+À réception & 1 interrupteur sur 3 est sur VOL. \\
+\hline
+Après armement & Les 3 interrupteurs sont sur VOL. \\
+\hline
+\end{tabularx}
+
+\vspace{5mm}
+\textbf{\Large RAPPEL}\par\vspace{1mm}
+En cas de doute, ne pas continuer sans échange avec le club.
+\end{minipage}
+
+\end{document}

@@ -1,0 +1,214 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[a4paper,margin=1cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{pdflscape}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amssymb}
+\usepackage{xcolor}
+
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{3pt}
+\setlength{\arrayrulewidth}{0.45pt}
+\renewcommand{\arraystretch}{1.12}
+\setcounter{secnumdepth}{1}
+
+\newcounter{chronoetape}
+\newcommand{\chronoetape}{\stepcounter{chronoetape}\arabic{chronoetape}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{center}
+{\Large\textbf{AÉROIPSA}}\\
+{\LARGE\textbf{SP-02}}\\[1mm]
+{\Large\textbf{CHRONOLOGIE PRÉVISIONNELLE DE LANCEMENT}}\\
+Fusée expérimentale à deux étages \textbullet{} C'Space 2026
+\end{center}
+
+\begin{longtable}{|L{0.36\linewidth}|L{0.58\linewidth}|}
+\hline
+\textbf{Version} & 0.1 - Document de travail \\
+\hline
+\textbf{Date} & 14 juillet 2026 \\
+\hline
+\textbf{Responsable chronologie} & Maxens \\
+\hline
+\textbf{Lecteur de chronologie} & Lucas \\
+\hline
+\textbf{Validation Planète Sciences / CNES} & À obtenir après vol simulé \\
+\hline
+\end{longtable}
+
+\emph{Document à relire et valider avant le vol simulé.}
+
+\section{Répartition des rôles}
+
+\begin{longtable}{|L{0.25\linewidth}|L{0.18\linewidth}|L{0.49\linewidth}|}
+\hline
+\textbf{Rôle} & \textbf{Nom} & \textbf{Responsabilités} \\
+\hline
+Lecteur de chronologie & Lucas & Lit les étapes. Attend chaque accord. Note les écarts. \\
+\hline
+Responsable premier étage & Alexis & Électronique, aérofreins, séparation et récupération E1. \\
+\hline
+Responsable second étage / interlocuteur pyrotechnie & Maxens & Électronique E2, allumage embarqué, attitude, récupération et échange avec le pyrotechnicien. \\
+\hline
+Responsable télémesure / station sol & Nathan & Liaison radio. Réception et enregistrement des trames. \\
+\hline
+Responsable caméras & Nathan & GoPro, mise en place en rampe, lancement des enregistrements et vérification que les caméras filment. \\
+\hline
+Responsable mécanique / rampe & Malo & Patins, extension de rampe, couplage des étages et contrôle visuel. \\
+\hline
+Membre au pupitre du club & À renseigner & Actionne la commande club sur ordre. \\
+\hline
+\end{longtable}
+
+\section{Matériel à emporter}
+
+\begin{itemize}
+\item[$\square$] Chronologie imprimée et stylo
+\item[$\square$] Clés et outillage spécifique au maintien du moteur
+\item[$\square$] Extension de rampe du second étage et cale d'arrêt
+\item[$\square$] Matériel de fixation des patins de rampe
+\item[$\square$] Station sol, antennes, ordinateur et alimentations
+\item[$\square$] GoPro, supports, batteries et cartes SD
+\item[$\square$] Initialisateurs et accessoires autorisés
+\item[$\square$] Clés ou dispositifs d'armement des deux étages
+\item[$\square$] Protections, bouchons et éléments de transport
+\item[$\square$] Moyens de communication avec les équipes opérationnelles
+\end{itemize}
+
+\clearpage
+\begin{landscape}
+
+\section{Chronologie détaillée}
+
+Les durées sont indicatives. Cocher ``Visa'' après accord oral.
+
+\begin{longtable}{|C{0.75cm}|L{3.0cm}|C{1.2cm}|L{3.0cm}|L{17.2cm}|C{0.75cm}|}
+\hline
+\textbf{N°} & \textbf{Phase / lieu} & \textbf{Durée} & \textbf{Responsable} & \textbf{Action à exécuter et critères de validation} & \textbf{Visa} \\
+\hline
+\endhead
+\hline
+\endlastfoot
+\setcounter{chronoetape}{0}\chronoetape & Atelier & 5 min & Resp. E1 / E2 & Effacer les cartes SD après sauvegarde. Vérifier qu'elles sont vides. & $\square$ \\
+\hline
+\chronoetape & Zone rampe & 3 min & Resp. mécanique & Préparer les extensions de rampe. Vérifier cale, patins et passage libre. & $\square$ \\
+\hline
+\chronoetape & Zone rampe & 2 min & Resp. E1 / E2 & Nettoyer les caméras. Nettoyer les connecteurs inter-étages. Connecteurs secs et propres. & $\square$ \\
+\hline
+\chronoetape & Zone rampe & 3 min & Resp. caméras & Mettre en place les GoPro. Vérifier les fixations, l'orientation et le champ de vue. & $\square$ \\
+\hline
+\chronoetape & Zone rampe & 5 min & Resp. mécanique & Mettre la fusée en rampe. Vérifier le coulissement. Aucun contact avec ailerons ou aérofreins. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E1 & 2 min & Resp. E1 & Allumer la carte expérience E1. Vérifier les LED. Tout s'allume. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E1 & 2 min & Resp. E1 & Allumer le séquenceur E1. Vérifier le programme 0. Le mettre si besoin. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E1 & 2 min & Resp. E1 & Vérifier le départ en vert. Programme premier étage actif. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E1 & 2 min & Resp. E1 & Cliquer le bouton. Vérifier rouge, vert, bleu. Cliquer encore. Vérifier violet. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E1 & 2 min & Resp. E1 & Mettre le shunt séquenceur E1. Cliquer le bouton. Vérifier le clignotement jaune. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E1 & 3 min & Resp. E1 & Faire les points d'arrêt des 3 servos. Cliquer entre chaque point. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E1 & 1 min & Resp. E1 & Vérifier le clignotement vert et bleu. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E1 & 1 min & Resp. E1 & Mettre le jack décollage. L'attacher à la rampe. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E1 & 1 min & Resp. E1 & Vérifier le clignotement bleu. E1 attend le couplage E2. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E2 & 1 min & Resp. E2 & Mettre le shunt pyro E2. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E2 & 2 min & Resp. E2 & Allumer la carte expérience E2. Vérifier les LED. Tout s'allume. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E2 & 2 min & Resp. E2 & Allumer le séquenceur E2. Vérifier le programme 0. Le mettre si besoin. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E2 & 2 min & Resp. E2 & Vérifier le départ en bleu. Programme deuxième étage actif. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E2 & 2 min & Resp. E2 & Cliquer le bouton. Vérifier rouge, vert, bleu. Cliquer encore. Vérifier violet. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E2 & 2 min & Resp. E2 & Mettre le shunt séquenceur E2. Cliquer le bouton. Vérifier le clignotement jaune. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E2 & 2 min & Resp. E2 & Faire le point d'arrêt du servo. Cliquer pour valider. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E2 & 2 min & Resp. E2 & Vérifier le clignotement vert et bleu. E2 attend le couplage. & $\square$ \\
+\hline
+\chronoetape & Zone rampe E2 & 1 min & Resp. E2 & Allumer la carte d'allumage. & $\square$ \\
+\hline 
+\chronoetape & Zone rampe E2 & 3 min & Resp. E2 & Charger les condensateurs avec le bouton du bas, attendre la pleine puissance des LED. & $\square$ \\ 
+\hline
+\chronoetape & Zone rampe & 1 min & Membres du club & Laisser les outils d'extraction moteur scotchés à l'aileron. & $\square$ \\
+\hline
+\chronoetape & Zone rampe & 1 min & Membres du club & Laisser le tournevis cruciforme pour serrer les patins de retenue du moteur E1. & $\square$ \\
+\hline
+\chronoetape & Zone rampe & 1 min & Membres du club & Laisser la fiche chrono pour les pyros. & $\square$ \\
+\hline
+\chronoetape & Zone rampe & 2 min & Resp. caméras & Allumer les GoPro. Lancer l'enregistrement. Vérifier que chaque caméra filme correctement. & $\square$ \\
+\hline
+\chronoetape & Zone rampe & 2 min & Lecteur & Contrôle final club. Trappes fermées. Aérofreins rentrés. Jack et shunts attachés. Rampe dégagée. & $\square$ \\
+\hline 
+\chronoetape & Pupitre & 10 min & Membres du club & Attendre la fin des opérations pyrotechniques. & $\square$ \\
+\hline
+\chronoetape & Pupitre & -- & Directeur des opérations & Suivre le décompte officiel. Maintenir la commande seulement sur ordre. & $\square$ \\
+\hline
+\chronoetape & Pupitre & T0 & Membre au pupitre & Actionner la commande sur ordre. Confirmer le décollage. & $\square$ \\
+\hline
+\chronoetape & Pupitre & Après vol & Directeur des opérations & Attendre l'autorisation de récupération. Noter les zones de chute E1 et E2. & $\square$ \\
+\hline
+\end{longtable}
+
+\section{Critères d'arrêt immédiat}
+
+\begin{itemize}
+\item Perte de communication avec un étage.
+\item Voyant, buzzer ou état incohérent.
+\item Mouvement non commandé.
+\item Défaut d'armement, de jack ou d'inhibition E2.
+\item Dommage mécanique, jeu anormal ou frottement rampe.
+\item Personne ou objet en zone interdite.
+\item Demande d'arrêt par le directeur, le pyrotechnicien ou un responsable.
+\end{itemize}
+
+\section{Procédure après interruption}
+
+\begin{enumerate}
+\item Annoncer ``ARRÊT CHRONOLOGIE''.
+\item Ne toucher à aucun système pyrotechnique.
+\item Attendre les consignes.
+\item Noter l'étape, les voyants et le problème.
+\item Reprendre seulement après accord.
+\end{enumerate}
+
+\section{Relevé post-vol}
+
+\begin{longtable}{|L{0.48\linewidth}|L{0.48\linewidth}|}
+\hline
+\textbf{Heure de décollage} & \\
+\hline
+\textbf{Résultat du vol} & $\square$ Nominal $\square$ Dégradé $\square$ Échec \\
+\hline
+\textbf{Séparation inter-étages} & $\square$ Confirmée $\square$ Non confirmée \\
+\hline
+\textbf{Allumage second étage} & $\square$ Confirmé $\square$ Non confirmé $\square$ Inhibé \\
+\hline
+\textbf{Récupération premier étage} & \\
+\hline
+\textbf{Récupération second étage} & \\
+\hline
+\textbf{Données récupérées} & $\square$ E1 $\square$ E2 $\square$ Station sol $\square$ Caméras \\
+\hline
+\end{longtable}
+
+\end{landscape}
+
+\end{document}

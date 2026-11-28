@@ -1,0 +1,88 @@
+\subsection{Déroulé du projet jusqu'à la campagne}
+\label{subsec:deroule_projet}
+
+Le projet SP-02 s'est étendu sur un an et demi, de ses premières esquisses au début de l'année 2025 jusqu'à la campagne
+\gls{C'Space} de juillet 2026. Il a été rythmé par les trois \acrfull{RCE}, organisées par \gls{Planète Sciences}, au cours
+desquelles l'avancement de chaque projet est présenté et contrôlé : en novembre 2025, en février 2026 et au début du mois de
+juin 2026.
+
+\begin{wrapfigure}{r}{0.4\textwidth}
+    \vspace{-0.4cm}
+    \centering
+    \includegraphics[width=0.4\textwidth]{figures/prepa_rce1.jpg}
+    \caption{Préparation de la \acrshort{RCE}-1.}
+    \vspace{-1.4cm}
+    \label{fig:prepa_rce1}
+\end{wrapfigure}
+
+% \vspace{-0.3cm}
+\paragraph*{Genèse du projet.} L'idée d'une fusée bi-étage à séparation active est évoquée au sein de l'équipe dès la campagne
+\gls{C'Space} 2024. Les premières esquisses du système de séparation datent de février 2025 et donnent lieu à plusieurs
+prototypes imprimés en 3D. À l'issue de la campagne 2025, l'équipe est convaincue de la faisabilité du concept. L'été 2025 est
+consacré à la définition globale de la fusée : dimensions, masses, ailerons, bagues et architecture système. L'année
+s'annonce alors chargée : la plupart des membres entament leur cinquième et dernière année d'études, et le chef de projet suit
+sa formation en alternance.
+
+% \vspace{-0.3cm}
+\paragraph*{De la rentrée à la \acrshort{RCE}-1 (novembre 2025).} Le travail reprend dès la rentrée de septembre. À la
+\acrshort{RCE}-1, l'équipe présente déjà les tubes finaux des deux étages, ainsi que les dernières versions majeures du système
+de séparation et du système d'aérofreins, définies et imprimées en 3D. Consciente de la difficulté du projet, elle cherche à
+démontrer son sérieux et sa capacité à le mener à bien pour la campagne 2026.
+
+% \vspace{-0.3cm}
+\paragraph*{De la \acrshort{RCE}-1 à la \acrshort{RCE}-2 (février 2026).} L'architecture électronique est figée en février,
+avec la commande de l'ensemble des cartes électroniques et des composants. À la \acrshort{RCE}-2, l'équipe dispose d'un
+prototype de séquenceur sur breadboard capable de piloter les servomoteurs par liaison \acrshort{UART} et de mesurer l'attitude
+de la fusée. Les ailerons du premier étage sont découpés et collés, le rétreint est réalisé, et le système d'aérofreins est usiné
+en aluminium au \gls{Skylab}. Le système de séparation n'a cependant pas encore été lancé en production. Ce système coûtant très
+cher à produire, il fallait s'assurer au maximum de sa fiabilité avant de le commander et s'assurer du jeu global de l'assemblage. La \acrshort{RCE}-2 est donc l'occasion de présenter un prototype fonctionnel du système de séparation.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{figures/usinage_af.jpg}
+    \caption{Usinage du système d'aérofreins pour la \acrshort{RCE}-2.}
+    \label{fig:rce2}
+\end{figure}
+
+% \vspace{-0.3cm}
+\paragraph*{De la \acrshort{RCE}-2 à la \acrshort{RCE}-3 (juin 2026).} Les mois suivants ont été difficiles pour le projet.
+Les étudiants de cinquième année sont en stage, et ceux de quatrième année, de retour à l'école, ont par ailleurs une charge de
+travail importante. Former chacun des membres pour le rendre autonome sur le projet se révèle difficile, alors qu'une part
+importante du travail reste à faire, en mécanique comme en électronique. Plusieurs cartes électroniques reçues s'avèrent
+défectueuses à la suite d'erreurs de conception et doivent être refaites ; des composants électroniques doivent également être
+recommandés. En mécanique, la réalisation des renforts en fibre de carbone des ailerons du second étage demande plus d'une
+semaine jusqu'au démoulage, avec le risque de perdre l'étage lors de cette opération.
+
+% \vspace{-0.3cm}
+\paragraph*{La \acrshort{RCE}-3.} En raison du retard accumulé les mois précédents, de nombreux sous-ensembles sont réalisés au
+début du mois de juin mais ne sont pas encore assemblés. Le système de récupération n'est pas prêt, les aérofreins ne sont pas
+fiables, et ni l'électronique du second étage ni les expériences ne sont intégrées. Le système d'allumage du moteur du second
+étage présente en outre un défaut majeur, qui impose de reprendre une partie de sa conception. La démonstration du séquenceur et
+du système de séparation établit néanmoins la faisabilité du projet : hormis ce système d'allumage, la conception de la fusée ne
+présente aucun défaut majeur, et il reste à achever sa réalisation avant la campagne.\\
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/rce3.JPG}
+    \caption{Passage des contrôles en \acrshort{RCE}-3}
+    \label{fig:rce3}
+\end{figure}
+
+% \vspace{-0.3cm}
+À l'issue de la revue, il est demandé à l'équipe de remonter le centre de masse du second étage, c'est-à-dire de le rapprocher
+de l'ogive. Sur la fusée complète, l'écoulement perturbé par les ailerons du second étage réduit l'efficacité de ceux du premier,
+situés en aval. Pris en compte, cet effet de masquage abaisse la marge statique, au point qu'une partie du domaine calculé par
+le \gls{Stabtraj} sort de la zone de stabilité (figure~\ref{fig:stabilite_sp02}). Remonter le centre de masse augmente la marge
+statique moyenne et compense cette perte. La règle STAB6 du cahier des charges n'impose pourtant de considérer le masquage que
+pour des jeux d'ailerons alignés, c'est-à-dire décalés de 10° ou moins~\cite[p.~34]{CDC_BiEtage}, alors que ceux de SP-02 le
+sont de 15°.
+
+% \vspace{-0.3cm}
+\paragraph*{Le dernier mois.} Le mois qui sépare la \acrshort{RCE}-3 de la campagne est consacré pour l'essentiel à la finition
+et à la validation des systèmes de récupération, aux essais et aux derniers ajustements du programme du séquenceur, ainsi qu'à
+la correction du système d'allumage du second étage. Le calendrier est très resserré, car il dépend des délais de livraison des
+nouvelles cartes électroniques et des composants commandés. Le déplacement du centre de masse impose en outre de reprendre la
+conception et le placement des blocs de batteries et d'électronique du second étage. Cette nouvelle intégration n'est encore ni
+réalisée ni testée lorsque l'équipe arrive au camp de Ger (section~\ref{subsec:deroule_semaine}).
+
+\newpage

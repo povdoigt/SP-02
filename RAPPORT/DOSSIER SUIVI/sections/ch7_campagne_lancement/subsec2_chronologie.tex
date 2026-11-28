@@ -1,0 +1,240 @@
+\subsection{Déroulé de la semaine}
+\label{subsec:deroule_semaine}
+
+La campagne \gls{C'Space} 2026 se déroule au camp militaire de Ger, près de Tarbes. Avant d'être autorisée à voler, chaque projet
+doit satisfaire l'ensemble des contrôles définis par le cahier des charges de \gls{Planète Sciences} (dans notre cas, celui des
+fusées bi-étages \cite{CDC_BiEtage}), puis réussir un vol simulé ; ces deux étapes constituent la qualification, sans laquelle aucun
+lancement n'est autorisé.
+
+\subsubsection{Samedi : arrivée au camp de Ger}
+
+L'équipe arrive au camp le samedi 11 juillet au soir. La fusée est entièrement peinte, mais plusieurs systèmes restent
+inachevés :
+\begin{itemize}
+    \item en mécanique, la nouvelle intégration des blocs de batteries et d'électronique du second étage, reprise après le
+    déplacement de son centre de masse (section~\ref{subsec:deroule_projet}), n'est pas encore réalisée. Les systèmes d'aérofreins
+    et de séparation doivent encore être fiabilisés ;
+    \item en électronique, le système d'allumage du second étage n'est toujours pas au point, et une partie des composants
+    commandés doit être livrée à Tarbes au cours de la semaine ;
+    \item en programmation, le programme du séquenceur doit encore être modifié sur certains points, et celui de l'expérience
+    n'existe que sous la forme de briques logicielles, qui ne sont pas encore assemblées.
+\end{itemize}
+
+\subsubsection{Dimanche : préparation mécanique}
+
+La journée du dimanche est consacrée à la mécanique, en vue de passer l'ensemble des contrôles correspondants ; aucun contrôle
+n'est passé ce jour-là.\\
+
+Le système d'aérofreins est entièrement démonté, remonté avec du frein-filet, une colle qui empêche les vis de se desserrer
+sous l'effet des vibrations, puis de nouveau testé. La pièce qui fixe son servomoteur est redessinée et imprimée en 3D sur place.
+L'ancienne fixation était hyperstatique : elle comportait plus de liaisons que nécessaire pour maintenir le servomoteur, si
+bien que le moindre défaut d'alignement entre ces liaisons se traduisait par des efforts parasites dans le mécanisme. La
+nouvelle pièce supprime ces efforts et améliore nettement la fiabilité du système.\\
+
+Le système de séparation est lui aussi démonté et remonté à plusieurs reprises, pour remplacer des pièces en \acrshort{PLA}
+fragilisées, pour modifier la caméra embarquée qu'il accueille et pour régler précisément les écrous maintenant les ressorts.\\
+
+Enfin, les nouvelles pièces d'intégration électronique du second étage sont essayées et reprises de manière itérative, les
+premiers essais ayant révélé d'importants défauts. Conçu dans un délai trop court, ce nouvel assemblage interne manque de
+maturité : son principal défaut est sa complexité, et donc son temps de montage.
+
+\begin{figure}[!ht]
+    \centering
+    \hfill
+    \begin{subfigure}[b]{0.56\textwidth}
+        \includegraphics[width=\textwidth]{figures/Montage_club.jpeg}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{figures/sp02_controle35.jpg}
+    \end{subfigure}
+    \hfill
+    \hfill
+    \caption{Assemblage de la fusée en zone Club}
+    \label{fig:montage_club}
+\end{figure}
+
+\newpage
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=\linewidth]{figures/sp02_dimanche.jpg}
+    \caption{Remontage des systèmes de séparation et d'aérofreins}
+    \label{fig:montage_club_2}
+\end{figure}
+
+\subsubsection{Lundi : contrôles mécaniques}
+
+Les contrôles consistent à vérifier, règle par règle, la conformité de la fusée au cahier des charges, soit par une mesure
+réalisée devant les contrôleurs de \gls{Planète Sciences}, soit à partir des justifications fournies par l'équipe (calcul,
+simulation ou essai). La journée du lundi est consacrée pour l'essentiel aux règles mécaniques, récapitulées en
+section~\ref{subsec:generalites} : flèche, résistance et alignement des ailerons, tenue de la structure en traction, etc. Ces
+contrôles sont particulièrement longs pour une fusée bi-étage, car la plupart des règles s'y appliquent deux fois : au second
+étage seul et à la fusée complète pour la flèche (règle MEC1), à chacun des deux jeux d'ailerons pour les règles relatives aux
+ailerons (règle MEC8).\\
+
+Le contrôle le plus critique pour une fusée bi-étage est celui de la flèche. La fusée est maintenue à l'horizontale par la base
+du premier étage, en porte-à-faux, à la manière d'un plongeoir, et l'on mesure de combien son extrémité s'abaisse sous son
+propre poids, puis sous une charge ajoutée (section~\ref{subsubsec:premier_etage} et figure~\ref{fig:controle_j2}). Cette
+flèche ne doit pas dépasser 1~\% de la longueur, soit 10~mm par mètre. Le point faible d'une fusée bi-étage est la jonction
+entre les étages : le moindre jeu dans le système de séparation se traduit par un fléchissement de toute la partie supérieure.
+Le test est validé du premier coup, sans aucune retouche, ce qui confirme la rigidité de la liaison entre les étages recherchée
+lors de la conception du système de séparation (section~\ref{subsec:sys_sepa}).\\
+
+La plupart des systèmes électroniques sont également vérifiés au cours de la journée.
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=0.55\linewidth]{figures/sp02_controle25.jpg}
+    \caption{Contrôles de la fusée en salle, le lundi}
+    \label{fig:controle_j1}
+\end{figure}
+
+\newpage
+
+\begin{figure}[!ht]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{figures/sp02_controle18.jpg}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\textwidth]{figures/sp02_controle22.jpg}
+    \end{subfigure}
+    \caption{Contrôle de la flèche : relevé de la hauteur de l'extrémité de la fusée (à gauche) et fusée maintenue à
+    l'horizontale sur le banc de mesure (à droite)}
+    \label{fig:controle_j2}
+\end{figure}
+
+\begin{figure}[!ht]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=1.35\textwidth, angle=90]{figures/sp02_controle9.jpg}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{figures/sp02_controle11.jpg}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \includegraphics[width=\textwidth]{figures/sp02_controle37.jpg}
+    \end{subfigure}
+    \caption{Poursuite des contrôles mécaniques : jonction entre les étages et ailerons du second étage (à gauche), fusée
+    assemblée sur son support (au centre) et mesures sur table (à droite)}
+    \label{fig:controle_j2.2}
+\end{figure}
+
+\subsubsection{Mardi : compatibilité rampe}
+
+Le mardi, après une partie de la journée consacrée au second étage, l'équipe passe le contrôle de compatibilité rampe. Ce
+passage, programmé tardivement, impose de remonter entièrement la fusée dans des délais très courts.\\
+
+Ce contrôle vérifie que la fusée peut être installée sur la rampe de lancement et mise en œuvre dans les conditions du vol
+(règles CR1 à CR8 du cahier des charges~\cite[p.~56]{CDC_BiEtage}). La fusée est introduite horizontalement sous le rail de la
+rampe ; chaque étage y est guidé par au moins deux patins, qui maintiennent son axe parallèle au rail ; les interrupteurs,
+voyants et prises doivent rester accessibles de l'extérieur, à plus de 20° de l'alignement du rail. La séance doit en outre
+valider la procédure d'assemblage des deux étages sur la rampe.\\
+
+La fusée est donc conduite sur la zone de lancement et installée sur la rampe (figure~\ref{fig:compat_rampe}). La séance se
+révèle beaucoup plus longue que prévu à cause de plusieurs \og non feu\fg\footnote{Le non feu correspond à un propulseur qui ne
+s'est pas allumé malgré la commande pyrotechnique. La procédure demande alors une attente obligatoire d'au moins 30 minutes
+sans qu'il soit possible d'aller en zone de lancement.}, et l'assemblage des deux étages sur la rampe soulève plusieurs
+difficultés. Elle constitue néanmoins une première répétition de la journée de lancement : transport de la fusée jusqu'à la zone
+de lancement, mise en rampe et échanges avec les pyrotechniciens sur leur procédure. Elle met enfin en évidence un inconvénient
+pratique de la peinture blanche, sur laquelle la moindre salissure due aux manipulations reste visible.\\
+
+Après être revenue en zone club et avoir démonté le 2e étage, l'équipe se rend compte que les connecteurs reliant la séparation du
+2e étage à son séquenceur n'étaient simplement pas branchés, en raison de la rapidité du montage.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.49\textwidth}
+        \includegraphics[width=\textwidth]{figures/sp02_mise_rampe.jpg}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.49\textwidth}
+        \includegraphics[width=\textwidth]{figures/sp02_mise_rampe1.jpg}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.56\textwidth}
+        \includegraphics[width=\textwidth]{figures/sp02_mise_rampe3.jpg}
+    \end{subfigure}
+    \caption{Compatibilité rampe, le mardi 14 juillet : la fusée est installée horizontalement sous le rail de la rampe}
+    \label{fig:compat_rampe}
+\end{figure}
+
+\newpage
+
+\vfill
+
+\subsubsection{Mercredi : allumage du second étage et séquenceur}
+
+La matinée du mercredi est consacrée à la finalisation du système d'allumage du moteur du second étage. Une partie des composants
+commandés n'étant pas arrivée à temps, un bénévole de \gls{Planète Sciences}, Nathan Garnier qu'on remercie grandement, ajoute à
+la ligne de mise à feu un nouveau dispositif de sécurité pyrotechnique, qui la rend pleinement conforme au cahier des charges. Le
+système est ensuite monté dans le second étage.\\
+
+En début d'après-midi, la ligne de mise à feu passe son contrôle. Les contrôleurs examinent les schémas électroniques et la
+procédure de mise en œuvre, et procèdent à des mesures d'isolement électrique. La ligne de mise à feu est validée sur le plan
+électrique.\\
+
+Suivent les contrôles du séquenceur. Une part importante en est passée dans l'après-midi. En fin de journée, des travaux
+doivent toutefois être réalisés sur la fusée ; une fois celle-ci remontée, ses batteries se révèlent vides, car elles n'ont
+pas été rechargées depuis le départ de Paris. Les derniers contrôles sont donc reportés au jeudi matin.\\
+
+Parallèlement, des membres de l'équipe travaillent sur la station sol. La chaîne de télémesure est essayée, mais la partie
+embarquée n'est pas achevée à temps, et le code de l'expérience n'est pas terminé (sections~\ref{subsec:experience}
+et~\ref{subsec:log_apex}).
+
+\vfill
+
+\subsubsection{Jeudi : simplification et qualification}
+\label{subsub:campagne_jeudi}
+
+Le jeudi est le dernier jour où la fusée peut être qualifiée. Une grande partie des contrôles de la séquence de vol reste à
+passer, ainsi que les vols simulés. Le matin, l'équipe décide d'abandonner la chaîne de télémesure et achève un code de
+l'expérience simplifié, qui se contente d'enregistrer les mesures à bord (section~\ref{subsec:log_apex}) ; il n'est pas testé
+avant le vol.\\
+
+Les batteries rechargées, la fusée est remontée pour les contrôles. Sous l'effet des manipulations répétées de la semaine,
+plusieurs câbles se sont dessertis, c'est-à-dire détachés de leurs cosses, ce qui ralentit le remontage. Tous les membres de
+l'équipe n'étant pas formés au câblage électrique de la fusée, ces reprises reposent sur quelques personnes seulement, dont la
+charge de travail et le stress augmentent d'autant. Nous remercions vivement la \textit{debug team}\footnote{Groupe de
+bénévoles qui aide les clubs à avancer sur leurs projets dans les zones de travail du \gls{C'Space}.} pour son soutien pendant
+ce moment.\\
+
+La fusée remontée vers 10~h, l'équipe aborde la dernière phase des contrôles : la séquence de lancement et les instants de
+déclenchement associés sont fixés pour la dernière fois, et le programme du séquenceur fait l'objet des derniers ajustements et
+corrections pour respecter cette chronologie de vol. La possibilité de reprogrammer et de déboguer les séquenceurs sans démonter
+la fusée, par l'interface homme-fusée (section~\ref{subsec:ihf}), est alors un atout considérable.\\
+
+Le vol simulé constitue la dernière étape de la qualification : l'équipe déroule sa chronologie de lancement en présence du
+pyrotechnicien du \acrshort{CNES}, qui simule ses propres actions, puis le décollage est simulé et chaque système doit se déclencher à l'instant
+prévu~\cite[p.~65]{CDC_BiEtage}. Lors du premier vol simulé, la trappe du parachute du premier étage ne s'ouvre pas, pour une
+raison encore inconnue, alors qu'elle a parfaitement fonctionné pendant toute la semaine. Les contrôleurs de \gls{Planète
+Sciences} accordent cependant à l'équipe une dernière tentative, qui se déroule sans incident. Un inflammateur de faible
+énergie, placé au bout de la chaîne pyrotechnique du second étage, vérifie en outre le fonctionnement de la ligne de mise à feu
+dans les conditions du vol : il s'enflamme. SP-02 est qualifiée, avant-dernière \gls{Fusex} à l'être lors de cette campagne.\\
+
+La fusée sera partiellement démontée afin d'accéder aux batteries qui seront mis en charge pendant la nuit, et remontée le
+lendemain matin pour le lancement qui est donc programmé pour vendredi matin (section~\ref{subsec:vol}).
+
+\vfill
+\vfill
+
+\newpage
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{1\textwidth}
+        \includegraphics[width=\textwidth]{figures/sp02_controle39.jpg}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{1\textwidth}
+        \includegraphics[width=\textwidth]{figures/sp02_controle16.jpg}
+    \end{subfigure}
+    \caption{Vol simulé}
+    \label{fig:Vol_simule}
+\end{figure}
+
+\newpage
